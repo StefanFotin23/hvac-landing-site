@@ -90,22 +90,41 @@ formSubject: "Cerere ofertă nouă - Caloric"
         <h3 class="text-xl sm:text-2xl font-bold text-ice-950 dark:text-ice-50">{{ category.title }}</h3>
       </div>
       {#
-        Cap the grid to however many cards the category actually has
-        (visual audit, 2026-09-02) — a 1- or 2-card category used to stay
-        on grid-cols-3 and leave 1-2 empty column-widths of dead space to
-        the right on tablet/desktop (Ventilație: 1 card; Refrigerare
-        Comercială & Industrial: 2 cards). Capping cols to the card count
-        keeps card width consistent with full 3-card rows instead of
-        stretching a lone card full-width. Left-aligned, not centered
-        (2026-09-03, owner call) — a narrower row just starts at the left
-        margin like everything else on the page, no mx-auto.
+        Subcategories (2026-09-06) — Climatizare is the first category
+        migrated from a flat card list to named subcategories (Aer
+        Condiționat / Aparate Ascunse), per Stefan's request to stop
+        lumping every AC format into one grid. Categories not migrated
+        yet (Încălzire, Ventilație, Refrigerare Comercială & Industrial)
+        still have a plain `cards` list and fall through to the `{% else %}`
+        branch below, unchanged. See services.js for the ref/crossListNote
+        mechanism that lets one card (e.g. the Perfera console unit)
+        appear in two subcategories without duplicating its content.
+
+        cardGrid() (in macros.njk) is what caps grid columns to the card
+        count and left-aligns short rows — factored out so both branches
+        share the same logic instead of it living twice.
       #}
-      {% set cardCount = category.cards.length %}
-      <div class="grid grid-cols-1 {{ 'sm:grid-cols-2' if cardCount >= 2 }} {{ 'lg:grid-cols-3' if cardCount >= 3 }} gap-6{{ ' max-w-sm' if cardCount == 1 }}{{ ' max-w-[820px]' if cardCount == 2 }}">
-        {% for card in category.cards %}
-        {{ m.productCard(card, loop.index0 * 40) }}
+      {% if category.subcategories %}
+        {% for sub in category.subcategories %}
+        <div class="{{ 'mt-10' if not loop.first }}">
+          <h4 class="reveal text-sm font-bold uppercase tracking-wider {{ 'text-ice-600 dark:text-ice-300' if category.theme == 'ice' else 'text-ember-600 dark:text-ember-300' }} mb-4">{{ sub.title }}</h4>
+          {{ m.cardGrid(sub.cards) }}
+        </div>
         {% endfor %}
-      </div>
+        {% if category.cards and category.cards.length %}
+        {#
+          Trailing not-yet-subcategorized cards (VRV/VRF today) — moving
+          to its own "Comercial" top-level category next pass; kept here
+          for now so nothing disappears from the site in the meantime.
+        #}
+        <div class="mt-10">
+          <h4 class="reveal text-sm font-bold uppercase tracking-wider {{ 'text-ice-600 dark:text-ice-300' if category.theme == 'ice' else 'text-ember-600 dark:text-ember-300' }} mb-4">Sisteme Comerciale Mari</h4>
+          {{ m.cardGrid(category.cards) }}
+        </div>
+        {% endif %}
+      {% else %}
+        {{ m.cardGrid(category.cards) }}
+      {% endif %}
 
       {% if category.id == "cat-incalzire" %}
       <!-- Highlight: thermodynamic-engineering angle — electricity-only, efficiency, solar synergy -->
