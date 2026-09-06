@@ -256,9 +256,34 @@
       };
     };
 
+    // Warm the modal's gallery images on hover/focus/touchstart — before the
+    // click. modalImages often point at a larger crop than the card's own
+    // thumbnail (e.g. the Unsplash-hosted cards: w=1200 vs w=600), so that
+    // request previously only started once openProductModal() ran, causing
+    // a visible lag on the *first* open (instant on later opens, since the
+    // browser HTTP cache already had it by then). Hover/focus is a strong
+    // intent signal — by the time a click actually lands, this prefetch is
+    // done or well underway. Deliberately opportunistic, not eager: only
+    // cards a visitor actually points at get warmed, not the whole grid.
+    var warmedModalCards = new WeakSet();
+    var warmModalImages = function (card) {
+      if (warmedModalCards.has(card)) return;
+      warmedModalCards.add(card);
+      var images;
+      try { images = JSON.parse(card.dataset.modalImages || '[]'); } catch (e) { return; }
+      images.forEach(function (img) {
+        if (!img || !img.src) return;
+        var warmer = new Image();
+        warmer.src = img.src;
+      });
+    };
+
     document.querySelectorAll('.product-card[data-modal-title]').forEach(function (card) {
       card.addEventListener('click', function () { openProductModal(card); });
       card.addEventListener('keydown', activateOnKey(function () { openProductModal(card); }));
+      card.addEventListener('mouseenter', function () { warmModalImages(card); });
+      card.addEventListener('focus', function () { warmModalImages(card); });
+      card.addEventListener('touchstart', function () { warmModalImages(card); }, { passive: true });
     });
     if (productModalClose) productModalClose.addEventListener('click', closeProductModal);
     if (productModalBackdrop) productModalBackdrop.addEventListener('click', closeProductModal);
