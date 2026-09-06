@@ -55,10 +55,10 @@ const raw = {
                 "O singură unitate exterioară pentru mai multe camere — ideal pentru case și apartamente mai mari.",
               modalText:
                 "O singură unitate exterioară alimentează mai multe unități interioare, fiecare cu temperatura ei — ideal când vrei să climatizezi 2-5 camere fără să umpli fațada casei de unități exterioare. Potrivit pentru case și apartamente mai mari.",
-              image: "assets/diagrama-multi-split.svg",
-              imageAlt: "Diagramă: o unitate exterioară alimentează trei unități interioare, câte una în fiecare cameră",
+              image: "assets/diagrama-multi-split.png",
+              imageAlt: "Diagramă Daikin: o unitate exterioară alimentează până la 5 unități interioare, câte una în fiecare cameră",
               modalImages: [
-                { src: "assets/diagrama-multi-split.svg", alt: "Diagramă: o unitate exterioară alimentează trei unități interioare, câte una în fiecare cameră", tag: null },
+                { src: "assets/diagrama-multi-split.png", alt: "Diagramă Daikin: o unitate exterioară alimentează până la 5 unități interioare, câte una în fiecare cameră", tag: null },
               ],
             },
             { ref: "card-consola-parapet", note: "Se montează și individual, ca aparat de climatizare de sine stătător." },
