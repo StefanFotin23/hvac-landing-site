@@ -13,8 +13,13 @@ module.exports = [
     plugins: { compat },
     settings: {
       lintAllEsApis: true,
-      // Feature-detected in site.js, with a working fallback when missing:
-      polyfills: ["IntersectionObserver"],
+      polyfills: [
+        // Feature-detected in site.js, with a working fallback when missing:
+        "IntersectionObserver",
+        // False positive: MDN lists document.body from Firefox 60 because it
+        // moved from HTMLDocument to Document then; it works in every Firefox.
+        "document.body",
+      ],
     },
     rules: { "compat/compat": "error" },
   },
