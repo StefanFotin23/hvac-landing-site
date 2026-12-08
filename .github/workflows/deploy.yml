@@ -20,6 +20,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Full history: sitemap.xml's <lastmod> comes from `git log` per
+          # page (gitLastmod filter in .eleventy.js). A shallow clone would
+          # give every page the date of the latest commit.
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@v4
