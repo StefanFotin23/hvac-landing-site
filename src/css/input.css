@@ -59,7 +59,7 @@ html {
   font-style: normal;
   font-weight: 100 900;
   font-display: optional;
-  src: url("../fonts/inter-latin-ext-variable.woff2") format("woff2");
+  src: url("/assets/fonts/inter-latin-ext-variable.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -67,7 +67,7 @@ html {
   font-style: normal;
   font-weight: 100 900;
   font-display: optional;
-  src: url("../fonts/inter-latin-variable.woff2") format("woff2");
+  src: url("/assets/fonts/inter-latin-variable.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -102,14 +102,14 @@ body {
   font-style: normal;
   font-weight: 900;
   font-display: block;
-  src: url("../fonts/fa-solid-900-subset.woff") format("woff");
+  src: url("/assets/fonts/fa-solid-900-subset.woff") format("woff");
 }
 @font-face {
   font-family: "Font Awesome 6 Brands";
   font-style: normal;
   font-weight: 400;
   font-display: block;
-  src: url("../fonts/fa-brands-400-subset.woff") format("woff");
+  src: url("/assets/fonts/fa-brands-400-subset.woff") format("woff");
 }
 .fa,
 .fa-brands,
@@ -170,18 +170,24 @@ body {
 }
 
 /* Scroll-reveal fade/slide-in (see assets/site.js for the IntersectionObserver) */
-.reveal {
+/* Scroll-reveal (2026-12-08, resilience pass): elements are hidden only
+   while <html> has the `js` class, set by the inline script in base.njk.
+   No JavaScript, a blocked or failed site.js, or site.js not running within
+   3 s → the class is never set or is removed again, and every .reveal
+   element simply stays visible. Before, 33 blocks started at opacity 0 and
+   depended on site.js to ever appear. */
+.js .reveal {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
-.reveal.in-view {
+.js .reveal.in-view {
   opacity: 1;
   transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
     transition: none;
@@ -197,22 +203,25 @@ body {
    line above it — no @supports needed, no browser is ever left without a
    hero image. */
 .hero-bg {
+  /* Shown while the photo loads, or if it never does (2026-12-08): the
+     white text stays readable on navy instead of on white. */
+  background-color: #0f1a2e;
   --hero-gradient: linear-gradient(
     180deg,
     rgba(15, 26, 46, 0.75) 0%,
     rgba(15, 26, 46, 0.55) 45%,
     rgba(15, 26, 46, 0.85) 100%
   );
-  background-image: var(--hero-gradient), url("../assets/hero-braila-service.jpg");
+  background-image: var(--hero-gradient), url("/assets/hero-braila-service.jpg");
   background-image: var(--hero-gradient),
     -webkit-image-set(
-      url("../assets/hero-braila-service.webp") type("image/webp") 1x,
-      url("../assets/hero-braila-service.jpg") type("image/jpeg") 1x
+      url("/assets/hero-braila-service.webp") type("image/webp") 1x,
+      url("/assets/hero-braila-service.jpg") type("image/jpeg") 1x
     );
   background-image: var(--hero-gradient),
     image-set(
-      url("../assets/hero-braila-service.webp") type("image/webp") 1x,
-      url("../assets/hero-braila-service.jpg") type("image/jpeg") 1x
+      url("/assets/hero-braila-service.webp") type("image/webp") 1x,
+      url("/assets/hero-braila-service.jpg") type("image/jpeg") 1x
     );
   background-size: cover;
   background-position: center;
@@ -220,22 +229,25 @@ body {
 
 /* Daikin page hero background */
 .daikin-hero {
+  /* Shown while the photo loads, or if it never does (2026-12-08): the
+     white text stays readable on navy instead of on white. */
+  background-color: #0f1a2e;
   --hero-gradient: linear-gradient(
     180deg,
     rgba(15, 26, 46, 0.8) 0%,
     rgba(15, 42, 80, 0.55) 45%,
     rgba(15, 26, 46, 0.88) 100%
   );
-  background-image: var(--hero-gradient), url("../assets/hero-daikin.jpg");
+  background-image: var(--hero-gradient), url("/assets/hero-daikin.jpg");
   background-image: var(--hero-gradient),
     -webkit-image-set(
-      url("../assets/hero-daikin.webp") type("image/webp") 1x,
-      url("../assets/hero-daikin.jpg") type("image/jpeg") 1x
+      url("/assets/hero-daikin.webp") type("image/webp") 1x,
+      url("/assets/hero-daikin.jpg") type("image/jpeg") 1x
     );
   background-image: var(--hero-gradient),
     image-set(
-      url("../assets/hero-daikin.webp") type("image/webp") 1x,
-      url("../assets/hero-daikin.jpg") type("image/jpeg") 1x
+      url("/assets/hero-daikin.webp") type("image/webp") 1x,
+      url("/assets/hero-daikin.jpg") type("image/jpeg") 1x
     );
   background-size: cover;
   background-position: center;
@@ -243,22 +255,25 @@ body {
 
 /* Value page hero background */
 .value-hero {
+  /* Shown while the photo loads, or if it never does (2026-12-08): the
+     white text stays readable on navy instead of on white. */
+  background-color: #0f1a2e;
   --hero-gradient: linear-gradient(
     180deg,
     rgba(15, 26, 46, 0.82) 0%,
     rgba(124, 42, 10, 0.55) 45%,
     rgba(15, 26, 46, 0.88) 100%
   );
-  background-image: var(--hero-gradient), url("../assets/hero-value.jpg");
+  background-image: var(--hero-gradient), url("/assets/hero-value.jpg");
   background-image: var(--hero-gradient),
     -webkit-image-set(
-      url("../assets/hero-value.webp") type("image/webp") 1x,
-      url("../assets/hero-value.jpg") type("image/jpeg") 1x
+      url("/assets/hero-value.webp") type("image/webp") 1x,
+      url("/assets/hero-value.jpg") type("image/jpeg") 1x
     );
   background-image: var(--hero-gradient),
     image-set(
-      url("../assets/hero-value.webp") type("image/webp") 1x,
-      url("../assets/hero-value.jpg") type("image/jpeg") 1x
+      url("/assets/hero-value.webp") type("image/webp") 1x,
+      url("/assets/hero-value.jpg") type("image/jpeg") 1x
     );
   background-size: cover;
   background-position: center;

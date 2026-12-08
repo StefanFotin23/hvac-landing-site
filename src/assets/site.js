@@ -11,6 +11,12 @@
 (function () {
   'use strict';
 
+  // Tells the inline script in base.njk that site.js is running, so it keeps
+  // the `js` class (and the scroll-reveal animation). If site.js arrives
+  // after that 3 s fallback already fired, the class stays off on purpose:
+  // re-adding it would hide content the visitor is already reading.
+  window.CaloricReady = true;
+
   // ---- Conversion events (2026-12-08) --------------------------------------
   // One place that reports leads to analytics. track() is a no-op until an
   // analytics tag (window.gtag) is on the page, and that tag is only meant to
@@ -242,10 +248,10 @@
       // same 2026-08-31 conversion pass (kept in sync manually since this
       // runs in the browser, not through Eleventy's filter).
       var WEBP_SIBLINGS = [
-        'assets/daikin-altherma-hybrid.jpg', 'assets/daikin-caseta-tavan.jpg',
-        'assets/daikin-duct-ascuns.jpg', 'assets/daikin-perfera-f-console.jpg',
-        'assets/daikin-perfera-w.jpg', 'assets/portfolio-pompa-caldura.jpg',
-        'assets/portfolio-vitrina-flori.jpg', 'assets/vitrina-refrigerare.jpg'
+        '/assets/daikin-altherma-hybrid.jpg', '/assets/daikin-caseta-tavan.jpg',
+        '/assets/daikin-duct-ascuns.jpg', '/assets/daikin-perfera-f-console.jpg',
+        '/assets/daikin-perfera-w.jpg', '/assets/portfolio-pompa-caldura.jpg',
+        '/assets/portfolio-vitrina-flori.jpg', '/assets/vitrina-refrigerare.jpg'
       ];
       productModalGallery.innerHTML = images.map(function (img) {
         var hasWebp = WEBP_SIBLINGS.indexOf(img.src) !== -1;
@@ -350,6 +356,11 @@
 
   // ---- Scroll-reveal animation ---------------------------------------------
   var revealEls = document.querySelectorAll('.reveal');
+  // No IntersectionObserver (very old browser): show everything right away
+  // instead of leaving it hidden.
+  if (revealEls.length && !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) { el.classList.add('in-view'); });
+  }
   if (revealEls.length && 'IntersectionObserver' in window) {
     var revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {

@@ -7,15 +7,15 @@
   needs the same isHome/prefix pattern nav.njk uses to build same-page vs.
   cross-page anchor links.
 #}
-{% set homeHref = "#home" if isHome else "index.html" %}
-{% set prefix = "" if isHome else "index.html" %}
+{% set homeHref = "#home" if isHome else "/" %}
+{% set prefix = "" if isHome else "/" %}
 <footer class="bg-ice-950 border-t border-white/10">
   <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 grid grid-cols-1 sm:grid-cols-3 gap-10 text-sm">
 
     <!-- Contact (NAP — repeated here for SEO/trust, same data as the Contact section) -->
     <div>
       <div class="flex items-center gap-2 mb-4">
-        <img src="assets/logo-caloric.png" alt="Sigla Caloric" class="w-8 h-8 shrink-0 object-contain">
+        <img src="/assets/logo-caloric.png" alt="Sigla Caloric" class="w-8 h-8 shrink-0 object-contain">
         <span class="text-lg font-extrabold text-white">{{ site.companyName }}</span>
       </div>
       <ul class="flex flex-col gap-2.5 text-ice-100/60">
@@ -50,10 +50,10 @@
       #}
       <div class="mt-4 flex flex-wrap items-center gap-3">
         <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener nofollow">
-          <img src="assets/anpc-sal.png" alt="Soluționarea Alternativă a Litigiilor (SAL) — ANPC" class="h-11 w-auto rounded-md">
+          <img src="/assets/anpc-sal.png" alt="Soluționarea Alternativă a Litigiilor (SAL) — ANPC" class="h-11 w-auto rounded-md">
         </a>
         <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener nofollow">
-          <img src="assets/anpc-sol.png" alt="Soluționarea Online a Litigiilor (SOL)" class="h-11 w-auto rounded-md">
+          <img src="/assets/anpc-sol.png" alt="Soluționarea Online a Litigiilor (SOL)" class="h-11 w-auto rounded-md">
         </a>
       </div>
     </div>
@@ -74,8 +74,8 @@
     <div>
       <p class="text-white font-semibold mb-4">Parteneri</p>
       <ul class="flex flex-col gap-2.5 text-ice-100/60">
-        <li><a href="daikin.html" class="hover:text-white transition-colors">Daikin — Partener Oficial</a></li>
-        <li><a href="value.html" class="hover:text-white transition-colors">Value — Distribuitor Unic</a></li>
+        <li><a href="/daikin/" class="hover:text-white transition-colors">Daikin — Partener Oficial</a></li>
+        <li><a href="/value/" class="hover:text-white transition-colors">Value — Distribuitor Unic</a></li>
       </ul>
       <a href="{{ site.facebookUrl }}" target="_blank" rel="noopener" aria-label="Pagina de Facebook Caloric"
          class="mt-4 inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/5 border border-white/10 text-ice-100/60 hover:text-white hover:bg-white/10 transition-colors">
@@ -94,7 +94,7 @@
   #}
   <div class="border-t border-white/10 py-6">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ice-100/50">
-      <p>&copy; <span id="year"></span> {{ site.companyName }}. Toate drepturile rezervate. &middot; <a href="privacy.html" class="hover:text-ice-100/90 hover:underline transition-colors">Politica de Confidențialitate</a></p>
+      <p>&copy; <span id="year"></span> {{ site.companyName }}. Toate drepturile rezervate. &middot; <a href="/confidentialitate/" class="hover:text-ice-100/90 hover:underline transition-colors">Politica de Confidențialitate</a></p>
       <p>Brăila, România</p>
     </div>
   </div>

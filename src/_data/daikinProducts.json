@@ -3,10 +3,10 @@
     "title": "Climatizare Rezidențială",
     "shortText": "Face cald iarna, răcoare vara — montaj rapid, fără renovări, control complet de pe telefon.",
     "modalText": "Face cald iarna, răcoare vara — o singură investiție, un singur aparat. Montaj, punere în funcțiune și service pentru gama completă Daikin, de la modele eficiente de bază până la seriile premium cu purificare și umidificare a aerului. Îl controlezi complet din aplicația de telefon — temperatură, program, moduri — de oriunde ești. În poză: Daikin Perfera W, unul dintre modelele pe care le montăm cel mai des — eficiență până la A+++ la răcire și încălzire.",
-    "image": "assets/daikin-perfera-w.jpg",
+    "image": "/assets/daikin-perfera-w.jpg",
     "imageAlt": "Aparat de aer condiționat Daikin Perfera W, montat pe perete",
     "modalImages": [
-      { "src": "assets/daikin-perfera-w.jpg", "alt": "Aparat de aer condiționat Daikin Perfera W, montat pe perete", "tag": null }
+      { "src": "/assets/daikin-perfera-w.jpg", "alt": "Aparat de aer condiționat Daikin Perfera W, montat pe perete", "tag": null }
     ]
   },
   {
@@ -21,11 +21,11 @@
     "title": "Pompe de Căldură Altherma",
     "shortText": "Soluția Daikin pentru renovări fără bătăi de cap: funcționează cu caloriferele pe care le ai deja și acoperă confortabil sarcini termice mari.",
     "modalText": "Alege automat modul cel mai economic de funcționare, în funcție de vreme și de necesarul de căldură al casei tale. Se instalează rapid, fără să schimbi conductele existente.",
-    "image": "assets/daikin-altherma-hybrid.jpg",
+    "image": "/assets/daikin-altherma-hybrid.jpg",
     "imageAlt": "Pompă de căldură Daikin Altherma, unitate interioară",
     "modalImages": [
-      { "src": "assets/daikin-altherma-hybrid.jpg", "alt": "Pompă de căldură Daikin Altherma, unitate interioară", "tag": null },
-      { "src": "assets/portfolio-pompa-caldura.jpg", "alt": "Instalație reală de pompă de căldură montată de Caloric", "tag": "Instalat de Noi" }
+      { "src": "/assets/daikin-altherma-hybrid.jpg", "alt": "Pompă de căldură Daikin Altherma, unitate interioară", "tag": null },
+      { "src": "/assets/portfolio-pompa-caldura.jpg", "alt": "Instalație reală de pompă de căldură montată de Caloric", "tag": "Instalat de Noi" }
     ]
   }
 ]

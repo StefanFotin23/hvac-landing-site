@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{# Resilience (2026-12-08): marks the page as "JS running" so .reveal blocks
+   may start hidden (see input.css). If site.js has not started within 3 s
+   (blocked, failed, very slow), the mark is removed and everything shows. #}
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.CaloricReady)document.documentElement.classList.remove('js')},3000);</script>
 <title>{{ title }}</title>
 <meta name="description" content="{{ description }}">
 {% if heroImage %}
@@ -19,10 +23,10 @@
      ă/ș/ț live in latin-ext. Paths must match the url() in site.css exactly
      (no query string) or the preload is wasted and the file is fetched twice.
      `crossorigin` is required for font preloads even on the same origin. #}
-<link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter-latin-ext-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/fa-solid-900-subset.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="assets/fonts/fa-brands-400-subset.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-ext-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fa-solid-900-subset.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/fa-brands-400-subset.woff" as="font" type="font/woff" crossorigin>
 
 <!-- SEO pass (2026-08-30): canonical + Open Graph/Twitter + JSON-LD.
      site.baseUrl is the single source of truth for the deployed URL (see
@@ -114,7 +118,7 @@
   "@type": "BreadcrumbList",
   "itemListElement": [
     {% for b in breadcrumb %}
-    { "@type": "ListItem", "position": {{ loop.index }}, "name": "{{ b.name }}", "item": "{{ site.baseUrl }}/{{ '' if b.url == 'index.html' else b.url }}" }{% if not loop.last %},{% endif %}
+    { "@type": "ListItem", "position": {{ loop.index }}, "name": "{{ b.name }}", "item": "{{ site.baseUrl }}{{ b.url }}" }{% if not loop.last %},{% endif %}
     {% endfor %}
   ]
 }
@@ -131,9 +135,9 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1a2e" media="(prefers-color-scheme: dark)">
 
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="{{ site.companyName }}">
 <meta name="apple-mobile-web-app-capable" content="yes">
 
@@ -142,7 +146,7 @@
      Inter is self-hosted inside this file too (see src/css/input.css) —
      no more fonts.googleapis.com/fonts.gstatic.com request, so no visitor
      IP goes to Google before consent (GDPR pass, 2026-08-30). -->
-<link rel="stylesheet" href="assets/css/site.css?v={{ site.buildTimestamp }}">
+<link rel="stylesheet" href="/assets/css/site.css?v={{ site.buildTimestamp }}">
 
 <!-- Font Awesome: self-hosted subset, compiled into site.css above
      (2026-08-30, see the comment block in src/css/input.css) — the CDN
@@ -163,7 +167,7 @@
 {% include "partials/product-modal.njk" %}
 {% if not hideConsentBanner %}{% include "partials/consent-banner.njk" %}{% endif %}
 
-<script src="assets/site.js?v={{ site.buildTimestamp }}" defer></script>
+<script src="/assets/site.js?v={{ site.buildTimestamp }}" defer></script>
 <!-- Web3Forms client script (renders the hCaptcha widget) is lazy-loaded from
      site.js once the visitor actually scrolls to #contact — see the
      "hCaptcha lazy-load" block there — instead of on every single page

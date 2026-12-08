@@ -57,12 +57,13 @@ module.exports = function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter("webpSrc", function (src) {
-    if (typeof src !== "string" || !src.startsWith("assets/") || !/\.jpe?g$/i.test(src)) {
+    // Accepts "/assets/foo.jpg" (absolute, 2026-12-08) or legacy "assets/foo.jpg".
+    if (typeof src !== "string" || !/^\/?assets\//.test(src) || !/\.jpe?g$/i.test(src)) {
       return null;
     }
-    const webpRelative = src.replace(/\.jpe?g$/i, ".webp");
-    const webpAbsolute = path.join(__dirname, "src", webpRelative);
-    return fs.existsSync(webpAbsolute) ? webpRelative : null;
+    const webpUrl = src.replace(/\.jpe?g$/i, ".webp");
+    const webpOnDisk = path.join(__dirname, "src", webpUrl.replace(/^\//, ""));
+    return fs.existsSync(webpOnDisk) ? webpUrl : null;
   });
 
   return {
