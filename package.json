@@ -15,5 +15,12 @@
     "@11ty/eleventy": "^2.0.1",
     "concurrently": "^8.2.2",
     "tailwindcss": "^3.4.13"
-  }
+  },
+  "browserslist": [
+    "since 2018",
+    "> 0.5%",
+    "not dead",
+    "not ie 11",
+    "not op_mini all"
+  ]
 }

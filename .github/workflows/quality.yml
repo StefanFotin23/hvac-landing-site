@@ -25,7 +25,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -33,6 +33,23 @@ jobs:
 
       - name: Build (Tailwind CSS + Eleventy)
         run: npm run build
+
+      # Browser policy = "browserslist" in package.json: every browser version
+      # released since 2018, plus anything above 0.5% usage in Romania.
+      - name: Browser compatibility, JS (blocking)
+        run: |
+          npm install --no-save --no-audit --no-fund eslint@9 eslint-plugin-compat@6
+          npx eslint --config eslint.config.cjs src/assets/site.js
+
+      - name: Browser compatibility, CSS (report only, see the run summary)
+        run: |
+          {
+            echo "### CSS features not supported by every browser in the policy"
+            echo "Most are progressive enhancements with a fallback; check new entries."
+            echo '```'
+            npx --yes doiuse@6 --browsers "$(npx --yes browserslist@4 | paste -sd, -)" src/assets/css/site.css || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Lighthouse CI (mobile, 3 runs per page)
         run: npx --yes @lhci/cli@0.14.x autorun
