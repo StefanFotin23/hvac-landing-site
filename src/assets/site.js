@@ -510,7 +510,11 @@
       submitLabel.textContent = 'Se trimite...';
       formResult.classList.add('hidden');
 
-      var payload = Object.fromEntries(new FormData(quoteForm).entries());
+      // FormData.forEach instead of Object.fromEntries: same result, but it
+      // also works on 2018 browsers (Chrome < 73, Safari < 12.1), where
+      // fromEntries would throw and the form would silently not send.
+      var payload = {};
+      new FormData(quoteForm).forEach(function (value, key) { payload[key] = value; });
 
       fetch(quoteForm.action, {
         method: 'POST',

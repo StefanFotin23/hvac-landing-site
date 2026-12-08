@@ -7,7 +7,7 @@
  *    with its own `title` + `cards`) instead of a flat `cards` list.
  *    index.njk renders subcategories when present, and falls back to the
  *    old flat `cards` rendering otherwise — so categories not migrated yet
- *    (Încălzire, Ventilație, Refrigerare Comercială & Industrial) keep
+ *    (Încălzire, Ventilație, Refrigerare Comercială & Industrială) keep
  *    working unchanged.
  *
  * 2. Cross-listed cards. Some equipment genuinely belongs in two places —
@@ -178,7 +178,7 @@ const raw = {
       id: "cat-refrigerare",
       icon: "fa-industry",
       theme: "ember",
-      title: "Refrigerare Comercială & Industrial",
+      title: "Refrigerare Comercială & Industrială",
       cards: [
         {
           id: "card-sisteme-industriale",
