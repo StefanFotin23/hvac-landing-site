@@ -14,7 +14,7 @@
      — it's a CSS background-image, which the browser's preload scanner
      can't discover until it has parsed and applied the stylesheet; this
      hint lets it start the fetch immediately, in parallel with CSS/JS. -->
-<link rel="preload" as="image" href="{{ heroImage }}" fetchpriority="high">
+<link rel="preload" as="image" href="{{ heroImage }}"{% if ".avif" in heroImage %} type="image/avif"{% endif %} fetchpriority="high">
 {% endif %}
 {# Font preloads (2026-12-08, CLS pass) — the four font files referenced
      from site.css. Without these the browser only discovers them after
@@ -24,7 +24,7 @@
      (no query string) or the preload is wasted and the file is fetched twice.
      `crossorigin` is required for font preloads even on the same origin. #}
 <link rel="preload" href="/assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-latin-ext-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-ro-ext-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fa-solid-900-subset.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/fonts/fa-brands-400-subset.woff" as="font" type="font/woff" crossorigin>
 
