@@ -30,13 +30,40 @@ module.exports = function (eleventyConfig) {
   // needed per-file. Only siteassets are eligible (not the Unsplash-hosted
   // stock photos used for a few service cards — those are hotlinked, not
   // ours to convert).
+  // gitLastmod(inputPath) — 2026-12-08, sitemap pass. A page's <lastmod> is
+  // the date of the newest commit touching the page itself OR anything every
+  // page is built from (layout/partials, _data, css). Before this, every URL
+  // got the build date, so the sitemap claimed "everything changed" on every
+  // deploy, which teaches Google to ignore lastmod. Needs full git history in
+  // CI (deploy.yml checks out with fetch-depth: 0); falls back to today if
+  // git isn't available.
+  const { execFileSync } = require("child_process");
+  const lastmodCache = new Map();
+  eleventyConfig.addFilter("gitLastmod", function (inputPath) {
+    if (lastmodCache.has(inputPath)) return lastmodCache.get(inputPath);
+    let date;
+    try {
+      date = execFileSync(
+        "git",
+        ["log", "-1", "--format=%cs", "--", inputPath, "src/_includes", "src/_data", "src/css"],
+        { encoding: "utf8" }
+      ).trim();
+    } catch (e) {
+      date = "";
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) date = new Date().toISOString().slice(0, 10);
+    lastmodCache.set(inputPath, date);
+    return date;
+  });
+
   eleventyConfig.addFilter("webpSrc", function (src) {
-    if (typeof src !== "string" || !src.startsWith("assets/") || !/\.jpe?g$/i.test(src)) {
+    // Accepts "/assets/foo.jpg" (absolute, 2026-12-08) or legacy "assets/foo.jpg".
+    if (typeof src !== "string" || !/^\/?assets\//.test(src) || !/\.jpe?g$/i.test(src)) {
       return null;
     }
-    const webpRelative = src.replace(/\.jpe?g$/i, ".webp");
-    const webpAbsolute = path.join(__dirname, "src", webpRelative);
-    return fs.existsSync(webpAbsolute) ? webpRelative : null;
+    const webpUrl = src.replace(/\.jpe?g$/i, ".webp");
+    const webpOnDisk = path.join(__dirname, "src", webpUrl.replace(/^\//, ""));
+    return fs.existsSync(webpOnDisk) ? webpUrl : null;
   });
 
   return {

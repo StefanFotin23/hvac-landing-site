@@ -11,6 +11,40 @@
 (function () {
   'use strict';
 
+  // Tells the inline script in base.njk that site.js is running, so it keeps
+  // the `js` class (and the scroll-reveal animation). If site.js arrives
+  // after that 3 s fallback already fired, the class stays off on purpose:
+  // re-adding it would hide content the visitor is already reading.
+  window.CaloricReady = true;
+
+  // ---- Conversion events (2026-12-08) --------------------------------------
+  // One place that reports leads to analytics. track() is a no-op until an
+  // analytics tag (window.gtag) is on the page, and that tag is only meant to
+  // load after the visitor accepts the consent banner (plan task T10), so
+  // this block changes nothing until GA4 exists. Event names follow GA4's
+  // recommended `generate_lead`; the click_* ones are ours. Never pass name,
+  // phone or email here: personal data is not allowed in GA4.
+  function track(name, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  }
+  window.CaloricTrack = track;
+
+  // Phone / WhatsApp / email clicks, from any link on any page. link_location
+  // = the nearest section id (hero, contact...) or header/footer/nav, so we
+  // can tell which call-to-action people actually use. A link can override
+  // it with data-loc="...".
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var area = a.closest('section[id], header, footer, nav');
+    var where = a.getAttribute('data-loc') || (area && (area.id || area.tagName.toLowerCase())) || 'page';
+    var params = { link_location: where, page_label: document.body.getAttribute('data-page') || '' };
+    if (href.indexOf('tel:') === 0) track('click_call', params);
+    else if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1) track('click_whatsapp', params);
+    else if (href.indexOf('mailto:') === 0 || href.indexOf('/cdn-cgi/l/email-protection') !== -1) track('click_email', params);
+  });
+
   // ---- Footer year -------------------------------------------------------
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -214,10 +248,10 @@
       // same 2026-08-31 conversion pass (kept in sync manually since this
       // runs in the browser, not through Eleventy's filter).
       var WEBP_SIBLINGS = [
-        'assets/daikin-altherma-hybrid.jpg', 'assets/daikin-caseta-tavan.jpg',
-        'assets/daikin-duct-ascuns.jpg', 'assets/daikin-perfera-f-console.jpg',
-        'assets/daikin-perfera-w.jpg', 'assets/portfolio-pompa-caldura.jpg',
-        'assets/portfolio-vitrina-flori.jpg', 'assets/vitrina-refrigerare.jpg'
+        '/assets/daikin-altherma-hybrid.jpg', '/assets/daikin-caseta-tavan.jpg',
+        '/assets/daikin-duct-ascuns.jpg', '/assets/daikin-perfera-f-console.jpg',
+        '/assets/daikin-perfera-w.jpg', '/assets/portfolio-pompa-caldura.jpg',
+        '/assets/portfolio-vitrina-flori.jpg', '/assets/vitrina-refrigerare.jpg'
       ];
       productModalGallery.innerHTML = images.map(function (img) {
         var hasWebp = WEBP_SIBLINGS.indexOf(img.src) !== -1;
@@ -322,6 +356,11 @@
 
   // ---- Scroll-reveal animation ---------------------------------------------
   var revealEls = document.querySelectorAll('.reveal');
+  // No IntersectionObserver (very old browser): show everything right away
+  // instead of leaving it hidden.
+  if (revealEls.length && !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) { el.classList.add('in-view'); });
+  }
   if (revealEls.length && 'IntersectionObserver' in window) {
     var revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -482,6 +521,12 @@
         .then(function (data) {
           formResult.classList.remove('hidden');
           if (data.success) {
+            // Counted only on a confirmed send, not on the button click.
+            track('generate_lead', {
+              form_id: 'quote-form',
+              county: payload.city || '',
+              page_label: document.body.getAttribute('data-page') || '',
+            });
             formResult.textContent = 'Mulțumim! Cererea ta a fost trimisă. Te contactăm în curând.';
             formResult.className = 'text-sm font-medium text-center text-green-600';
             quoteForm.reset();

@@ -65,6 +65,14 @@ module.exports = {
     "Argeș", "Bacău", "Dâmbovița", "Prahova", "Covasna", "Neamț", "Giurgiu",
   ],
   facebookUrl: "https://www.facebook.com/people/Caloric/100083597462753/",
+  // Google Business Profile (2026-12-08) — the Maps listing's stable cid
+  // URL, linked from JSON-LD sameAs so Google can tie the site to the
+  // profile without guessing.
+  googleBusinessUrl: "https://maps.google.com/?cid=9226844597676243269",
+  // Pin coordinates, copied from the Google Business Profile listing
+  // (2026-12-08). The JSON-LD used to carry 45.2559, 27.9617 — about 2.4 km
+  // south of the actual pin. Keep these equal to the profile's pin.
+  geo: { lat: 45.2777489, lng: 27.9593001 },
   facebookPagePluginSrc:
     "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D100083597462753&tabs=timeline&width=360&height=480&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false",
   mapEmbedSrc:

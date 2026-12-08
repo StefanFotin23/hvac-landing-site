@@ -1,0 +1,44 @@
+name: Quality checks
+
+# Builds the site exactly like deploy.yml, then runs Lighthouse CI and a
+# local link check on the output. Separate from the deploy on purpose: a
+# failure here shows up as a red check on the commit / PR, but does not
+# block a deploy (yet). Thresholds live in lighthouserc.json.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # sitemap lastmod reads git history, same as deploy.yml
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (Tailwind CSS + Eleventy)
+        run: npm run build
+
+      - name: Lighthouse CI (mobile, 3 runs per page)
+        run: npx --yes @lhci/cli@0.14.x autorun
+
+      - name: Link check (local links only)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --root-dir ${{ github.workspace }}/_site _site
+          fail: true

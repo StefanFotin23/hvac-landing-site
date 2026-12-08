@@ -42,10 +42,10 @@ const raw = {
                 "Aparat de aer condiționat clasic, pentru o cameră sau un apartament — face cald iarna, răcoare vara, montaj rapid, fără renovări. Controlezi totul de pe telefon.",
               modalText:
                 "Soluția clasică pentru o cameră sau un apartament: montaj rapid, fără renovări, eficiență ridicată la răcire și încălzire. În poză: Daikin Perfera W, unul dintre modelele pe care le montăm cel mai des. Îl controlezi complet din aplicația de telefon — temperatură, program, moduri — de oriunde ești.",
-              image: "assets/daikin-perfera-w.jpg",
+              image: "/assets/daikin-perfera-w.jpg",
               imageAlt: "Aparat de aer condiționat Daikin Perfera W, montat pe perete",
               modalImages: [
-                { src: "assets/daikin-perfera-w.jpg", alt: "Aparat de aer condiționat Daikin Perfera W, montat pe perete într-o cameră de zi", tag: null },
+                { src: "/assets/daikin-perfera-w.jpg", alt: "Aparat de aer condiționat Daikin Perfera W, montat pe perete într-o cameră de zi", tag: null },
               ],
             },
             {
@@ -55,10 +55,10 @@ const raw = {
                 "O singură unitate exterioară pentru mai multe camere — ideal pentru case și apartamente mai mari.",
               modalText:
                 "O singură unitate exterioară alimentează mai multe unități interioare, fiecare cu temperatura ei — ideal când vrei să climatizezi 2-5 camere fără să umpli fațada casei de unități exterioare. Potrivit pentru case și apartamente mai mari.",
-              image: "assets/diagrama-multi-split.png",
+              image: "/assets/diagrama-multi-split.png",
               imageAlt: "Diagramă Daikin: o unitate exterioară alimentează până la 5 unități interioare, câte una în fiecare cameră",
               modalImages: [
-                { src: "assets/diagrama-multi-split.png", alt: "Diagramă Daikin: o unitate exterioară alimentează până la 5 unități interioare, câte una în fiecare cameră", tag: null },
+                { src: "/assets/diagrama-multi-split.png", alt: "Diagramă Daikin: o unitate exterioară alimentează până la 5 unități interioare, câte una în fiecare cameră", tag: null },
               ],
             },
             { ref: "card-consola-parapet", note: "Se montează și individual, ca aparat de climatizare de sine stătător." },
@@ -75,10 +75,10 @@ const raw = {
                 "Ascunse complet în tavanul fals — climatizare invizibilă, fără unități aparente pe pereți.",
               modalText:
                 "Unitatea stă complet ascunsă în tavanul fals — se văd doar grilele de refulare, discret integrate în tavan. Dimensiuni compacte, potrivite în spații înguste, cu opțiune de autocurățare pentru eficiență și fiabilitate pe termen lung.",
-              image: "assets/daikin-duct-ascuns.jpg",
+              image: "/assets/daikin-duct-ascuns.jpg",
               imageAlt: "Unitate Daikin necarcasată, de tip duct, pentru montare ascunsă în tavan fals",
               modalImages: [
-                { src: "assets/daikin-duct-ascuns.jpg", alt: "Unitate Daikin necarcasată, de tip duct, pentru montare ascunsă în tavan fals", tag: null },
+                { src: "/assets/daikin-duct-ascuns.jpg", alt: "Unitate Daikin necarcasată, de tip duct, pentru montare ascunsă în tavan fals", tag: null },
               ],
             },
             {
@@ -88,10 +88,10 @@ const raw = {
                 "Montate în tavan, cu distribuție uniformă a aerului — potrivite pentru birouri și magazine.",
               modalText:
                 "Montate la nivelul tavanului, cu jet de aer pe 360° pentru o distribuție uniformă a temperaturii în toată încăperea — soluția potrivită pentru birouri, magazine și spații comerciale cu tavan fals.",
-              image: "assets/daikin-caseta-tavan.jpg",
+              image: "/assets/daikin-caseta-tavan.jpg",
               imageAlt: "Unitate de climatizare Daikin tip casetă, montată vizibil în tavanul unui spațiu comercial",
               modalImages: [
-                { src: "assets/daikin-caseta-tavan.jpg", alt: "Unitate de climatizare Daikin tip casetă, montată vizibil în tavanul unui spațiu comercial", tag: null },
+                { src: "/assets/daikin-caseta-tavan.jpg", alt: "Unitate de climatizare Daikin tip casetă, montată vizibil în tavanul unui spațiu comercial", tag: null },
               ],
             },
           ],
@@ -142,10 +142,10 @@ const raw = {
           shortText: "Boilere cu pompă de căldură — apă caldă tot anul, cu un consum electric de câteva ori mai mic.",
           modalText:
             "Boiler cu pompă de căldură: apă caldă tot anul, cu un consum electric de câteva ori mai mic decât o rezistență electrică clasică. În poză: Daikin Altherma M HW, unitatea monobloc dedicată producerii de apă caldă menajeră.",
-          image: "assets/daikin-altherma-m-hw.jpg",
+          image: "/assets/daikin-altherma-m-hw.jpg",
           imageAlt: "Daikin Altherma M HW, pompă de căldură monobloc pentru apă caldă menajeră",
           modalImages: [
-            { src: "assets/daikin-altherma-m-hw.jpg", alt: "Daikin Altherma M HW, pompă de căldură monobloc pentru apă caldă menajeră", tag: null },
+            { src: "/assets/daikin-altherma-m-hw.jpg", alt: "Daikin Altherma M HW, pompă de căldură monobloc pentru apă caldă menajeră", tag: null },
           ],
         },
         // Full card defined once, under Climatizare > Aer Condiționat
@@ -199,10 +199,10 @@ const raw = {
             "Vitrine frigorifice verticale pentru băuturi și produse răcite, camere și instalații de refrigerare/congelare pentru comerț — de la o florărie, până la lanțuri și spații HoReCa. Personalizăm fiecare soluție pentru produsul tău.",
           modalText:
             "Vitrine frigorifice verticale pentru băuturi și produse răcite, camere și instalații de refrigerare/congelare pentru comerț — de la o florărie, până la lanțuri și spații HoReCa. Personalizăm fiecare soluție pentru produsul tău: temperatură, umiditate și distribuție a aerului potrivite exact cu ce vinzi.",
-          image: "assets/vitrina-refrigerare.jpg",
+          image: "/assets/vitrina-refrigerare.jpg",
           imageAlt: "Vitrine frigorifice verticale cu băuturi și produse răcite, montate de Caloric",
           modalImages: [
-            { src: "assets/vitrina-refrigerare.jpg", alt: "Vitrine frigorifice verticale cu băuturi și produse răcite, montate de Caloric", tag: null },
+            { src: "/assets/vitrina-refrigerare.jpg", alt: "Vitrine frigorifice verticale cu băuturi și produse răcite, montate de Caloric", tag: null },
           ],
         },
       ],
@@ -221,10 +221,10 @@ const raw = {
       shortText: "Montaj jos, sub fereastră — o alternativă discretă acolo unde montajul pe perete înalt nu e posibil.",
       modalText:
         "Montaj jos, la nivelul pardoselii sau sub fereastră — alternativa discretă acolo unde montajul pe perete înalt nu e posibil sau nu arată bine. În poză: Daikin Perfera F, cu încălzire accelerată și încălzire a pardoselii.",
-      image: "assets/daikin-perfera-f-console.jpg",
+      image: "/assets/daikin-perfera-f-console.jpg",
       imageAlt: "Unitate de interior Daikin Perfera F, montată la nivelul pardoselii",
       modalImages: [
-        { src: "assets/daikin-perfera-f-console.jpg", alt: "Unitate de interior Daikin Perfera F, montată la nivelul pardoselii într-o cameră de zi", tag: null },
+        { src: "/assets/daikin-perfera-f-console.jpg", alt: "Unitate de interior Daikin Perfera F, montată la nivelul pardoselii într-o cameră de zi", tag: null },
       ],
     },
   ],

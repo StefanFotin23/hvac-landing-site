@@ -2,9 +2,14 @@
 permalink: "sitemap.xml"
 eleventyExcludeFromCollections: true
 ---
+{#- 2026-12-08: generated from the page collection instead of a hand-written
+    list, so a new page lands here automatically. A page opts out with
+    `sitemap: false` in its front matter (privacy.njk does). URLs come from
+    page.url, so the homepage is listed as https://caloric.ro/, the same URL
+    its canonical names. lastmod: see the gitLastmod filter in .eleventy.js. -#}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>{{ site.baseUrl }}/index.html</loc><lastmod>{{ site.buildDate }}</lastmod></url>
-  <url><loc>{{ site.baseUrl }}/daikin.html</loc><lastmod>{{ site.buildDate }}</lastmod></url>
-  <url><loc>{{ site.baseUrl }}/value.html</loc><lastmod>{{ site.buildDate }}</lastmod></url>
+{%- for p in collections.all %}{% if p.data.sitemap !== false %}
+  <url><loc>{{ site.baseUrl }}{{ p.url }}</loc><lastmod>{{ p.inputPath | gitLastmod }}</lastmod></url>
+{%- endif %}{% endfor %}
 </urlset>
