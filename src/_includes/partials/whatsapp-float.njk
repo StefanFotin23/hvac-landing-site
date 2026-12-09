@@ -9,7 +9,7 @@
   :has() rule in input.css) so the two don't visually collide in the same
   corner — no JS needed for that.
 #}
-<a id="whatsapp-float" href="{{ site.whatsappHref }}" target="_blank" rel="noopener" aria-label="Scrie-ne pe WhatsApp"
+<a id="whatsapp-float" href="{{ pageLabel | whatsappLink }}" target="_blank" rel="noopener" aria-label="Scrie-ne pe WhatsApp"
    class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1fbd5a] text-white flex items-center justify-center shadow-xl shadow-green-900/30 transition-all hover:-translate-y-0.5">
   {% icon "whatsapp", "text-2xl" %}
 </a>

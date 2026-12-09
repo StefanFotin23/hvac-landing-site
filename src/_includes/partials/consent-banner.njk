@@ -68,22 +68,26 @@
       </fieldset>
     </form>
 
-    <div class="mt-4 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3">
-      <button type="button" id="consent-toggle-settings" aria-controls="consent-settings" aria-expanded="false"
-              class="inline-flex items-center justify-center text-sm font-semibold text-ice-700 dark:text-ice-300 hover:underline px-3 py-2.5">
-        Setări
-      </button>
-      <button type="button" id="consent-save" hidden
-              class="inline-flex items-center justify-center font-semibold text-sm px-5 py-2.5 rounded-lg border border-ice-300 dark:border-ice-700 text-ice-900 dark:text-ice-100 hover:bg-ice-50 dark:hover:bg-ice-800 transition-colors">
-        Salvează alegerea
+    {# Source order = order on a phone, top to bottom: Accept, Refuz, then
+       Setări (keyboard pass, 2026-12-10: the old column-reverse showed
+       Accept first but Tab reached Setări first). From sm up, row-reverse
+       keeps the desktop layout: Setări · (Salvează) · Refuz tot · Accept tot. #}
+    <div class="mt-4 flex flex-col sm:flex-row-reverse sm:items-center sm:justify-start gap-3">
+      <button type="button" id="consent-accept"
+              class="inline-flex items-center justify-center font-semibold text-sm px-6 py-2.5 rounded-lg bg-ice-700 hover:bg-ice-800 text-white transition-colors">
+        Accept tot
       </button>
       <button type="button" id="consent-reject"
               class="inline-flex items-center justify-center font-semibold text-sm px-6 py-2.5 rounded-lg bg-ice-700 hover:bg-ice-800 text-white transition-colors">
         Refuz tot
       </button>
-      <button type="button" id="consent-accept"
-              class="inline-flex items-center justify-center font-semibold text-sm px-6 py-2.5 rounded-lg bg-ice-700 hover:bg-ice-800 text-white transition-colors">
-        Accept tot
+      <button type="button" id="consent-save" hidden
+              class="inline-flex items-center justify-center font-semibold text-sm px-5 py-2.5 rounded-lg border border-ice-300 dark:border-ice-700 text-ice-900 dark:text-ice-100 hover:bg-ice-50 dark:hover:bg-ice-800 transition-colors">
+        Salvează alegerea
+      </button>
+      <button type="button" id="consent-toggle-settings" aria-controls="consent-settings" aria-expanded="false"
+              class="inline-flex items-center justify-center text-sm font-semibold text-ice-700 dark:text-ice-300 hover:underline px-3 py-2.5">
+        Setări
       </button>
     </div>
   </div>

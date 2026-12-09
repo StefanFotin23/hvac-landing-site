@@ -54,6 +54,20 @@ eleventyExcludeFromCollections: true
         Sună-ne: {{ site.phone }}
       </a>
     </div>
+
+    {# Useful next steps instead of a dead end (2026-12-10): the most
+       visited pages, service pages as they are published, contact. #}
+    <nav aria-label="Pagini utile" class="mt-10 text-left">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-ice-700 dark:text-ice-300">Poate căutai</h2>
+      <ul class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-ice-900 dark:text-ice-100">
+        {% for s in collections.services %}{% if not s.data.noindex %}
+        <li><a href="{{ site.baseUrl }}{{ s.url }}" class="block rounded-lg px-3 py-2 hover:bg-ice-50 dark:hover:bg-ice-900 underline-offset-2 hover:underline">{{ s.data.navTitle or s.data.title }}</a></li>
+        {% endif %}{% endfor %}
+        {% for l in site404Links %}
+        <li><a href="{{ site.baseUrl }}{{ l.url }}" class="block rounded-lg px-3 py-2 hover:bg-ice-50 dark:hover:bg-ice-900 underline-offset-2 hover:underline">{{ l.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
   </div>
 
 </body>

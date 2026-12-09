@@ -234,6 +234,25 @@ def main():
         return days >= 14, f"expires {expires:%Y-%m-%d} ({days} days)"
 
     c.run("certificate", "error", "TLS certificate valid for at least 14 more days", certificate)
+    # Domain registration (2026-12-10): a .ro domain that lapses takes the
+    # site down for good. RoTLD's whois (TCP 43) reports "Expires On".
+    def domain_expiry():
+        host = urlparse(base).hostname or "caloric.ro"
+        try:
+            with socket.create_connection(("whois.rotld.ro", 43), timeout=15) as sock:
+                sock.sendall(f"{host}\r\n".encode())
+                data = b""
+                while chunk := sock.recv(4096):
+                    data += chunk
+        except OSError as e:
+            return True, f"not checked, whois unreachable ({e})"  # a whois outage must not raise an alarm
+        m = re.search(rb"Expires On:\s*(\d{4}-\d{2}-\d{2})", data)
+        if not m:
+            return True, "not checked, no 'Expires On' in the whois answer"
+        days = (datetime.fromisoformat(m.group(1).decode()).replace(tzinfo=timezone.utc) - datetime.now(timezone.utc)).days
+        return days > 45, f"registered until {m.group(1).decode()} ({days} days)"
+
+    c.run("domain", "error", "caloric.ro registration valid for more than 45 days", domain_expiry)
     c.run("ttfb", "warning", "Homepage responds in under 800 ms from the CI runner", lambda: (ttfb < 0.8, f"{ttfb * 1000:.0f} ms"))
 
     # ---- Report --------------------------------------------------------------
