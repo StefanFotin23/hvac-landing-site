@@ -63,6 +63,14 @@ module.exports = {
   // URL, linked from JSON-LD sameAs so Google can tie the site to the
   // profile without guessing.
   googleBusinessUrl: "https://maps.google.com/?cid=9226844597676243269",
+  // Visit statistics, loaded ONLY after the visitor accepts "Statistici" in
+  // the consent banner (partials/consent-banner.njk + site.js). Both IDs are
+  // public by design: they end up in every page's HTML/JS for any site that
+  // uses these tools; neither grants access to the data.
+  analytics: {
+    ga4MeasurementId: "G-T80QZT015F",
+    cloudflareBeaconToken: "24bc4eaad2b14dc7974edbfa8a629a6a", // gitleaks:allow (public beacon id)
+  },
   // Pin coordinates, copied from the Google Business Profile listing
   // (2026-12-08). The JSON-LD used to carry 45.2559, 27.9617 — about 2.4 km
   // south of the actual pin. Keep these equal to the profile's pin.

@@ -1,48 +1,90 @@
 {#
-  Bottom consent banner (GDPR pass, part 2 — 2026-08-30/31; wording
-  shortened 2026-09-03). The site is already compliant without this: every
-  .embed-gate (see contact.njk, index.njk) only loads Google Maps / the
-  Facebook Page Plugin on an explicit click, so consent is already obtained
-  per-embed. This banner is a convenience layer on top — one "Accept" loads
-  both at once and remembers the choice (localStorage) for next time,
-  instead of clicking each card.
+  Consent banner v2 (2026-12-09, plan task T10). Three purposes, each off
+  until the visitor turns it on:
 
-  Accept and Refuz are deliberately the same size/effort (both one click,
-  same visual weight) — CNIL fined Google and Facebook in 2022 for banners
-  where "accept" was prominent and "reject" was hidden or buried; that
-  asymmetry is what actually creates legal exposure, not the presence of
-  a banner. No pre-ticked boxes, no accept-by-default on dismiss.
+    - Necesare: always on, no choice to make. Only what the site needs to
+      work: remembering this choice, and hCaptcha on the contact form.
+    - Statistici: Google Analytics 4 + Cloudflare Web Analytics, and keeping
+      the "pages you looked at" summary for the form across pages.
+    - Conținut extern: the Google Maps map and the Facebook page.
 
-  Text kept deliberately minimal (owner call, 2026-09-03 — most visitors
-  just click through and don't want to read a paragraph first). Every
-  legal specific this used to spell out inline (what's loaded, when, what
-  the click-to-load mechanism does, retention, etc.) already lives in full
-  on privacy.html §8 — "Detalii complete" links straight there. Not shown
-  on privacy.html itself (see hideConsentBanner in base.njk): that page
-  has no embed-gates to act on, and it already IS the "Detalii complete"
-  destination, so a second banner there would just be a confusing extra
-  step for no reason.
+  What the rules ask for, and how this banner does it (GDPR art. 4(11) and
+  7, Law 506/2004 art. 4(5), EDPB guidelines 05/2020 and 03/2022, CNIL):
+    - Rejecting is exactly as easy as accepting: "Refuz tot" and
+      "Accept tot" are side by side, same size, same style, one click each.
+    - Nothing loads, and nothing is stored on the device beyond the choice
+      itself, before a "yes". Closing or ignoring the banner is not a yes.
+    - Granular: "Setări" lists each purpose with its own switch; none is
+      pre-ticked.
+    - Withdrawing is as easy as giving: "Setări cookie" in every page's
+      footer reopens this panel; turning a purpose off removes its cookies
+      and reloads the page so its scripts are gone.
+    - The choice is asked again after 6 months, and whenever the list of
+      purposes changes (CONSENT_VERSION in site.js).
+  The banner holds no legal text of its own: the details live on
+  /confidentialitate/ §8, linked from here.
+
+  Rendered on every page. On /confidentialitate/ it does not pop up by
+  itself (data-autoshow="false", that page is where the details are), but
+  "Setări cookie" in the footer still opens it there.
 #}
-<div id="consent-banner" role="region" aria-label="Consimțământ pentru conținut extern" aria-live="polite" class="fixed bottom-0 inset-x-0 z-50 hidden px-4 pb-4">
-  <div class="max-w-5xl mx-auto rounded-2xl border border-ice-200 dark:border-ice-800 bg-white dark:bg-ice-900 shadow-2xl p-5 sm:p-6">
-    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-      <div class="flex items-start gap-3 flex-1">
-        {% icon "shield-halved", "text-ice-500 dark:text-ice-300 text-xl mt-0.5 shrink-0" %}
-        <p class="text-sm text-ice-900/80 dark:text-ice-100/80 leading-relaxed">
-          Folosim conținut extern de la <strong>Google Maps</strong> și <strong>Facebook</strong>, doar cu acordul tău.
-          <a href="/confidentialitate/" class="text-ice-700 dark:text-ice-300 font-semibold hover:underline whitespace-nowrap">Detalii complete &rarr;</a>
-        </p>
-      </div>
-      <div class="flex items-center gap-3 shrink-0">
-        <button type="button" id="consent-reject"
-                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 border border-ice-300 dark:border-ice-700 text-ice-900 dark:text-ice-100 font-semibold text-sm px-5 py-2.5 rounded-lg hover:bg-ice-50 dark:hover:bg-ice-800 transition-colors">
-          Refuz
-        </button>
-        <button type="button" id="consent-accept"
-                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-ice-500 hover:bg-ice-400 text-ice-950 font-semibold text-sm px-5 py-2.5 rounded-lg shadow-lg shadow-ice-900/20 transition-colors">
-          Accept
-        </button>
-      </div>
+<div id="consent-banner" role="region" aria-label="Preferințe de confidențialitate" class="fixed bottom-0 inset-x-0 z-50 hidden px-4 pb-4"
+     data-autoshow="{{ 'false' if hideConsentBanner else 'true' }}"
+     data-ga4="{{ site.analytics.ga4MeasurementId }}"
+     data-cf-token="{{ site.analytics.cloudflareBeaconToken }}">
+  <div class="max-w-5xl mx-auto rounded-2xl border border-ice-200 dark:border-ice-800 bg-white dark:bg-ice-900 shadow-2xl p-5 sm:p-6 max-h-[85vh] overflow-y-auto">
+    <div class="flex items-start gap-3">
+      {% icon "shield-halved", "text-ice-500 dark:text-ice-300 text-xl mt-0.5 shrink-0" %}
+      <p class="text-sm text-ice-900/80 dark:text-ice-100/80 leading-relaxed">
+        Cu acordul tău folosim <strong>statistici de vizită</strong> (Google Analytics, Cloudflare), ca să vedem ce pagini sunt utile, și <strong>conținut extern</strong> (Google Maps, Facebook). Fără reclame și fără profilare. Poți schimba oricând alegerea din „Setări cookie”, jos în pagină.
+        <a href="/confidentialitate/#cookie" class="text-ice-700 dark:text-ice-300 font-semibold hover:underline whitespace-nowrap">Detalii &rarr;</a>
+      </p>
+    </div>
+
+    <form id="consent-settings" class="mt-5 border-t border-ice-100 dark:border-ice-800 pt-4 flex flex-col gap-3" hidden>
+      <fieldset>
+        <legend class="sr-only">Alege ce accepți</legend>
+        <div class="flex items-start gap-3 py-2">
+          <input type="checkbox" id="consent-necessary" checked disabled class="mt-1 w-5 h-5 shrink-0 accent-ice-600">
+          <label for="consent-necessary" class="text-sm">
+            <span class="font-semibold text-ice-950 dark:text-ice-50">Necesare</span> <span class="text-ice-900/60 dark:text-ice-100/60">(mereu active)</span><br>
+            <span class="text-ice-900/70 dark:text-ice-100/70">Țin minte alegerea de aici și protejează formularul de contact de spam (hCaptcha).</span>
+          </label>
+        </div>
+        <div class="flex items-start gap-3 py-2">
+          <input type="checkbox" id="consent-analytics" name="analytics" class="mt-1 w-5 h-5 shrink-0 accent-ice-600">
+          <label for="consent-analytics" class="text-sm">
+            <span class="font-semibold text-ice-950 dark:text-ice-50">Statistici</span><br>
+            <span class="text-ice-900/70 dark:text-ice-100/70">Google Analytics 4 și Cloudflare Web Analytics: câte vizite avem, ce pagini se citesc, ce butoane de contact sunt folosite, cât de repede se încarcă site-ul. Tot aici, paginile văzute se adaugă la cererea de ofertă, dacă o trimiți.</span>
+          </label>
+        </div>
+        <div class="flex items-start gap-3 py-2">
+          <input type="checkbox" id="consent-external" name="external" class="mt-1 w-5 h-5 shrink-0 accent-ice-600">
+          <label for="consent-external" class="text-sm">
+            <span class="font-semibold text-ice-950 dark:text-ice-50">Conținut extern</span><br>
+            <span class="text-ice-900/70 dark:text-ice-100/70">Harta Google Maps și pagina noastră de Facebook. Se pot încărca și individual, din butonul fiecăreia.</span>
+          </label>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="mt-4 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3">
+      <button type="button" id="consent-toggle-settings" aria-controls="consent-settings" aria-expanded="false"
+              class="inline-flex items-center justify-center text-sm font-semibold text-ice-700 dark:text-ice-300 hover:underline px-3 py-2.5">
+        Setări
+      </button>
+      <button type="button" id="consent-save" hidden
+              class="inline-flex items-center justify-center font-semibold text-sm px-5 py-2.5 rounded-lg border border-ice-300 dark:border-ice-700 text-ice-900 dark:text-ice-100 hover:bg-ice-50 dark:hover:bg-ice-800 transition-colors">
+        Salvează alegerea
+      </button>
+      <button type="button" id="consent-reject"
+              class="inline-flex items-center justify-center font-semibold text-sm px-6 py-2.5 rounded-lg bg-ice-700 hover:bg-ice-800 text-white transition-colors">
+        Refuz tot
+      </button>
+      <button type="button" id="consent-accept"
+              class="inline-flex items-center justify-center font-semibold text-sm px-6 py-2.5 rounded-lg bg-ice-700 hover:bg-ice-800 text-white transition-colors">
+        Accept tot
+      </button>
     </div>
   </div>
 </div>

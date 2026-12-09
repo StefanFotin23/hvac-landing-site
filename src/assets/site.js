@@ -17,6 +17,76 @@
   // re-adding it would hide content the visitor is already reading.
   window.CaloricReady = true;
 
+  // ---- Consent (2026-12-09, plan task T10) ---------------------------------
+  // The visitor's choice per purpose, from the banner in
+  // partials/consent-banner.njk. Everything optional checks consent()
+  // before it loads or stores anything. Kept in localStorage (the one thing
+  // stored without asking: the answer itself, which the law allows as
+  // strictly necessary) for 6 months, then asked again. CONSENT_VERSION goes
+  // up whenever the list of purposes changes, which also asks again.
+  var CONSENT_KEY = 'caloric_consent';
+  var CONSENT_VERSION = 2;
+  var CONSENT_MAX_AGE_MS = 182 * 24 * 60 * 60 * 1000;
+  var consentState = null; // null = not asked yet / expired
+
+  (function readConsent() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null');
+      if (saved && saved.v === CONSENT_VERSION && typeof saved.ts === 'number' && Date.now() - saved.ts < CONSENT_MAX_AGE_MS) {
+        consentState = { analytics: saved.analytics === true, external: saved.external === true, ts: saved.ts };
+      }
+    } catch (e) { /* storage blocked: the banner simply asks on every page */ }
+  })();
+
+  function consent() {
+    return consentState || { analytics: false, external: false, ts: 0 };
+  }
+  window.CaloricConsent = consent;
+
+  // Statistics, only ever called with "Statistici" accepted. Google
+  // Analytics 4 in Consent Mode with everything ad-related denied (no ads,
+  // no Google signals, no ad personalization), _ga cookies limited to
+  // 6 months; plus the Cloudflare Web Analytics beacon (no cookies, also
+  // reports real loading times). IDs come from the banner's data-*
+  // attributes (src/_data/site.js), not from this file.
+  var analyticsLoaded = false;
+  function loadAnalytics() {
+    if (analyticsLoaded) return;
+    analyticsLoaded = true;
+    var banner = document.getElementById('consent-banner');
+    var ga4 = banner && banner.getAttribute('data-ga4');
+    var cfToken = banner && banner.getAttribute('data-cf-token');
+    if (ga4) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', {
+        analytics_storage: 'granted',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      window.gtag('js', new Date());
+      window.gtag('config', ga4, {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        cookie_expires: 182 * 24 * 60 * 60,
+        cookie_flags: 'SameSite=Lax;Secure'
+      });
+      var g = document.createElement('script');
+      g.async = true;
+      g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4);
+      document.head.appendChild(g);
+    }
+    if (cfToken) {
+      var c = document.createElement('script');
+      c.defer = true;
+      c.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      c.setAttribute('data-cf-beacon', JSON.stringify({ token: cfToken }));
+      document.head.appendChild(c);
+    }
+  }
+  if (consent().analytics) loadAnalytics();
+
   // ---- Conversion events (2026-12-08) --------------------------------------
   // One place that reports leads to analytics. track() is a no-op until an
   // analytics tag (window.gtag) is on the page, and that tag is only meant to
@@ -57,19 +127,26 @@
   // request (see contact.njk's hidden #engagement-field and
   // privacy.njk §2). No separate database, no third-party analytics tool,
   // no tracking across sessions/devices.
+  //
+  // 2026-12-09: kept across pages (sessionStorage) only with "Statistici"
+  // accepted, since storing it is not strictly necessary for the form.
+  // Without that, the summary still describes the current page, from memory.
   window.CaloricEngagement = (function () {
     var STORAGE_KEY = 'caloric_engagement_v1';
-    var state;
-    try {
-      state = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || 'null');
-    } catch (e) {
-      state = null;
+    var state = null;
+    if (consent().analytics) {
+      try {
+        state = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || 'null');
+      } catch (e) {
+        state = null;
+      }
     }
     if (!state || typeof state !== 'object') {
       state = { firstVisit: Date.now(), pages: [], products: [] };
     }
 
     var save = function () {
+      if (!consent().analytics) return;
       try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* private browsing etc. — degrade silently */ }
     };
 
@@ -95,7 +172,7 @@
       return parts.join(' | ');
     };
 
-    return { trackProduct: trackProduct, buildSummary: buildSummary };
+    return { trackProduct: trackProduct, buildSummary: buildSummary, save: save };
   })();
 
   // ---- Sticky nav shadow on scroll ---------------------------------------
@@ -381,9 +458,8 @@
   // compliant on its own: nothing loads until a visitor clicks a single
   // embed's own button. The bottom banner (partials/consent-banner.njk) is a
   // convenience layer on top of that, not a separate compliance mechanism —
-  // "Accept" loads both embeds at once and remembers the choice; "Refuz"
-  // just dismisses the banner (individual buttons still work either way).
-  var CONSENT_KEY = 'caloric_embed_consent_v1';
+  // the "Conținut extern" purpose loads both embeds at once and remembers
+  // the choice (individual buttons still work either way).
 
   function loadEmbed(gate) {
     if (!gate || gate.dataset.embedLoaded) return;
@@ -408,34 +484,116 @@
     if (btn) btn.addEventListener('click', function () { loadEmbed(gate); });
   });
 
+  // ---- Consent banner (v2, 2026-12-09) -------------------------------------
+  // See partials/consent-banner.njk for what each purpose covers and why the
+  // banner behaves the way it does.
   (function () {
     var banner = document.getElementById('consent-banner');
     if (!banner) return;
+    var settings = document.getElementById('consent-settings');
+    var toggleBtn = document.getElementById('consent-toggle-settings');
+    var saveBtn = document.getElementById('consent-save');
     var acceptBtn = document.getElementById('consent-accept');
     var rejectBtn = document.getElementById('consent-reject');
+    var analyticsBox = document.getElementById('consent-analytics');
+    var externalBox = document.getElementById('consent-external');
+    var LEGACY_KEY = 'caloric_embed_consent_v1';
 
-    var choice = null;
-    try { choice = localStorage.getItem(CONSENT_KEY); } catch (e) { /* localStorage unavailable — just show the banner below */ }
+    // Visitors who accepted the old Maps/Facebook-only banner keep their
+    // embeds until they answer the new question (statistics is new, so it
+    // is asked; nothing is assumed).
+    var legacyExternal = false;
+    try { legacyExternal = localStorage.getItem(LEGACY_KEY) === 'accepted'; } catch (e) { /* ignore */ }
 
-    if (choice === 'accepted') {
-      embedGates.forEach(loadEmbed);
-    } else if (choice !== 'rejected') {
+    var current = consent();
+    if (current.external || (!consentState && legacyExternal)) embedGates.forEach(loadEmbed);
+
+    function syncBoxes() {
+      var c = consent();
+      if (analyticsBox) analyticsBox.checked = c.analytics;
+      if (externalBox) externalBox.checked = c.external || (!consentState && legacyExternal);
+    }
+
+    function showSettings(open) {
+      if (!settings) return;
+      settings.hidden = !open;
+      if (saveBtn) saveBtn.hidden = !open;
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    function show(withSettings) {
+      syncBoxes();
+      showSettings(!!withSettings);
       banner.classList.remove('hidden');
     }
 
-    if (acceptBtn) {
-      acceptBtn.addEventListener('click', function () {
-        embedGates.forEach(loadEmbed);
-        try { localStorage.setItem(CONSENT_KEY, 'accepted'); } catch (e) { /* ignore — non-critical */ }
-        banner.classList.add('hidden');
+    function hide() {
+      banner.classList.add('hidden');
+    }
+
+    // Removes Google Analytics cookies for this host and its parent domain.
+    function clearAnalyticsCookies() {
+      var names = document.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); })
+        .filter(function (n) { return n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid'; });
+      var host = location.hostname;
+      var domains = ['', host, '.' + host.replace(/^www\./, '')];
+      names.forEach(function (n) {
+        domains.forEach(function (d) {
+          document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+        });
       });
     }
-    if (rejectBtn) {
-      rejectBtn.addEventListener('click', function () {
-        try { localStorage.setItem(CONSENT_KEY, 'rejected'); } catch (e) { /* ignore — non-critical */ }
-        banner.classList.add('hidden');
+
+    function decide(analytics, external) {
+      var before = consent();
+      consentState = { analytics: analytics, external: external, ts: Date.now() };
+      try {
+        localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: CONSENT_VERSION, ts: consentState.ts, analytics: analytics, external: external }));
+        localStorage.removeItem(LEGACY_KEY);
+      } catch (e) { /* storage blocked: the choice applies to this page only */ }
+      hide();
+
+      var revoked = (before.analytics && !analytics) || ((before.external || legacyExternal) && !external && document.querySelector('.embed-gate[data-embed-loaded]'));
+      if (!analytics) {
+        clearAnalyticsCookies();
+        try { sessionStorage.removeItem('caloric_engagement_v1'); } catch (e) { /* ignore */ }
+      }
+      if (revoked) {
+        // Scripts already running cannot be unloaded: a reload is the only
+        // way to make sure they are gone after a "no".
+        location.reload();
+        return;
+      }
+      if (analytics) {
+        loadAnalytics();
+        if (window.CaloricEngagement) window.CaloricEngagement.save();
+      }
+      if (external) embedGates.forEach(loadEmbed);
+    }
+
+    if (acceptBtn) acceptBtn.addEventListener('click', function () { decide(true, true); });
+    if (rejectBtn) rejectBtn.addEventListener('click', function () { decide(false, false); });
+    if (saveBtn) {
+      saveBtn.addEventListener('click', function () {
+        decide(!!(analyticsBox && analyticsBox.checked), !!(externalBox && externalBox.checked));
       });
     }
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () {
+        showSettings(settings ? settings.hidden : false);
+      });
+    }
+
+    // "Setări cookie" in the footer (and on the privacy page): reopen with
+    // the switches visible, showing the current choice.
+    document.querySelectorAll('.consent-open').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        show(true);
+        if (analyticsBox) analyticsBox.focus();
+      });
+    });
+
+    if (!consentState && banner.getAttribute('data-autoshow') !== 'false') show(false);
   })();
 
   // ---- hCaptcha lazy-load (GDPR pass, part 3 — 2026-09-02) -----------------
