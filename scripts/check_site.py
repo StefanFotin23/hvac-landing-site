@@ -32,8 +32,9 @@ BASE_URL = "https://caloric.ro"
 LANG = "ro"
 TITLE_MAX = 65           # Google truncates titles around 60 to 65 characters
 DESC_MIN, DESC_MAX = 70, 160
-# Promoted to ERROR once every <img> carries width/height (task 5).
-IMG_DIMENSIONS_LEVEL = "WARNING"
+# Every <img> gets width/height from the img-dimensions transform in
+# .eleventy.js; one without them means its size could not be determined.
+IMG_DIMENSIONS_LEVEL = "ERROR"
 # Indexable pages deliberately left out of sitemap.xml (front matter
 # `sitemap: false`). Anything else missing from the sitemap is flagged.
 NOT_IN_SITEMAP = {"/confidentialitate/"}
@@ -254,7 +255,7 @@ def check_page(site, file, report, seen):
         src = img.get("src", "")
         if "alt" not in img:
             report.error(path, "img-alt", f"<img src={src}> has no alt attribute")
-        if not (img.get("width") and img.get("height")):
+        if not (img.get("width") and img.get("height")) and not src.startswith("data:"):
             report.add(IMG_DIMENSIONS_LEVEL, path, "img-dimensions",
                        f"<img src={src}> has no width/height (the browser cannot reserve its space)")
 

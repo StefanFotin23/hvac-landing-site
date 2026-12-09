@@ -35,11 +35,11 @@ formSubject: "Cerere ofertă nouă - Caloric"
     <div class="max-w-2xl">
       <div class="flex flex-wrap items-center gap-3 mb-6">
         <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-ice-100 text-sm font-medium px-4 py-1.5 rounded-full backdrop-blur-sm">
-          <i aria-hidden="true" class="fa-solid fa-location-dot text-ember-400"></i>
+          {% icon "location-dot", "text-ember-400" %}
           Brăila &amp; împrejurimi
         </span>
         <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-ice-100 text-sm font-medium px-4 py-1.5 rounded-full backdrop-blur-sm">
-          <i aria-hidden="true" class="fa-solid fa-award text-ice-300"></i>
+          {% icon "award", "text-ice-300" %}
           Din 1995 &middot; Peste 30 de Ani de Experiență
         </span>
       </div>
@@ -51,7 +51,7 @@ formSubject: "Cerere ofertă nouă - Caloric"
       </p>
       <div class="mt-9 flex flex-col sm:flex-row gap-4">
         <a href="#contact" class="scroll-link inline-flex items-center justify-center gap-2 bg-ember-500 hover:bg-ember-600 text-ice-950 font-semibold text-lg px-8 py-4 rounded-xl shadow-lg shadow-ember-900/30 transition-all hover:-translate-y-0.5">
-          <i aria-hidden="true" class="fa-solid fa-bolt"></i>
+          {% icon "bolt" %}
           Cere Ofertă Gratuită
         </a>
         <a href="#services" class="scroll-link inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-lg px-8 py-4 rounded-xl backdrop-blur-sm transition-all">
@@ -60,9 +60,9 @@ formSubject: "Cerere ofertă nouă - Caloric"
       </div>
 
       <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-ice-100/90 text-sm font-medium">
-        <span class="flex items-center gap-2"><i aria-hidden="true" class="fa-solid fa-medal text-ice-300"></i> Peste 30 de ani de experiență</span>
-        <span class="flex items-center gap-2"><i aria-hidden="true" class="fa-solid fa-certificate text-ember-400"></i> Partener Oficial Daikin</span>
-        <span id="google-rating-badge" class="flex items-center gap-2" data-place-id="" data-api-key=""><i aria-hidden="true" class="fa-solid fa-star text-ember-400"></i> {{ site.googleRating.value }}/5 pe Google ({{ site.googleRating.count }} recenzii)</span>
+        <span class="flex items-center gap-2">{% icon "medal", "text-ice-300" %} Peste 30 de ani de experiență</span>
+        <span class="flex items-center gap-2">{% icon "certificate", "text-ember-400" %} Partener Oficial Daikin</span>
+        <span id="google-rating-badge" class="flex items-center gap-2" data-place-id="" data-api-key="">{% icon "star", "text-ember-400" %} {{ site.googleRating.value }}/5 pe Google ({{ site.googleRating.count }} recenzii)</span>
       </div>
     </div>
   </div>
@@ -85,7 +85,7 @@ formSubject: "Cerere ofertă nouă - Caloric"
     <div id="{{ category.id }}" class="mt-16 scroll-mt-32">
       <div class="reveal flex items-center gap-3 mb-7">
         <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 {{ 'bg-ice-50 dark:bg-ice-800/60' if category.theme == 'ice' else 'bg-ember-50 dark:bg-ember-500/10' }}">
-          <i aria-hidden="true" class="fa-solid {{ category.icon }} {{ 'text-ice-600 dark:text-ice-300' if category.theme == 'ice' else 'text-ember-500' }}"></i>
+          {% icon category.icon, ('text-ice-600 dark:text-ice-300' if category.theme == 'ice' else 'text-ember-500') %}
         </div>
         <h3 class="text-xl sm:text-2xl font-bold text-ice-950 dark:text-ice-50">{{ category.title }}</h3>
       </div>
@@ -131,7 +131,7 @@ formSubject: "Cerere ofertă nouă - Caloric"
       <div class="reveal mt-6 bg-gradient-to-br from-ice-950 to-ice-800 rounded-2xl p-7 sm:p-8 text-white" style="transition-delay: 80ms;">
         <div class="flex items-start gap-4">
           <div class="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-            <i aria-hidden="true" class="fa-solid fa-bolt text-ice-200"></i>
+            {% icon "bolt", "text-ice-200" %}
           </div>
           <div>
             <h4 class="font-bold text-lg">De Ce Pompele de Căldură, din Perspectiva Noastră de Ingineri</h4>
@@ -174,7 +174,7 @@ formSubject: "Cerere ofertă nouă - Caloric"
       <!-- Daikin card -->
       <a href="/daikin/" class="reveal group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-ice-100 dark:bg-ice-900 dark:border-ice-800">
         <div class="h-40 bg-ice-50 border-b-4 border-ice-600 flex items-center justify-center px-8">
-          <img src="/assets/logo-daikin.png" alt="Sigla Daikin Business Partner" loading="lazy" decoding="async" class="max-h-20 max-w-full object-contain">
+          <img src="/assets/logo-daikin.png" alt="Sigla Daikin Business Partner" loading="lazy" decoding="async" class="max-h-20 max-w-full w-auto object-contain">
         </div>
         <div class="p-7">
           <h3 class="text-xl font-bold text-ice-950 dark:text-ice-50">Partener Oficial Daikin</h3>
@@ -182,7 +182,7 @@ formSubject: "Cerere ofertă nouă - Caloric"
             Instalăm și service-uim echipamente Daikin originale — climatizare, pompe de căldură și sisteme VRV, cu garanție de producător.
           </p>
           <span class="mt-4 inline-flex items-center gap-2 text-ice-600 dark:text-ice-300 font-semibold group-hover:gap-3 transition-all">
-            Vezi pagina Daikin <i aria-hidden="true" class="fa-solid fa-arrow-right text-sm"></i>
+            Vezi pagina Daikin {% icon "arrow-right", "text-sm" %}
           </span>
         </div>
       </a>
@@ -190,7 +190,7 @@ formSubject: "Cerere ofertă nouă - Caloric"
       <!-- Value card -->
       <a href="/value/" class="reveal group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-ice-100 dark:bg-ice-900 dark:border-ice-800" style="transition-delay: 80ms;">
         <div class="h-40 bg-ice-50 border-b-4 border-ember-500 flex items-center justify-center px-8">
-          <img src="/assets/logo-value.png" alt="Sigla Value" loading="lazy" decoding="async" class="max-h-16 max-w-full object-contain">
+          <img src="/assets/logo-value.png" alt="Sigla Value" loading="lazy" decoding="async" class="max-h-16 max-w-full w-auto object-contain">
         </div>
         <div class="p-7">
           <h3 class="text-xl font-bold text-ice-950 dark:text-ice-50">Distribuitor Unic Value</h3>
@@ -198,7 +198,7 @@ formSubject: "Cerere ofertă nouă - Caloric"
             Distribuitor unic Value pentru Brăila și Galați — acces direct la stoc și prețuri competitive pentru clienții noștri.
           </p>
           <span class="mt-4 inline-flex items-center gap-2 text-ember-600 font-semibold group-hover:gap-3 transition-all">
-            Vezi pagina Value <i aria-hidden="true" class="fa-solid fa-arrow-right text-sm"></i>
+            Vezi pagina Value {% icon "arrow-right", "text-sm" %}
           </span>
         </div>
       </a>
@@ -250,10 +250,10 @@ formSubject: "Cerere ofertă nouă - Caloric"
              data-embed-src="{{ site.facebookPagePluginSrc }}"
              data-embed-title="Pagina de Facebook {{ site.companyName }}">
           <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
-            <i aria-hidden="true" class="fa-brands fa-facebook text-3xl text-ice-300"></i>
+            {% icon "facebook", "text-3xl text-ice-300" %}
             <p class="text-white/70 text-sm max-w-xs">Vezi ultimele postări direct de pe Facebook — se încarcă doar dacă alegi tu.</p>
             <button type="button" class="embed-gate-btn inline-flex items-center gap-2 bg-ice-500 hover:bg-ice-400 text-ice-950 font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors">
-              <i aria-hidden="true" class="fa-brands fa-facebook"></i> Încarcă Pagina de Facebook
+              {% icon "facebook" %} Încarcă Pagina de Facebook
             </button>
           </div>
         </div>
@@ -263,7 +263,7 @@ formSubject: "Cerere ofertă nouă - Caloric"
       <div class="reveal bg-white border border-ice-100 dark:bg-ice-900 dark:border-ice-800 rounded-2xl overflow-hidden shadow-sm" style="transition-delay: 80ms;">
         <picture>
           <source srcset="/assets/portfolio-pompa-caldura.webp" type="image/webp">
-          <img src="/assets/portfolio-pompa-caldura.jpg" alt="Instalație pompă de căldură cu boiler pentru apă caldă menajeră, montată de Caloric" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover">
+          <img src="/assets/portfolio-pompa-caldura.jpg" alt="Instalație pompă de căldură cu boiler pentru apă caldă menajeră, montată de Caloric" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-ice-100 dark:bg-ice-800">
         </picture>
         <div class="p-6">
           <h3 class="font-bold text-ice-950 dark:text-ice-50">Pompe de Căldură</h3>
@@ -277,7 +277,7 @@ formSubject: "Cerere ofertă nouă - Caloric"
       <div class="reveal bg-white border border-ice-100 dark:bg-ice-900 dark:border-ice-800 rounded-2xl overflow-hidden shadow-sm" style="transition-delay: 160ms;">
         <picture>
           <source srcset="/assets/portfolio-vitrina-flori.webp" type="image/webp">
-          <img src="/assets/portfolio-vitrina-flori.jpg" alt="Vitrină frigorifică personalizată pentru o florărie, instalată de Caloric" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover">
+          <img src="/assets/portfolio-vitrina-flori.jpg" alt="Vitrină frigorifică personalizată pentru o florărie, instalată de Caloric" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-ice-100 dark:bg-ice-800">
         </picture>
         <div class="p-6">
           <h3 class="font-bold text-ice-950 dark:text-ice-50">Vitrine Frigorifice pentru Comerț</h3>
@@ -291,7 +291,7 @@ formSubject: "Cerere ofertă nouă - Caloric"
 
     <div class="mt-12 text-center reveal">
       <a href="{{ site.facebookUrl }}" target="_blank" rel="noopener" class="inline-flex items-center gap-3 bg-[#1877F2] hover:bg-[#1461cf] text-white font-semibold px-8 py-4 rounded-xl shadow-lg shadow-blue-900/10 transition-colors">
-        <i aria-hidden="true" class="fa-brands fa-facebook text-xl"></i>
+        {% icon "facebook", "text-xl" %}
         Urmărește-ne pe Facebook
       </a>
     </div>

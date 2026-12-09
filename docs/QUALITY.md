@@ -29,7 +29,7 @@ Lighthouse rulează de 3 ori pe fiecare pagină (mobil, rețea simulată 4G lent
 | CLS (deplasări de layout) | ≤ 0,02 | 0 |
 | Speed Index | ≤ 2,5 s | 0,91 s |
 | Greutate totală pagină | ≤ 600 KB | 497 KB |
-| JS / CSS / fonturi / HTML | ≤ 20 / 15 / 70 / 25 KB | 10 / 7 / 58 / 15 KB |
+| JS / CSS / fonturi / HTML | ≤ 20 / 15 / 60 / 25 KB | 10 / 7 / 52 / 15 KB |
 
 De ce pragul de performanță e 90 aici și 95 în producție: serverul din CI nu are CDN, iar mașinile GitHub variază de la o rulare la alta. LCP și greutatea se strâng după ce intră imaginile hero pentru mobil (task 3).
 
@@ -65,7 +65,7 @@ Rulează pe build, fără dependențe (`python3 scripts/check_site.py _site`). V
 - Exact un `<h1>`, fără niveluri de titlu sărite. `lang="ro"`, fără `id`-uri duplicate.
 - Canonical absolut pe `https://caloric.ro`, spre o pagină care există. `og:url` = canonical. Toate tag-urile Open Graph prezente, imaginea OG există.
 - JSON-LD valid, cu `@context` schema.org și `@type`. Breadcrumb-urile duc la pagini reale.
-- Fiecare `<img>` are `alt`. `width`/`height` lipsă e avertisment acum și devine eroare după task 5.
+- Fiecare `<img>` are `alt` și `width`/`height` (puse automat la build din fișierul imaginii, vezi `img-dimensions` în `.eleventy.js`).
 - Căi doar absolute (`/assets/...`), inclusiv `url()` din CSS (o cale relativă a stricat odată imaginea hero). Linkuri interne fără `.html`. Nimic pe `http://` sau `www.`.
 - `sitemap.xml` valid, doar pagini existente și indexabile. `robots.txt` indică sitemap-ul. Iconițele din manifest există.
 - Plus toate erorile **validatorului W3C** (Nu Html Checker), în același tabel.

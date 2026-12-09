@@ -21,7 +21,7 @@
         "total-byte-weight": ["error", { "maxNumericValue": 600000, "aggregationMethod": "median" }],
         "resource-summary:script:size": ["error", { "maxNumericValue": 20000 }],
         "resource-summary:stylesheet:size": ["error", { "maxNumericValue": 15000 }],
-        "resource-summary:font:size": ["error", { "maxNumericValue": 70000 }],
+        "resource-summary:font:size": ["error", { "maxNumericValue": 60000 }],
         "resource-summary:document:size": ["error", { "maxNumericValue": 25000 }]
       }
     },
