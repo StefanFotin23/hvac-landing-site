@@ -14,7 +14,7 @@ O pagină de serviciu înseamnă **un singur fișier Markdown** în `src/servici
 ## Pașii
 
 1. Copiază [`docs/templates/serviciu.md`](templates/serviciu.md) în `src/servicii/<slug>.md` (de exemplu `montaj-aer-conditionat.md`).
-2. Completează front matter-ul și textul. Lasă `noindex: true` cât timp lucrezi la pagină.
+2. Completează front matter-ul și textul. Lasă `noindex: true` cât timp lucrezi la pagină. Pozele noi (JPG sau PNG) se pun în `src/assets/`; rulează apoi `python3 scripts/optimize_images.py`, care scrie lângă ele variantele AVIF/WebP, mai ușoare. Build-ul le folosește singur, șabloanele nu se schimbă.
 3. Deschide un PR. Verificările de calitate rulează și pe pagina nouă: titlu și descriere unice, un singur H1, imagini cu dimensiuni, date structurate valide, accesibilitate, Lighthouse.
 4. După merge, pagina e online, dar nelistată și neindexată. Verific-o pe telefon.
 5. Când e gata, șterge linia `noindex: true` într-un PR nou. Pagina apare atunci în liste, în sitemap și în Google. Cere indexarea din Search Console.

@@ -323,11 +323,10 @@
       // Each image comes from the build (modalImagesJson in .eleventy.js)
       // with versioned URLs and, for local JPGs, its WebP sibling if any.
       productModalGallery.innerHTML = images.map(function (img) {
-        var webpSrc = img.webp || null;
         var imgTag = '<img src="' + img.src + '" alt="' + img.alt + '" loading="lazy" decoding="async" class="max-w-full sm:max-w-[480px] max-h-[55vh] w-auto h-auto object-contain block">';
-        var pictureTag = webpSrc
-          ? '<picture><source srcset="' + webpSrc + '" type="image/webp">' + imgTag + '</picture>'
-          : imgTag;
+        var sources = (img.avif ? '<source srcset="' + img.avif + '" type="image/avif">' : '')
+          + (img.webp ? '<source srcset="' + img.webp + '" type="image/webp">' : '');
+        var pictureTag = sources ? '<picture>' + sources + imgTag + '</picture>' : imgTag;
         return '<div class="relative rounded-xl overflow-hidden border border-ice-100 dark:bg-ice-900 dark:border-ice-800 cursor-zoom-in modal-zoom-trigger" role="button" tabindex="0" aria-label="Mărește imaginea" data-full="' + img.src + '" data-alt="' + img.alt + '">'
           + pictureTag
           + (img.tag ? '<span class="absolute top-2 left-2 bg-ember-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full shadow">' + img.tag + '</span>' : '')
@@ -374,16 +373,17 @@
       var images;
       try { images = JSON.parse(card.dataset.modalImages || '[]'); } catch (e) { return; }
       // Same <picture> the modal will render, so the browser fetches the
-      // exact file it will show (the WebP where supported), not the JPG.
+      // exact file it will show (AVIF or WebP where supported), not the JPG.
       images.forEach(function (img) {
         if (!img || !img.src) return;
         var picture = document.createElement('picture');
-        if (img.webp) {
+        ['avif', 'webp'].forEach(function (ext) {
+          if (!img[ext]) return;
           var source = document.createElement('source');
-          source.type = 'image/webp';
-          source.srcset = img.webp;
+          source.type = 'image/' + ext;
+          source.srcset = img[ext];
           picture.appendChild(source);
-        }
+        });
         var warmer = document.createElement('img');
         picture.appendChild(warmer);
         warmer.src = img.src;

@@ -65,7 +65,7 @@ Rulează pe build, fără dependențe (`python3 scripts/check_site.py _site`). V
 - Exact un `<h1>`, fără niveluri de titlu sărite. `lang="ro"`, fără `id`-uri duplicate.
 - Canonical absolut pe `https://caloric.ro`, spre o pagină care există. `og:url` = canonical. Toate tag-urile Open Graph prezente, imaginea OG există.
 - JSON-LD valid, cu `@context` schema.org și `@type`. Breadcrumb-urile duc la pagini reale.
-- Fiecare `<img>` are `alt` și `width`/`height` (puse automat la build din fișierul imaginii, vezi `img-dimensions` în `.eleventy.js`).
+- Fiecare `<img>` are `alt` și `width`/`height` (puse automat la build din fișierul imaginii, vezi `img-dimensions` în `.eleventy.js`). Dacă imaginea are variante AVIF/WebP (`scripts/optimize_images.py`), build-ul o pune într-un `<picture>` cu ele (`picture-sources`); JPG/PNG-ul rămâne rezerva pentru browserele vechi.
 - Căi doar absolute (`/assets/...`), inclusiv `url()` din CSS (o cale relativă a stricat odată imaginea hero). Linkuri interne fără `.html`. Nimic pe `http://` sau `www.`.
 - `sitemap.xml` valid, doar pagini existente și indexabile. `robots.txt` indică sitemap-ul. Iconițele din manifest există.
 - Plus toate erorile **validatorului W3C** (Nu Html Checker), în același tabel.

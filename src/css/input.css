@@ -338,3 +338,15 @@ body:has(#consent-banner:not(.hidden)) #whatsapp-float {
   .service-prose h2, .service-prose h3, .service-prose strong { color: #eff8ff; }
   .service-prose a { color: #93d3fd; }
 }
+
+/* <picture> wrappers added at build time by the "picture-sources" transform
+   (.eleventy.js) only choose the file format; display:contents keeps the
+   <img> laying out as if it were not wrapped. Its <source> children must
+   not take part in layout either: in a flex row with a gap they would
+   otherwise count as empty flex items and shift the image by the gap. */
+picture[data-auto] {
+  display: contents;
+}
+picture[data-auto] > source {
+  display: none;
+}

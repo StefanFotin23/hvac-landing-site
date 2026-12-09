@@ -140,6 +140,56 @@ module.exports = function (eleventyConfig) {
     }
     return null;
   }
+  // Lighter formats — 2026-12-09. scripts/optimize_images.py writes an AVIF
+  // and/or WebP sibling next to a JPG/PNG in src/assets/ when it is clearly
+  // smaller. imageSiblings() finds them; the "picture-sources" transform
+  // serves them: every <img src="/assets/x.jpg|png"> with a sibling gets a
+  // <picture> with <source type="image/avif"> and/or <source
+  // type="image/webp">, AVIF first; an existing <picture> gets the sources
+  // it lacks. The original JPG/PNG stays the <img> fallback, so browsers
+  // without AVIF/WebP (Safari before 14/16) still show it. A <picture> added
+  // here carries data-auto, styled display:contents (input.css), so the
+  // <img> keeps laying out exactly as before, as if it were not wrapped.
+  const siblingCache = new Map();
+  function imageSiblings(src) {
+    const local = String(src || "").split(/[?#]/)[0];
+    if (!/^\/assets\/[^/]+\.(jpe?g|png)$/i.test(local)) return {};
+    if (!siblingCache.has(local)) {
+      const found = {};
+      for (const ext of ["avif", "webp"]) {
+        const url = local.replace(/\.(jpe?g|png)$/i, "." + ext);
+        try {
+          fs.accessSync(path.join(__dirname, "src", url));
+          found[ext] = url;
+        } catch (e) {
+          // no sibling in this format
+        }
+      }
+      siblingCache.set(local, found);
+    }
+    return siblingCache.get(local);
+  }
+  eleventyConfig.addTransform("picture-sources", function (content) {
+    const outputPath = (this.page && this.page.outputPath) || arguments[1] || "";
+    if (!String(outputPath).endsWith(".html")) return content;
+    const source = (url, ext) => `<source srcset="${url}" type="image/${ext}">`;
+    return content.replace(/<picture\b[^>]*>[\s\S]*?<\/picture>|<img\b[^>]*>/g, (block) => {
+      const src = (block.match(/<img\b[^>]*?\ssrc="([^"]+)"/) || [])[1];
+      const sib = imageSiblings(src);
+      if (!block.startsWith("<picture")) {
+        if (!sib.avif && !sib.webp) return block;
+        return "<picture data-auto>" + (sib.avif ? source(sib.avif, "avif") : "") +
+          (sib.webp ? source(sib.webp, "webp") : "") + block + "</picture>";
+      }
+      // Existing <picture>: add only the formats it lacks. AVIF goes first,
+      // right after <picture>; WebP goes just before the <img>.
+      let out = block;
+      if (sib.avif && !/type="image\/avif"/.test(out)) out = out.replace(/^<picture\b[^>]*>/, (open) => open + source(sib.avif, "avif"));
+      if (sib.webp && !/type="image\/webp"/.test(out)) out = out.replace(/<img\b/, (img) => source(sib.webp, "webp") + img);
+      return out;
+    });
+  });
+
   eleventyConfig.addTransform("img-dimensions", function (content) {
     const outputPath = (this.page && this.page.outputPath) || arguments[1] || "";
     if (!String(outputPath).endsWith(".html")) return content;
@@ -236,13 +286,17 @@ module.exports = function (eleventyConfig) {
   });
 
   // Product-modal gallery data, ready for the browser: versioned URLs and
-  // each local JPG's WebP sibling (when one exists), so site.js no longer
-  // keeps its own hand-maintained list of which images have a WebP.
+  // each local image's AVIF/WebP siblings (when they exist, see
+  // imageSiblings), so site.js no longer keeps its own hand-maintained list
+  // of which images have lighter formats.
   eleventyConfig.addFilter("modalImagesJson", function (images) {
     const list = (images || []).map((img) => {
-      const webp = /^\/assets\/.+\.jpe?g$/i.test(img.src) ? img.src.replace(/\.jpe?g$/i, ".webp") : null;
-      const hasWebp = webp && fs.existsSync(path.join(__dirname, "src", webp));
-      return Object.assign({}, img, { src: assetUrl(img.src), webp: hasWebp ? assetUrl(webp) : null });
+      const sib = imageSiblings(img.src);
+      return Object.assign({}, img, {
+        src: assetUrl(img.src),
+        avif: sib.avif ? assetUrl(sib.avif) : null,
+        webp: sib.webp ? assetUrl(sib.webp) : null,
+      });
     });
     return JSON.stringify(list);
   });
