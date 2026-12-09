@@ -66,6 +66,9 @@ Rulează pe build, fără dependențe (`python3 scripts/check_site.py _site`). V
 - Canonical absolut pe `https://caloric.ro`, spre o pagină care există. `og:url` = canonical. Toate tag-urile Open Graph prezente, imaginea OG există.
 - JSON-LD valid, cu `@context` schema.org și `@type`. Breadcrumb-urile duc la pagini reale.
 - Fiecare `<img>` are `alt` și `width`/`height` (puse automat la build din fișierul imaginii, vezi `img-dimensions` în `.eleventy.js`). Dacă imaginea are variante AVIF/WebP (`scripts/optimize_images.py`), build-ul o pune într-un `<picture>` cu ele (`picture-sources`); JPG/PNG-ul rămâne rezerva pentru browserele vechi.
+- Nicio imagine cu **locație GPS** în metadate (o poză făcută la client i-ar publica adresa); pozele trec prin `scripts/prepare_photos.py`, care o șterge.
+- `/.well-known/security.txt` există, cu `Contact` și un `Expires` în următorul an.
+- Paginile de redirecționare pentru coduri QR (`src/short-links.njk`) sunt `noindex` și duc la o destinație validă.
 - Căi doar absolute (`/assets/...`), inclusiv `url()` din CSS (o cale relativă a stricat odată imaginea hero). Linkuri interne fără `.html`. Nimic pe `http://` sau `www.`.
 - **CSP**: fiecare pagină are exact o politică `Content-Security-Policy` (`<meta>`, scrisă la build din `src/_data/csp.js`), înaintea oricărui `<script>`, cu `object-src 'none'`, fără `'unsafe-inline'` sau gazde generice la scripturi, și cu hash-ul fiecărui script inline. Un serviciu extern nou se adaugă în `csp.js`, altfel browserul îl blochează.
 - `sitemap.xml` valid, doar pagini existente și indexabile. `robots.txt` indică sitemap-ul. Iconițele din manifest există.

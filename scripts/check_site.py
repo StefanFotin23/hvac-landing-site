@@ -26,6 +26,7 @@ import hashlib
 import json
 import os
 import re
+import struct
 import sys
 from html.parser import HTMLParser
 from urllib.parse import urlparse
@@ -393,6 +394,66 @@ def check_sitemap_and_robots(site, report, seen):
             report.error("/robots.txt", "robots", "contains 'Disallow: /' (blocks the whole site)")
 
 
+def _tiff_has_gps(tiff):
+    """True if an EXIF (TIFF) block's first IFD points to GPS data (tag 0x8825)."""
+    if len(tiff) < 8 or tiff[:2] not in (b"II", b"MM"):
+        return False
+    end = "<" if tiff[:2] == b"II" else ">"
+    (ifd,) = struct.unpack(end + "I", tiff[4:8])
+    if ifd + 2 > len(tiff):
+        return False
+    (count,) = struct.unpack(end + "H", tiff[ifd:ifd + 2])
+    for i in range(count):
+        at = ifd + 2 + 12 * i
+        if at + 2 <= len(tiff) and struct.unpack(end + "H", tiff[at:at + 2])[0] == 0x8825:
+            return True
+    return False
+
+
+def _exif_blocks(data):
+    """EXIF blocks inside a JPEG (APP1 "Exif"), PNG (eXIf) or WebP (EXIF chunk)."""
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 4 <= len(data) and data[i] == 0xFF:
+            marker, size = data[i + 1], struct.unpack(">H", data[i + 2:i + 4])[0]
+            if marker == 0xE1 and data[i + 4:i + 10] == b"Exif\x00\x00":
+                yield data[i + 10:i + 2 + size]
+            if marker == 0xDA:
+                break
+            i += 2 + size
+    elif data[:8] == b"\x89PNG\r\n\x1a\n":
+        i = 8
+        while i + 8 <= len(data):
+            size, kind = struct.unpack(">I4s", data[i:i + 8])
+            if kind == b"eXIf":
+                yield data[i + 8:i + 8 + size]
+            i += 12 + size
+    elif data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        i = 12
+        while i + 8 <= len(data):
+            kind, size = data[i:i + 4], struct.unpack("<I", data[i + 4:i + 8])[0]
+            if kind == b"EXIF":
+                block = data[i + 8:i + 8 + size]
+                yield block[6:] if block.startswith(b"Exif\x00\x00") else block
+            i += 8 + size + (size & 1)
+
+
+def check_image_privacy(site, report):
+    """No image on the site may carry a GPS location: a photo taken at a
+    client's house would publish their address. scripts/prepare_photos.py
+    strips it; this catches a photo that skipped that step."""
+    for root, _dirs, files in os.walk(site):
+        for name in files:
+            if os.path.splitext(name)[1].lower() not in (".jpg", ".jpeg", ".png", ".webp"):
+                continue
+            f = os.path.join(root, name)
+            with open(f, "rb") as fh:
+                data = fh.read()
+            if any(_tiff_has_gps(b) for b in _exif_blocks(data)):
+                report.error("/" + os.path.relpath(f, site).replace(os.sep, "/"), "image-gps",
+                             "image contains a GPS location; run it through scripts/prepare_photos.py")
+
+
 def check_security_txt(site, report):
     """/.well-known/security.txt (RFC 9116): a Contact and an Expires that is
     in the future (at most a year ahead, as the RFC recommends)."""
@@ -489,6 +550,7 @@ def main():
     check_sitemap_and_robots(site, report, seen)
     check_manifest(site, report)
     check_security_txt(site, report)
+    check_image_privacy(site, report)
 
     errors, warnings = report.count("ERROR"), report.count("WARNING")
     in_actions = os.environ.get("GITHUB_ACTIONS") == "true"
