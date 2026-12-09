@@ -209,9 +209,21 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addTransform("strip-html-comments", function (content) {
     const outputPath = (this.page && this.page.outputPath) || arguments[1] || "";
     if (!String(outputPath).endsWith(".html")) return content;
+    // Replaced until nothing changes, so nested or overlapping markers
+    // cannot leave a partial "<!--" behind (CodeQL: incomplete
+    // multi-character sanitization). The input is our own template output,
+    // but the transform should be correct for any input.
+    const stripComments = (text) => {
+      let previous;
+      do {
+        previous = text;
+        text = text.replace(/<!--[\s\S]*?-->\n?/g, "");
+      } while (text !== previous);
+      return text;
+    };
     return content
       .split(/(<(script|style|pre|textarea)\b[\s\S]*?<\/\2>)/i)
-      .map((part, i) => (i % 3 === 0 ? part.replace(/<!--[\s\S]*?-->\n?/g, "") : i % 3 === 1 ? part : ""))
+      .map((part, i) => (i % 3 === 0 ? stripComments(part) : i % 3 === 1 ? part : ""))
       .join("");
   });
 
