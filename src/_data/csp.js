@@ -34,7 +34,6 @@ module.exports = {
   "img-src": [
     "'self'",
     "data:",
-    "https://images.unsplash.com",
     "https://*.google-analytics.com",
     "https://*.googletagmanager.com",
     "https://hcaptcha.com",
