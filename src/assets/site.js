@@ -358,9 +358,8 @@
     };
 
     // Warm the modal's gallery images on hover/focus/touchstart — before the
-    // click. modalImages often point at a larger crop than the card's own
-    // thumbnail (e.g. the Unsplash-hosted cards: w=1200 vs w=600), so that
-    // request previously only started once openProductModal() ran, causing
+    // click. modalImages can point at a different or larger file than the
+    // card's own thumbnail, so that request previously only started once openProductModal() ran, causing
     // a visible lag on the *first* open (instant on later opens, since the
     // browser HTTP cache already had it by then). Hover/focus is a strong
     // intent signal — by the time a click actually lands, this prefetch is
