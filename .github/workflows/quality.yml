@@ -1,9 +1,11 @@
 name: Quality checks
 
-# Builds the site exactly like deploy.yml, then runs Lighthouse CI and a
-# local link check on the output. Separate from the deploy on purpose: a
-# failure here shows up as a red check on the commit / PR, but does not
-# block a deploy (yet). Thresholds live in lighthouserc.json.
+# The quality gate for every pull request (and every push to main). The site
+# is built once, then independent checks run in parallel on that exact build.
+# Every check below is blocking: a red X on the PR means "do not merge".
+# What each check does, its thresholds and how to read the reports:
+# docs/QUALITY.md. All reports are kept as one downloadable artifact
+# ("quality-report", 90 days) and summarised on the run's summary page.
 on:
   pull_request:
   push:
@@ -13,35 +15,41 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 22
+  LHCI: "@lhci/cli@0.16.x"
+
 jobs:
-  quality:
+  build:
+    name: Build + browser compatibility
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # sitemap lastmod reads git history, same as deploy.yml
 
-      - name: Set up Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: ${{ env.NODE_VERSION }}
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci
+      - run: npm ci
 
       - name: Build (Tailwind CSS + Eleventy)
         run: npm run build
 
-      # Browser policy = "browserslist" in package.json: every browser version
-      # released since 2018, plus anything above 0.5% usage in Romania.
-      - name: Browser compatibility, JS (blocking)
+      # Browser policy = "browserslist" in package.json (every browser
+      # version released since 2018, plus anything above 0.5% usage).
+      - name: Browser compatibility, JS
         run: |
           npm install --no-save --no-audit --no-fund eslint@9 eslint-plugin-compat@6
           npx eslint --config eslint.config.cjs src/assets/site.js
 
-      - name: Browser compatibility, CSS (report only, see the run summary)
+      - name: Browser compatibility, CSS (report only)
         run: |
           {
             echo "### CSS features not supported by every browser in the policy"
@@ -51,11 +59,170 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Lighthouse CI (mobile, 3 runs per page)
-        run: npx --yes @lhci/cli@0.14.x autorun
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: _site
+          retention-days: 7
 
-      - name: Link check (local links only)
-        uses: lycheeverse/lychee-action@v2
+  html-seo:
+    name: HTML validation + site structure/SEO
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: _site
+
+      - name: W3C Nu Html Checker (vnu)
+        run: |
+          mkdir -p reports /tmp/vnu
+          (cd /tmp/vnu && npm init -y >/dev/null && npm install --no-audit --no-fund vnu-jar >/dev/null)
+          VNU_JAR=$(cd /tmp/vnu && node -p "require('vnu-jar')")
+          java -jar "$VNU_JAR" --version
+          java -Xss1024k -jar "$VNU_JAR" --skip-non-html --format json --exit-zero-always _site 2> reports/vnu.json
+
+      - name: Site structure, SEO and validator results (blocking)
+        run: python3 scripts/check_site.py _site --vnu reports/vnu.json --json reports/site-check.json >> "$GITHUB_STEP_SUMMARY"
+
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-html-seo
+          path: reports
+          retention-days: 90
+
+  lighthouse:
+    name: Lighthouse (mobile, lab)
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: _site
+
+      - name: Collect (3 runs per page)
+        run: npx --yes ${{ env.LHCI }} collect
+
+      - name: Publish reports (public links, kept 7 days by Google)
+        continue-on-error: true
+        run: npx --yes ${{ env.LHCI }} upload
+
+      - name: Check thresholds
+        id: assert
+        continue-on-error: true
+        run: npx --yes ${{ env.LHCI }} assert
+
+      - name: Summary
+        if: always()
+        run: |
+          node scripts/lhci-report.mjs --dir .lighthouseci --label "Pull request (lab)" --json reports/metrics-lab.json >> "$GITHUB_STEP_SUMMARY"
+          cp -r .lighthouseci reports/lighthouse-lab
+
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-lighthouse
+          path: reports
+          retention-days: 90
+
+      - name: Fail if a threshold was missed
+        if: steps.assert.outcome == 'failure'
+        run: |
+          echo "::error::Lighthouse thresholds failed, see the summary table above and lighthouserc.json"
+          exit 1
+
+  accessibility:
+    name: Accessibility (pa11y-ci, axe + HTML_CodeSniffer)
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: _site
+
+      - name: Serve the build
+        run: |
+          npx --yes http-server@14 _site -p 8080 -s -c-1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:8080/ >/dev/null && break; sleep 1; done
+
+      - name: WCAG 2.1 AA (blocking)
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+        run: |
+          mkdir -p reports
+          URLS=$(cd _site && find . -name index.html | sed -e 's#^\./#http://localhost:8080/#' -e 's#index\.html$##' | sort)
+          echo "$URLS"
+          npx --yes pa11y-ci@5 --config .pa11yci.json $URLS
+
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-accessibility
+          path: reports
+          retention-days: 90
+
+  links:
+    name: Internal links
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: _site
+      - uses: lycheeverse/lychee-action@v2
         with:
           args: --offline --no-progress --root-dir ${{ github.workspace }}/_site _site
           fail: true
+
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read # gitleaks lists the PR's commits
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
+
+  gate:
+    name: Quality gate
+    needs: [build, html-seo, lighthouse, accessibility, links, secrets]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: report-*
+          path: quality-report
+          merge-multiple: true
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: quality-report
+          path: quality-report
+          retention-days: 90
+
+      - name: Overall result
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: python3 scripts/gate_summary.py >> "$GITHUB_STEP_SUMMARY"

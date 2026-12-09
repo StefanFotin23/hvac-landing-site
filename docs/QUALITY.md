@@ -1,0 +1,84 @@
+# Calitate: ce se verifică automat, cu ce praguri, unde sunt rapoartele
+
+Regula de bază: **pragurile se urcă, nu se coboară.** Când o metrică se îmbunătățește stabil, pragul ei se strânge, ca să nu mai putem pierde ce am câștigat. Un prag se coboară doar cu o explicație scrisă în commit.
+
+## 1. Ce rulează și când
+
+| Workflow | Când rulează | Blochează? | Ce verifică |
+|---|---|---|---|
+| **Quality checks** (`quality.yml`) | la fiecare PR și push pe `main` | da: X roșu pe PR = nu se face merge | build, compatibilitate browsere, validare HTML W3C, structură/SEO, Lighthouse (lab), accesibilitate WCAG 2.1 AA, linkuri interne, secrete în cod |
+| **CodeQL** (`codeql.yml`) | la fiecare PR, push pe `main`, miercuri | da, pentru vulnerabilități noi | analiză statică de securitate a JS-ului și a workflow-urilor |
+| **Production audit** (`production-audit.yml`) | după fiecare deploy, luni dimineața, manual | da (marcat roșu în Actions) | site-ul live: Lighthouse mobil + desktop, redirect-uri, headere de securitate, TLS, compresie, HTTP/2, certificat, linkuri externe |
+| **Dependabot** (`dependabot.yml`) | lunar | n/a | deschide un PR grupat cu actualizări de unelte și de Actions; trece prin aceleași verificări |
+
+Deploy-ul (`deploy.yml`) rămâne separat: verificările se uită la PR înainte de merge, iar merge-ul îl decizi tu.
+
+## 2. Pragurile pe PR (build local, „lab”)
+
+Lighthouse rulează de 3 ori pe fiecare pagină (mobil, rețea simulată 4G lent) pe serverul din CI. Pragul se aplică pe **mediana** celor 3 rulări. Valorile sunt în [`lighthouserc.json`](../lighthouserc.json).
+
+| Metrică | Prag (eroare) | Valoare la 9 dec 2026 (cea mai slabă pagină) |
+|---|---|---|
+| Performance | ≥ 90 | 93 (`/value/`) |
+| Accessibility | = 100 | 98, reparat în acest PR (ordinea titlurilor pe `/daikin/` și `/value/`) |
+| Best practices | = 100 | 100 |
+| SEO | = 100 | 100 |
+| LCP (cel mai mare element afișat) | ≤ 3,5 s | 3,24 s |
+| FCP (primul conținut) | ≤ 1,8 s | 0,91 s |
+| TBT (blocare fir principal) | ≤ 150 ms | 11 ms |
+| CLS (deplasări de layout) | ≤ 0,02 | 0 |
+| Speed Index | ≤ 2,5 s | 0,91 s |
+| Greutate totală pagină | ≤ 600 KB | 497 KB |
+| JS / CSS / fonturi / HTML | ≤ 20 / 15 / 70 / 25 KB | 10 / 7 / 58 / 15 KB |
+
+De ce pragul de performanță e 90 aici și 95 în producție: serverul din CI nu are CDN, iar mașinile GitHub variază de la o rulare la alta. LCP și greutatea se strâng după ce intră imaginile hero pentru mobil (task 3).
+
+## 3. Pragurile în producție (site-ul live)
+
+Valorile sunt în [`lighthouserc.production.json`](../lighthouserc.production.json) și [`scripts/smoke_prod.py`](../scripts/smoke_prod.py).
+
+| Metrică | Prag |
+|---|---|
+| Performance (mobil și desktop) | ≥ 95 |
+| Accessibility / Best practices / SEO | = 100 |
+| LCP | ≤ 2,5 s (pragul „bun” Google) |
+| FCP / TBT / CLS / Speed Index | ≤ 1,8 s / ≤ 150 ms / ≤ 0,02 / ≤ 2,5 s |
+
+Teste de producție (blochează):
+
+- Fiecare pagină din sitemap răspunde 200, e HTML și are canonical spre ea însăși.
+- 404 real (nu „soft 404”) pentru adrese inexistente.
+- Redirect-uri permanente: `http://`, `www.`, `/index.html`, `/daikin.html`, `/value.html`, `/privacy.html`, `/daikin` fără slash.
+- Headere: HSTS ≥ 6 luni, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`.
+- TLS 1.3 și 1.2 funcționează. Certificatul mai are cel puțin 14 zile.
+- HTML, CSS și JS servite comprimat (Brotli sau gzip). Se negociază HTTP/2.
+
+Doar raportate, fără blocare: CSP (încă nesetat, task 12), HTTP/3, refuzul TLS 1.1, timpul de răspuns, linkurile externe.
+
+Pe lângă praguri, fiecare audit se compară cu cel anterior: o scădere de 3+ puncte, LCP mai lent cu 15% și 200 ms, CLS +0,02 sau pagina mai grea cu 10% apar ca **regresie**, chiar dacă pragul încă trece.
+
+## 4. Structură și SEO (`scripts/check_site.py`)
+
+Rulează pe build, fără dependențe (`python3 scripts/check_site.py _site`). Verifică paginile între ele și față de convențiile site-ului, ce nu prinde nicio altă unealtă:
+
+- Un singur `<title>` și o singură meta descriere, unice pe site. Lungimea e doar avertisment: titlu ≤ 65, descriere 70–160 caractere.
+- Exact un `<h1>`, fără niveluri de titlu sărite. `lang="ro"`, fără `id`-uri duplicate.
+- Canonical absolut pe `https://caloric.ro`, spre o pagină care există. `og:url` = canonical. Toate tag-urile Open Graph prezente, imaginea OG există.
+- JSON-LD valid, cu `@context` schema.org și `@type`. Breadcrumb-urile duc la pagini reale.
+- Fiecare `<img>` are `alt`. `width`/`height` lipsă e avertisment acum și devine eroare după task 5.
+- Căi doar absolute (`/assets/...`), inclusiv `url()` din CSS (o cale relativă a stricat odată imaginea hero). Linkuri interne fără `.html`. Nimic pe `http://` sau `www.`.
+- `sitemap.xml` valid, doar pagini existente și indexabile. `robots.txt` indică sitemap-ul. Iconițele din manifest există.
+- Plus toate erorile **validatorului W3C** (Nu Html Checker), în același tabel.
+
+## 5. Unde găsești rapoartele
+
+1. **Pe PR**, tab-ul *Checks*: fiecare verificare are un rezumat cu tabele, iar scorurile apar și ca adnotări.
+2. **Artefactul `quality-report`**, jos pe pagina rulării, păstrat 90 de zile: rapoartele Lighthouse complete (`.html`, se deschid în browser), JSON-ul de la validator, pa11y și verificarea de structură.
+3. **Linkurile „open”** din tabelul Lighthouse: raportul complet găzduit de Google, valabil 7 zile.
+4. **Starea curentă a site-ului live**: [branch-ul `quality-metrics`](https://github.com/StefanFotin23/hvac-landing-site/tree/quality-metrics). `README.md` de acolo are ultimele valori, diferența față de auditul anterior, regresiile și evoluția în timp. `history.csv` are tot istoricul și se deschide în Excel.
+
+## 6. Ce nu acoperă (încă)
+
+- **Date reale de la vizitatori** (Chrome UX Report): site-ul nu are încă destul trafic ca Google să publice date de teren. Până atunci, Lighthouse simulează un telefon modest pe 4G lent. După bannerul de consimțământ (task 11), GA4 poate colecta Web Vitals reale.
+- **CSP**: urmează la task 12; testul există deja ca avertisment.
+- Testele de accesibilitate automate prind cam o treime până la jumătate din problemele WCAG. Restul (ordinea logică la tastatură, texte alternative cu sens) cer verificare manuală.

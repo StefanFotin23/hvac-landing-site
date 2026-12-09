@@ -4,6 +4,10 @@
   this exact block of markup was hand-copied 17 times; now it's written once.
 
   `card` needs: title, shortText, image, imageAlt.
+  `level` is the card title's heading level. It must sit exactly one level
+  below the section heading the grid is under, or screen readers get a
+  broken outline (axe "heading-order"): 4 under the h3 categories on the
+  homepage, 3 directly under an h2 (daikin/value pages).
   Optional: modalText + modalImages — when present, the card becomes
   clickable and opens the shared product-modal (see partials/product-modal.njk
   + assets/site.js). Cards without modalText render as plain, non-clickable
@@ -16,7 +20,7 @@
   prevents the class of bug we hand-fixed once already this project (an
   unescaped & inside a hand-written attribute).
 #}
-{% macro productCard(card, delay=0) %}
+{% macro productCard(card, delay=0, level=4) %}
 {% set interactive = card.modalText | default(false) %}
 {% set webp = card.image | webpSrc %}
 <div class="reveal group bg-white border border-ice-100 dark:bg-ice-900 dark:border-ice-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300{% if interactive %} product-card cursor-pointer{% endif %}"{% if delay %} style="transition-delay: {{ delay }}ms;"{% endif %}{% if interactive %} role="button" tabindex="0" aria-haspopup="dialog" data-modal-title="{{ card.title }}" data-modal-text="{{ card.modalText }}" data-modal-images='{{ (card.modalImages or []) | dump | safe }}'{% endif %}>
@@ -29,7 +33,7 @@
   <img src="{{ card.image }}" alt="{{ card.imageAlt }}" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover">
   {%- endif %}
   <div class="p-5">
-    <h4 class="font-bold text-ice-950 dark:text-ice-50">{{ card.title }}</h4>
+    <h{{ level }} class="font-bold text-ice-950 dark:text-ice-50">{{ card.title }}</h{{ level }}>
     {%- if card.crossListNote %}
     <p class="mt-0.5 text-[11px] text-ice-600 dark:text-ice-400 italic leading-snug">{{ card.crossListNote }}</p>
     {%- endif %}

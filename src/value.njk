@@ -88,7 +88,7 @@ breadcrumb:
 
     <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {% for card in valueProducts %}
-      {{ m.productCard(card, loop.index0 * 40) }}
+      {{ m.productCard(card, loop.index0 * 40, 3) }}
       {% endfor %}
     </div>
 
