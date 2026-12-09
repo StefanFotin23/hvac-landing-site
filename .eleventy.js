@@ -191,8 +191,12 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.on("eleventy.before", () => {
     hashCache.clear();
     const cssFile = path.join(__dirname, "src/assets/css/site.css");
-    if (!fs.existsSync(cssFile)) return;
-    const css = fs.readFileSync(cssFile, "utf8");
+    let css;
+    try {
+      css = fs.readFileSync(cssFile, "utf8");
+    } catch (e) {
+      return; // not built yet (eleventy run without the Tailwind step)
+    }
     const out = css.replace(/url\((["']?)([^"')]+)\1\)/g, (all, quote, url) => `url(${quote}${assetUrl(url)}${quote})`);
     if (out !== css) fs.writeFileSync(cssFile, out);
     hashCache.delete(cssFile); // its own hash must reflect the rewritten bytes
