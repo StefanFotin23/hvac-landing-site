@@ -39,6 +39,14 @@ module.exports = function (eleventyConfig) {
   // git isn't available.
   const { execFileSync } = require("child_process");
   const lastmodCache = new Map();
+  // isoDateInDays(days) — 2026-12-09, for security.txt's Expires field:
+  // the build time plus that many days, as an RFC 3339 timestamp.
+  eleventyConfig.addFilter("isoDateInDays", function (days) {
+    const d = new Date(Date.now() + Number(days) * 24 * 60 * 60 * 1000);
+    d.setUTCHours(0, 0, 0, 0);
+    return d.toISOString().replace(".000Z", "Z");
+  });
+
   eleventyConfig.addFilter("gitLastmod", function (inputPath) {
     if (lastmodCache.has(inputPath)) return lastmodCache.get(inputPath);
     let date;

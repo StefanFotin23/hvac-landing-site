@@ -21,6 +21,7 @@ JSON file with every finding when --json is given.
 
 import argparse
 import base64
+import datetime
 import hashlib
 import json
 import os
@@ -376,6 +377,32 @@ def check_sitemap_and_robots(site, report, seen):
             report.error("/robots.txt", "robots", "contains 'Disallow: /' (blocks the whole site)")
 
 
+def check_security_txt(site, report):
+    """/.well-known/security.txt (RFC 9116): a Contact and an Expires that is
+    in the future (at most a year ahead, as the RFC recommends)."""
+    f = os.path.join(site, ".well-known", "security.txt")
+    where = "/.well-known/security.txt"
+    if not os.path.isfile(f):
+        report.error(where, "security-txt", "missing")
+        return
+    with open(f, encoding="utf-8") as fh:
+        fields = {}
+        for line in fh:
+            if ":" in line and not line.startswith("#"):
+                k, v = line.split(":", 1)
+                fields.setdefault(k.strip().lower(), []).append(v.strip())
+    if not fields.get("contact"):
+        report.error(where, "security-txt", "no Contact field")
+    exp = (fields.get("expires") or [""])[0]
+    try:
+        expires = datetime.datetime.fromisoformat(exp.replace("Z", "+00:00"))
+        days = (expires - datetime.datetime.now(datetime.timezone.utc)).days
+        if not 0 < days <= 366:
+            report.error(where, "security-txt", f"Expires {exp} should be within the next year")
+    except ValueError:
+        report.error(where, "security-txt", f"Expires {exp!r} is not an RFC 3339 date")
+
+
 def check_manifest(site, report):
     f = os.path.join(site, "manifest.webmanifest")
     if not os.path.isfile(f):
@@ -445,6 +472,7 @@ def main():
         merge_vnu(site, args.vnu, report)
     check_sitemap_and_robots(site, report, seen)
     check_manifest(site, report)
+    check_security_txt(site, report)
 
     errors, warnings = report.count("ERROR"), report.count("WARNING")
     in_actions = os.environ.get("GITHUB_ACTIONS") == "true"
