@@ -37,6 +37,9 @@ concurrency:
 
 env:
   SITE: https://caloric.ro
+  # Cloudflare challenges requests that look like anonymous scripts (curl's
+  # default user agent), so every request from this workflow says who it is.
+  AUDIT_UA: "caloric-audit/1.0 (+https://github.com/StefanFotin23/hvac-landing-site)"
   NODE_VERSION: 22
   LHCI: "@lhci/cli@0.16.x"
 
@@ -79,7 +82,7 @@ jobs:
       - name: Pages to audit (from the live sitemap)
         id: urls
         run: |
-          URLS=$(curl -sf "$SITE/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//')
+          URLS=$(curl -fsS --retry 3 -A "$AUDIT_UA" "$SITE/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//')
           test -n "$URLS"
           echo "$URLS"
           echo "args=$(for u in $URLS; do printf -- '--url=%s ' "$u"; done)" >> "$GITHUB_OUTPUT"
@@ -126,7 +129,10 @@ jobs:
     steps:
       - name: Pages to check
         id: urls
-        run: echo "list=$(curl -sf "$SITE/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' | paste -sd' ')" >> "$GITHUB_OUTPUT"
+        run: |
+          LIST=$(curl -fsS --retry 3 -A "$AUDIT_UA" "$SITE/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' | paste -sd' ')
+          test -n "$LIST"
+          echo "list=$LIST" >> "$GITHUB_OUTPUT"
       # Social networks answer bots with 400/403/429 no matter what, so
       # they are skipped; everything else must answer 2xx (or 429, which
       # means "busy", not "gone"). Report only: a partner's site being
@@ -134,7 +140,7 @@ jobs:
       - uses: lycheeverse/lychee-action@v2
         with:
           args: >-
-            --no-progress --max-retries 3 --timeout 30
+            --no-progress --max-retries 3 --timeout 30 --user-agent "${{ env.AUDIT_UA }}"
             --accept 200..=299,429
             --exclude facebook.com --exclude instagram.com --exclude wa.me --exclude api.whatsapp.com
             --exclude-mail

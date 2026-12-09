@@ -177,8 +177,10 @@ def main():
         c.run(f"compression {path}", "error", f"{path} is compressed (br/gzip)", lambda path=path: compression(path))
 
     def http2():
-        out = subprocess.run(["curl", "-sS", "--http2", "-o", "/dev/null", "-w", "%{http_version}", f"{base}/"], capture_output=True, text=True, timeout=30)
-        return out.stdout.strip() in ("2", "3"), f"HTTP/{out.stdout.strip() or '?'} {out.stderr.strip()}"
+        out = subprocess.run(["curl", "-sS", "--http2", "-A", UA, "-o", "/dev/null", "-w", "%{http_version} %{http_code}", f"{base}/"],
+                             capture_output=True, text=True, timeout=30)
+        version, _, code = out.stdout.strip().partition(" ")
+        return version in ("2", "3") and code == "200", f"HTTP/{version or '?'}, status {code or '?'} {out.stderr.strip()}"
 
     c.run("http2", "error", "HTTP/2 is negotiated", http2)
     c.run("http3", "warning", "HTTP/3 is advertised (alt-svc)", lambda: ("h3" in home_h.get("alt-svc", ""), home_h.get("alt-svc", "missing")))

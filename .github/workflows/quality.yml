@@ -80,7 +80,7 @@ jobs:
         run: |
           mkdir -p reports /tmp/vnu
           (cd /tmp/vnu && npm init -y >/dev/null && npm install --no-audit --no-fund vnu-jar >/dev/null)
-          VNU_JAR=$(cd /tmp/vnu && node -p "require('vnu-jar')")
+          VNU_JAR=$(cd /tmp/vnu && node -p "String(require('vnu-jar'))")
           java -jar "$VNU_JAR" --version
           java -Xss1024k -jar "$VNU_JAR" --skip-non-html --format json --exit-zero-always _site 2> reports/vnu.json
 
