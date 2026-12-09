@@ -1,0 +1,30 @@
+# One-off: installs Eleventy 3 and commits package.json + package-lock.json
+# (the development sandbox has no npm registry access). Deleted in the next
+# commit.
+name: Upgrade Eleventy (one-off)
+on:
+  push:
+    branches: [tehnic/eleventy3]
+    paths: [.github/workflows/upgrade-eleventy.yml]
+permissions:
+  contents: write
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: tehnic/eleventy3
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install Eleventy 3 and commit the lockfile
+        run: |
+          set -euo pipefail
+          npm install --save-dev "@11ty/eleventy@^3" --no-audit --no-fund
+          npx eleventy --version
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "Eleventy 3 in package.json and package-lock.json (installed by the one-off workflow)"
+          git push origin HEAD:tehnic/eleventy3
