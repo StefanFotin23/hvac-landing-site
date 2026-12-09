@@ -110,7 +110,7 @@ const raw = {
           shortText: "Climatizare centralizată pentru clădiri de birouri, hoteluri și spații comerciale.",
           modalText:
             "Climatizare centralizată pentru clădiri de birouri, hoteluri și spații comerciale — o singură rețea de agent frigorific poate deservi zeci de unități interioare, fiecare controlată independent. Poze și date tehnice complete, în curând.",
-          image: "https://images.unsplash.com/photo-1768677432858-b9a8608dd849?auto=format&fit=crop&w=600&q=80",
+          image: "https://images.unsplash.com/photo-1768677432858-b9a8608dd849?auto=format&fit=crop&w=600&h=450&q=80",
           imageAlt: "Unități de climatizare pe acoperișul unei clădiri comerciale",
           modalImages: [
             { src: "https://images.unsplash.com/photo-1768677432858-b9a8608dd849?auto=format&fit=crop&w=1200&q=80", alt: "Unități de climatizare pe acoperișul unei clădiri comerciale", tag: null },
@@ -130,7 +130,7 @@ const raw = {
           shortText: "Încălzire, răcire și apă caldă dintr-un singur sistem — fără gaz, fără poluare, consum redus.",
           modalText:
             "Încălzire, răcire și apă caldă menajeră dintr-un singur sistem, conectat la caloriferele sau încălzirea în pardoseală pe care le ai deja. Consumă exclusiv energie electrică — fără gaz, fără poluare, consum redus.",
-          image: "https://images.unsplash.com/photo-1776860150305-108ed577d7d4?auto=format&fit=crop&w=600&q=80",
+          image: "https://images.unsplash.com/photo-1776860150305-108ed577d7d4?auto=format&fit=crop&w=600&h=450&q=80",
           imageAlt: "Unitate exterioară de pompă de căldură lângă o casă",
           modalImages: [
             { src: "https://images.unsplash.com/photo-1776860150305-108ed577d7d4?auto=format&fit=crop&w=1200&q=80", alt: "Unitate exterioară de pompă de căldură lângă o casă", tag: null },
@@ -166,7 +166,7 @@ const raw = {
           shortText: "Aer proaspăt permanent, fără să pierzi căldura din casă — ideal pentru locuințe eficiente energetic.",
           modalText:
             "Aer proaspăt permanent în casă, fără să pierzi căldura pe care ai plătit deja s-o produci — sistemul recuperează căldura din aerul evacuat și o transferă aerului proaspăt care intră. Ideal pentru locuințe noi sau eficiente energetic.",
-          image: "https://images.unsplash.com/photo-1708705261211-b2a244a811dc?auto=format&fit=crop&w=600&q=80",
+          image: "https://images.unsplash.com/photo-1708705261211-b2a244a811dc?auto=format&fit=crop&w=600&h=450&q=80",
           imageAlt: "Ducte de ventilație montate pe tavanul unei clădiri",
           modalImages: [
             { src: "https://images.unsplash.com/photo-1708705261211-b2a244a811dc?auto=format&fit=crop&w=1200&q=80", alt: "Ducte de ventilație montate pe tavanul unei clădiri", tag: null },
@@ -186,7 +186,7 @@ const raw = {
           shortText: "Soluții de climatizare și răcire pentru hale, spații de producție și clădiri mari.",
           modalText:
             "Soluții de climatizare și răcire pentru hale, spații de producție și clădiri mari — chillere și sisteme dimensionate pe sarcina termică reală a spațiului tău, cu mentenanță programată.",
-          image: "https://images.unsplash.com/photo-1698479603408-1a66a6d9e80f?auto=format&fit=crop&w=600&q=80",
+          image: "https://images.unsplash.com/photo-1698479603408-1a66a6d9e80f?auto=format&fit=crop&w=600&h=450&q=80",
           imageAlt: "Chillere și unități industriale pe acoperișul unei clădiri",
           modalImages: [
             { src: "https://images.unsplash.com/photo-1698479603408-1a66a6d9e80f?auto=format&fit=crop&w=1200&q=80", alt: "Chillere și unități industriale pe acoperișul unei clădiri", tag: null },

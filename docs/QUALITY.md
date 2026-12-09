@@ -17,21 +17,21 @@ Deploy-ul (`deploy.yml`) rămâne separat: verificările se uită la PR înainte
 
 Lighthouse rulează de 3 ori pe fiecare pagină (mobil, rețea simulată 4G lent) pe serverul din CI. Pragul se aplică pe **mediana** celor 3 rulări. Valorile sunt în [`lighthouserc.json`](../lighthouserc.json).
 
-| Metrică | Prag (eroare) | Valoare la 9 dec 2026 (cea mai slabă pagină) |
+| Metrică | Prag (eroare) | Valoare la 9 dec 2026, cea mai slabă pagină (înainte → după imaginile hero pentru mobil) |
 |---|---|---|
-| Performance | ≥ 90 | 93 (`/value/`) |
-| Accessibility | = 100 | 98, reparat în acest PR (ordinea titlurilor pe `/daikin/` și `/value/`) |
+| Performance | ≥ 95 | 93 → 97 |
+| Accessibility | = 100 | 98 → 100 (ordinea titlurilor pe `/daikin/` și `/value/`) |
 | Best practices | = 100 | 100 |
 | SEO | = 100 | 100 |
-| LCP (cel mai mare element afișat) | ≤ 3,5 s | 3,24 s |
+| LCP (cel mai mare element afișat) | ≤ 3,0 s | 3,24 s → 2,56 s |
 | FCP (primul conținut) | ≤ 1,8 s | 0,91 s |
-| TBT (blocare fir principal) | ≤ 150 ms | 11 ms |
+| TBT (blocare fir principal) | ≤ 150 ms | 2 ms |
 | CLS (deplasări de layout) | ≤ 0,02 | 0 |
 | Speed Index | ≤ 2,5 s | 0,91 s |
-| Greutate totală pagină | ≤ 600 KB | 497 KB |
-| JS / CSS / fonturi / HTML | ≤ 20 / 15 / 70 / 25 KB | 10 / 7 / 58 / 15 KB |
+| Greutate totală pagină | ≤ 500 KB | 497 KB → 450 KB |
+| JS / CSS / fonturi / HTML | ≤ 20 / 15 / 60 / 25 KB | 10 / 7 / 52 / 15 KB |
 
-De ce pragul de performanță e 90 aici și 95 în producție: serverul din CI nu are CDN, iar mașinile GitHub variază de la o rulare la alta. LCP și greutatea se strâng după ce intră imaginile hero pentru mobil (task 3).
+Pe build-ul local, LCP-ul e mai mare decât în producție: serverul din CI nu are CDN, iar mașinile GitHub variază de la o rulare la alta. De aceea pragul de LCP e 3,0 s aici și 2,5 s în producție.
 
 ## 3. Pragurile în producție (site-ul live)
 
@@ -65,7 +65,7 @@ Rulează pe build, fără dependențe (`python3 scripts/check_site.py _site`). V
 - Exact un `<h1>`, fără niveluri de titlu sărite. `lang="ro"`, fără `id`-uri duplicate.
 - Canonical absolut pe `https://caloric.ro`, spre o pagină care există. `og:url` = canonical. Toate tag-urile Open Graph prezente, imaginea OG există.
 - JSON-LD valid, cu `@context` schema.org și `@type`. Breadcrumb-urile duc la pagini reale.
-- Fiecare `<img>` are `alt`. `width`/`height` lipsă e avertisment acum și devine eroare după task 5.
+- Fiecare `<img>` are `alt` și `width`/`height` (puse automat la build din fișierul imaginii, vezi `img-dimensions` în `.eleventy.js`).
 - Căi doar absolute (`/assets/...`), inclusiv `url()` din CSS (o cale relativă a stricat odată imaginea hero). Linkuri interne fără `.html`. Nimic pe `http://` sau `www.`.
 - `sitemap.xml` valid, doar pagini existente și indexabile. `robots.txt` indică sitemap-ul. Iconițele din manifest există.
 - Plus toate erorile **validatorului W3C** (Nu Html Checker), în același tabel.

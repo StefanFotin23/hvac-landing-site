@@ -56,6 +56,172 @@ module.exports = function (eleventyConfig) {
     return date;
   });
 
+  // {% icon "phone", "text-xl text-ice-400" %} — 2026-12-09. Inline SVG
+  // icons instead of the Font Awesome webfonts: no font files to download
+  // (two fewer requests competing with the hero image), nothing invisible
+  // while a font loads (FA used font-display: block), and icons still show
+  // where web fonts are blocked (iOS Lockdown Mode, some privacy settings).
+  // Paths: src/_data/icons.json. Sized like the font glyphs were: 1em tall,
+  // so the existing text-* size classes keep working. Decorative only
+  // (aria-hidden); the text next to each icon carries the meaning.
+  const iconSet = require("./src/_data/icons.json").icons;
+  eleventyConfig.addShortcode("icon", function (name, classes = "") {
+    const key = String(name).replace(/^fa-/, "");
+    const icon = iconSet[key];
+    if (!icon) throw new Error(`{% icon %}: unknown icon "${name}". Add it to src/_data/icons.json.`);
+    const width = +(icon.w / 512).toFixed(4);
+    const cls = ["icon", classes].filter(Boolean).join(" ");
+    return `<svg class="${cls}" aria-hidden="true" focusable="false" width="${width}em" height="1em" viewBox="0 0 ${icon.w} 512"><path fill="currentColor" d="${icon.d}"/></svg>`;
+  });
+
+  // width/height on every <img> — 2026-12-09. With both attributes the
+  // browser knows each image's proportions before it downloads, so it
+  // reserves the right space and nothing below it jumps when it arrives
+  // (CLS). Done as a transform on the final HTML instead of by hand in each
+  // template, so a newly added image cannot forget them. Sizes come from the
+  // file header (PNG, JPEG, GIF, WebP, SVG) for /assets/ files, and from the
+  // w/h query parameters for hotlinked Unsplash crops. An <img> that already
+  // has both attributes is left alone; one whose size cannot be known is
+  // left alone too, and scripts/check_site.py reports it in CI.
+  const imageSizeCache = new Map();
+  function readImageSize(file) {
+    if (imageSizeCache.has(file)) return imageSizeCache.get(file);
+    let size = null;
+    try {
+      const b = fs.readFileSync(file);
+      if (b.slice(0, 8).toString("hex") === "89504e470d0a1a0a") {
+        size = { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+      } else if (b[0] === 0xff && b[1] === 0xd8) {
+        let i = 2;
+        while (i < b.length) {
+          if (b[i] !== 0xff) { i++; continue; }
+          const marker = b[i + 1];
+          const len = b.readUInt16BE(i + 2);
+          // SOF0..SOF15 except DHT (C4), JPG (C8), DAC (CC)
+          if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+            size = { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
+            break;
+          }
+          i += 2 + len;
+        }
+      } else if (b.slice(0, 3).toString() === "GIF") {
+        size = { w: b.readUInt16LE(6), h: b.readUInt16LE(8) };
+      } else if (b.slice(0, 4).toString() === "RIFF" && b.slice(8, 12).toString() === "WEBP") {
+        const chunk = b.slice(12, 16).toString();
+        if (chunk === "VP8 ") size = { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+        else if (chunk === "VP8L") {
+          const bits = b.readUInt32LE(21);
+          size = { w: (bits & 0x3fff) + 1, h: ((bits >> 14) & 0x3fff) + 1 };
+        } else if (chunk === "VP8X") size = { w: b.readUIntLE(24, 3) + 1, h: b.readUIntLE(27, 3) + 1 };
+      } else {
+        const text = b.slice(0, 2048).toString("utf8");
+        const svg = text.match(/<svg\b[^>]*>/);
+        if (svg) {
+          const vb = svg[0].match(/viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/);
+          const w = svg[0].match(/\swidth="([\d.]+)(px)?"/);
+          const h = svg[0].match(/\sheight="([\d.]+)(px)?"/);
+          if (w && h) size = { w: Math.round(+w[1]), h: Math.round(+h[1]) };
+          else if (vb) size = { w: Math.round(+vb[1]), h: Math.round(+vb[2]) };
+        }
+      }
+    } catch (e) {
+      size = null;
+    }
+    if (size && !(size.w > 0 && size.h > 0)) size = null;
+    imageSizeCache.set(file, size);
+    return size;
+  }
+  function imageSizeFor(src) {
+    const local = src.replace(/^https:\/\/caloric\.ro/, "").split(/[?#]/)[0];
+    if (local.startsWith("/assets/")) return readImageSize(path.join(__dirname, "src", local));
+    if (src.startsWith("https://images.unsplash.com/")) {
+      const q = new URL(src.replace(/&amp;/g, "&")).searchParams;
+      if (q.get("w") && q.get("h")) return { w: +q.get("w"), h: +q.get("h") };
+    }
+    return null;
+  }
+  eleventyConfig.addTransform("img-dimensions", function (content) {
+    const outputPath = (this.page && this.page.outputPath) || arguments[1] || "";
+    if (!String(outputPath).endsWith(".html")) return content;
+    return content.replace(/<img\b[^>]*>/g, (tag) => {
+      if (/\swidth="/.test(tag) && /\sheight="/.test(tag)) return tag;
+      const src = (tag.match(/\ssrc="([^"]+)"/) || [])[1];
+      if (!src || src.startsWith("data:")) return tag;
+      const size = imageSizeFor(src);
+      if (!size) return tag;
+      return tag.replace(/^<img\b/, `<img width="${size.w}" height="${size.h}"`);
+    });
+  });
+
+  // Asset versioning — 2026-12-09. Every URL under /assets/ gets
+  // ?v=<first 10 hex of the file's SHA-256>, in the HTML (src, href,
+  // srcset), in site.css (url()) and in the product-modal image data. The
+  // version changes exactly when the file's bytes change, so Cloudflare and
+  // browsers can keep these files for a year (cache rule on "/assets/ with
+  // v= in the query") and a changed file is still picked up on the next
+  // deploy. Replaces the old per-build ?v=<timestamp> on site.css/site.js,
+  // which threw away every visitor's cache on every deploy, changed or not.
+  // A URL whose file does not exist is left untouched (the link checker in
+  // CI reports it).
+  const crypto = require("crypto");
+  const hashCache = new Map();
+  const SITE_ORIGIN = "https://caloric.ro";
+  function assetUrl(url) {
+    if (typeof url !== "string") return url;
+    const m = url.match(/^((?:https:\/\/caloric\.ro)?\/assets\/[^?#"'\s)]+)(?:\?v=[0-9a-f]+)?(#[^"'\s)]*)?$/);
+    if (!m) return url;
+    const file = path.join(__dirname, "src", m[1].replace(SITE_ORIGIN, ""));
+    if (!hashCache.has(file)) {
+      let hash = null;
+      try {
+        hash = crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex").slice(0, 10);
+      } catch (e) {
+        hash = null;
+      }
+      hashCache.set(file, hash);
+    }
+    const hash = hashCache.get(file);
+    return hash ? `${m[1]}?v=${hash}${m[2] || ""}` : url;
+  }
+  eleventyConfig.addFilter("assetUrl", assetUrl);
+
+  // site.css is built by Tailwind before Eleventy runs, then copied as-is,
+  // so its url()s are versioned in place first (idempotent: an existing
+  // ?v= is recomputed, the file is only rewritten if something changed).
+  eleventyConfig.on("eleventy.before", () => {
+    hashCache.clear();
+    const cssFile = path.join(__dirname, "src/assets/css/site.css");
+    let css;
+    try {
+      css = fs.readFileSync(cssFile, "utf8");
+    } catch (e) {
+      return; // not built yet (eleventy run without the Tailwind step)
+    }
+    const out = css.replace(/url\((["']?)([^"')]+)\1\)/g, (all, quote, url) => `url(${quote}${assetUrl(url)}${quote})`);
+    if (out !== css) fs.writeFileSync(cssFile, out);
+    hashCache.delete(cssFile); // its own hash must reflect the rewritten bytes
+  });
+
+  eleventyConfig.addTransform("asset-versions", function (content) {
+    const outputPath = (this.page && this.page.outputPath) || arguments[1] || "";
+    if (!String(outputPath).endsWith(".html")) return content;
+    return content.replace(/(\s(?:src|href)=")([^"]+)(")/g, (all, pre, url, post) => pre + assetUrl(url) + post)
+      .replace(/(\s(?:srcset|imagesrcset)=")([^"]+)(")/g, (all, pre, list, post) =>
+        pre + list.split(",").map((part) => part.replace(/^(\s*)(\S+)/, (x, ws, url) => ws + assetUrl(url))).join(",") + post);
+  });
+
+  // Product-modal gallery data, ready for the browser: versioned URLs and
+  // each local JPG's WebP sibling (when one exists), so site.js no longer
+  // keeps its own hand-maintained list of which images have a WebP.
+  eleventyConfig.addFilter("modalImagesJson", function (images) {
+    const list = (images || []).map((img) => {
+      const webp = /^\/assets\/.+\.jpe?g$/i.test(img.src) ? img.src.replace(/\.jpe?g$/i, ".webp") : null;
+      const hasWebp = webp && fs.existsSync(path.join(__dirname, "src", webp));
+      return Object.assign({}, img, { src: assetUrl(img.src), webp: hasWebp ? assetUrl(webp) : null });
+    });
+    return JSON.stringify(list);
+  });
+
   eleventyConfig.addFilter("webpSrc", function (src) {
     // Accepts "/assets/foo.jpg" (absolute, 2026-12-08) or legacy "assets/foo.jpg".
     if (typeof src !== "string" || !/^\/?assets\//.test(src) || !/\.jpe?g$/i.test(src)) {
