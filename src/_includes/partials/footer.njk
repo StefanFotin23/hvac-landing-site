@@ -10,7 +10,7 @@
 {% set homeHref = "#home" if isHome else "/" %}
 {% set prefix = "" if isHome else "/" %}
 <footer class="bg-ice-950 border-t border-white/10">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 grid grid-cols-1 sm:grid-cols-3 gap-10 text-sm">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 grid grid-cols-1 sm:grid-cols-3 {{ 'lg:grid-cols-4' if collections.serviceList and collections.serviceList.length }} gap-10 text-sm">
 
     <!-- Contact (NAP — repeated here for SEO/trust, same data as the Contact section) -->
     <div>
@@ -69,6 +69,18 @@
         <li><a href="{{ prefix }}#contact" class="hover:text-white transition-colors">Contact</a></li>
       </ul>
     </div>
+
+    {% if collections.serviceList and collections.serviceList.length %}
+    <!-- Service pages (src/servicii/), listed automatically -->
+    <div>
+      <p class="text-white font-semibold mb-4">Servicii</p>
+      <ul class="flex flex-col gap-2.5 text-ice-100/60">
+        {% for s in collections.serviceList %}
+        <li><a href="{{ s.url }}" class="hover:text-white transition-colors">{{ s.data.navTitle or s.data.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
 
     <!-- Partners + social -->
     <div>

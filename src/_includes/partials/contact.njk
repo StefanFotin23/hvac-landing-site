@@ -81,6 +81,7 @@
 
           <input type="hidden" name="access_key" value="{{ site.web3formsAccessKey }}">
           <input type="hidden" name="subject" value="{{ formSubject }}">
+          {% if serviceName %}<input type="hidden" name="serviciu" value="{{ serviceName }}">{% endif %}
           <input type="checkbox" name="botcheck" class="hidden" style="display:none">
           {#
             Context de navigare (calificare lead, 2026-09-01) — populat de

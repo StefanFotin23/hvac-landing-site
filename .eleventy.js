@@ -222,6 +222,71 @@ module.exports = function (eleventyConfig) {
     return JSON.stringify(list);
   });
 
+  // JSON-LD built as real objects and serialized, never by pasting strings
+  // into a JSON template: a "&" or a quote in a title can then never break
+  // the JSON, and "</" is escaped so the text can never close the <script>.
+  const toJsonLd = (obj) => JSON.stringify(obj, null, 2).replace(/</g, "\\u003c");
+  eleventyConfig.addFilter("breadcrumbJsonLd", function (breadcrumb) {
+    return toJsonLd({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: (breadcrumb || []).map((b, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: b.name,
+        item: SITE_ORIGIN + b.url,
+      })),
+    });
+  });
+  // Service page structured data (T15): the Service, linked to the business
+  // by @id, plus FAQPage when the page has questions. Prices as an Offer
+  // with a minimum price, matching the "de la ... lei" on the page.
+  eleventyConfig.addFilter("serviceJsonLd", function (page, name, description, priceFrom, faq, serviceType) {
+    const url = SITE_ORIGIN + page.url;
+    const graph = [
+      Object.assign(
+        {
+          "@type": "Service",
+          "@id": `${url}#service`,
+          name,
+          description,
+          url,
+          serviceType: serviceType || name,
+          provider: { "@id": `${SITE_ORIGIN}/#business` },
+          areaServed: { "@type": "City", name: "Brăila" },
+        },
+        priceFrom
+          ? {
+              offers: {
+                "@type": "Offer",
+                priceCurrency: "RON",
+                priceSpecification: { "@type": "PriceSpecification", minPrice: Number(priceFrom), priceCurrency: "RON" },
+              },
+            }
+          : {}
+      ),
+    ];
+    if (faq && faq.length) {
+      graph.push({
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      });
+    }
+    return toJsonLd({ "@context": "https://schema.org", "@graph": graph });
+  });
+
+  // Service pages (src/servicii/*.md), in front-matter `order`, without the
+  // noindex ones: what the footer and the homepage list.
+  eleventyConfig.addCollection("serviceList", (api) =>
+    api
+      .getFilteredByTag("services")
+      .filter((p) => !p.data.noindex)
+      .sort((a, b) => (a.data.order || 99) - (b.data.order || 99))
+  );
+
+  eleventyConfig.addFilter("inCategory", (pages, id) => (pages || []).filter((p) => p.data.category === id));
+
   eleventyConfig.addFilter("webpSrc", function (src) {
     // Accepts "/assets/foo.jpg" (absolute, 2026-12-08) or legacy "assets/foo.jpg".
     if (typeof src !== "string" || !/^\/?assets\//.test(src) || !/\.jpe?g$/i.test(src)) {
@@ -241,7 +306,7 @@ module.exports = function (eleventyConfig) {
     },
     // .njk for real templates, .html so a stray static HTML file (if we
     // ever need one) still gets copied through untouched.
-    templateFormats: ["njk", "html"],
+    templateFormats: ["njk", "html", "md"],
     htmlTemplateEngine: "njk",
     markdownTemplateEngine: "njk",
   };

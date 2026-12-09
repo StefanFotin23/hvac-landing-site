@@ -1,0 +1,149 @@
+---
+layout: base.njk
+---
+{#
+  Service page layout (T14, 2026-12-09). Each section renders only when its
+  front matter is present, so a page can start small and grow. Structure
+  follows the plan: H1 with the service + Brăila, a direct first paragraph
+  (the Markdown body), the job steps, indicative prices, photos from real
+  jobs, the brands we work with, FAQ, then the shared contact section.
+  Front matter reference: docs/SERVICII.md.
+#}
+{% set defaultSteps = [
+  { title: "Vizită la fața locului", text: "Vedem spațiul, măsurăm și discutăm ce vă trebuie. Fără cost și fără obligații." },
+  { title: "Ofertă clară", text: "Primiți în scris echipamentul propus, lucrările incluse și prețul final." },
+  { title: "Montaj", text: "Echipa noastră montează curat, la data stabilită, cu materiale de calitate." },
+  { title: "Punere în funcțiune", text: "Testăm instalația, vă arătăm cum se folosește și vă lăsăm documentele." },
+  { title: "Garanție și service", text: "Garanție pentru echipament și lucrare, plus service și mentenanță periodică." }
+] %}
+{% set steps = steps or defaultSteps %}
+
+<nav aria-label="Breadcrumb" class="bg-ice-950 pt-20 md:pt-24">
+  <ol class="max-w-7xl mx-auto px-5 sm:px-8 py-3 flex flex-wrap items-center gap-1.5 text-sm text-ice-100/70">
+    {% for b in breadcrumb %}
+    <li class="flex items-center gap-1.5">
+      {% if not loop.last %}
+      <a href="{{ b.url }}" class="hover:text-white hover:underline transition-colors">{{ b.name }}</a>
+      <span aria-hidden="true" class="text-ice-100/40">›</span>
+      {% else %}
+      <span aria-current="page" class="text-white">{{ b.name }}</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</nav>
+
+<!-- HERO -->
+<section class="relative overflow-hidden bg-ice-950 text-white">
+  {% if hero %}
+  <img src="{{ hero.src }}" alt="{{ hero.alt }}" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover bg-ice-900">
+  <div class="absolute inset-0 bg-gradient-to-b from-ice-950/80 via-ice-950/60 to-ice-950/90" aria-hidden="true"></div>
+  {% endif %}
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+    <div class="max-w-3xl">
+      <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight">{{ h1 or title }}</h1>
+      {% if lead %}<p class="mt-6 text-lg sm:text-xl text-ice-100/90">{{ lead }}</p>{% endif %}
+      <div class="mt-9 flex flex-col sm:flex-row gap-4">
+        <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-ember-500 hover:bg-ember-600 text-ice-950 font-semibold text-lg px-8 py-4 rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+          {% icon "bolt" %} Cere Ofertă Gratuită
+        </a>
+        <a href="{{ site.phoneHref }}" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-lg px-8 py-4 rounded-xl transition-all">
+          {% icon "phone" %} {{ site.phone }}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENT (the Markdown body: what we do, for whom, where, how fast) -->
+<section class="py-16 sm:py-20 bg-white dark:bg-ice-950">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8 service-prose">
+    {{ content | safe }}
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="py-16 sm:py-20 bg-ice-50/60 dark:bg-ice-900/40">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <h2 class="text-3xl font-extrabold text-ice-950 dark:text-ice-50 text-center">Cum lucrăm</h2>
+    <ol class="mt-10 grid grid-cols-1 sm:grid-cols-2 {{ 'lg:grid-cols-5' if steps.length == 5 else ('lg:grid-cols-4' if steps.length == 4 else 'lg:grid-cols-3') }} gap-6">
+      {% for s in steps %}
+      <li class="bg-white dark:bg-ice-900 border border-ice-100 dark:border-ice-800 rounded-2xl p-6 shadow-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-ice-100 dark:bg-ice-800 text-ice-700 dark:text-ice-200 font-bold">{{ loop.index }}</span>
+        <h3 class="mt-4 font-bold text-ice-950 dark:text-ice-50">{{ s.title }}</h3>
+        <p class="mt-2 text-sm text-ice-900/70 dark:text-ice-100/70 leading-relaxed">{{ s.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{% if prices and prices.length %}
+<!-- PRICES -->
+<section class="py-16 sm:py-20 bg-white dark:bg-ice-950">
+  <div class="max-w-4xl mx-auto px-5 sm:px-8">
+    <h2 class="text-3xl font-extrabold text-ice-950 dark:text-ice-50 text-center">Prețuri orientative</h2>
+    <div class="mt-10 overflow-x-auto rounded-2xl border border-ice-100 dark:border-ice-800">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-ice-50 dark:bg-ice-900 text-ice-950 dark:text-ice-50">
+          <tr><th scope="col" class="px-5 py-3 font-semibold">Lucrare</th><th scope="col" class="px-5 py-3 font-semibold whitespace-nowrap">De la</th><th scope="col" class="px-5 py-3 font-semibold">Ce include</th></tr>
+        </thead>
+        <tbody class="divide-y divide-ice-100 dark:divide-ice-800 text-ice-900/80 dark:text-ice-100/80">
+          {% for p in prices %}
+          <tr><th scope="row" class="px-5 py-3 font-medium text-ice-950 dark:text-ice-50">{{ p.label }}</th><td class="px-5 py-3 whitespace-nowrap">{{ p.from }} lei</td><td class="px-5 py-3">{{ p.includes }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if pricesNote %}<p class="mt-4 text-sm text-ice-900/60 dark:text-ice-100/60">{{ pricesNote }}</p>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if gallery and gallery.length %}
+<!-- PHOTOS FROM REAL JOBS -->
+<section class="py-16 sm:py-20 bg-ice-50/60 dark:bg-ice-900/40">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <h2 class="text-3xl font-extrabold text-ice-950 dark:text-ice-50 text-center">Lucrări din zonă</h2>
+    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for g in gallery %}
+      <figure class="rounded-2xl overflow-hidden border border-ice-100 dark:border-ice-800 bg-white dark:bg-ice-900">
+        <img src="{{ g.src }}" alt="{{ g.alt }}" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-ice-100 dark:bg-ice-800">
+        {% if g.caption %}<figcaption class="p-4 text-sm text-ice-900/70 dark:text-ice-100/70">{{ g.caption }}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if brands !== false %}
+<!-- BRANDS WE INSTALL -->
+<section class="py-14 bg-white dark:bg-ice-950">
+  <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center">
+    <h2 class="text-2xl font-extrabold text-ice-950 dark:text-ice-50">Echipamente cu care lucrăm</h2>
+    <p class="mt-3 text-ice-900/70 dark:text-ice-100/70">Partener oficial <a href="/daikin/" class="text-ice-700 dark:text-ice-300 font-semibold hover:underline">Daikin</a> și distribuitor unic <a href="/value/" class="text-ice-700 dark:text-ice-300 font-semibold hover:underline">Value</a> pentru Brăila și Galați.</p>
+  </div>
+</section>
+{% endif %}
+
+{% if faq and faq.length %}
+<!-- FAQ -->
+<section class="py-16 sm:py-20 bg-ice-50/60 dark:bg-ice-900/40">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8">
+    <h2 class="text-3xl font-extrabold text-ice-950 dark:text-ice-50 text-center">Întrebări frecvente</h2>
+    <div class="mt-10 flex flex-col gap-3">
+      {% for f in faq %}
+      <details class="group bg-white dark:bg-ice-900 border border-ice-100 dark:border-ice-800 rounded-xl p-5">
+        <summary class="cursor-pointer font-semibold text-ice-950 dark:text-ice-50">{{ f.q }}</summary>
+        <p class="mt-3 text-ice-900/75 dark:text-ice-100/75 leading-relaxed">{{ f.a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include "partials/contact.njk" %}
+
+<script type="application/ld+json">{{ page | serviceJsonLd(serviceName, description, priceFrom, faq, serviceType) | safe }}</script>

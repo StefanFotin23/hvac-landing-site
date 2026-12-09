@@ -9,6 +9,7 @@
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.CaloricReady)document.documentElement.classList.remove('js')},3000);</script>
 <title>{{ title }}</title>
 <meta name="description" content="{{ description }}">
+{% if noindex %}<meta name="robots" content="noindex, follow">{% endif %}
 {% if heroImage %}
 <!-- Preload the hero image (LCP element on this page, perf pass 2026-09-03)
      — it's a CSS background-image, which the browser's preload scanner
@@ -112,20 +113,9 @@
 </script>
 
 {% if breadcrumb %}
-<!-- BreadcrumbList — added on partner pages only (see page front matter's
-     `breadcrumb` array), helps crawlers understand daikin.html/value.html
-     sit under the homepage rather than being orphaned pages. -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {% for b in breadcrumb %}
-    { "@type": "ListItem", "position": {{ loop.index }}, "name": "{{ b.name }}", "item": "{{ site.baseUrl }}{{ b.url }}" }{% if not loop.last %},{% endif %}
-    {% endfor %}
-  ]
-}
-</script>
+<!-- BreadcrumbList (partner and service pages, from the `breadcrumb` front
+     matter): tells crawlers where the page sits under the homepage. -->
+<script type="application/ld+json">{{ breadcrumb | breadcrumbJsonLd | safe }}</script>
 {% endif %}
 
 <!-- color-scheme: light dark + real dark: styling (see tailwind.config.js
