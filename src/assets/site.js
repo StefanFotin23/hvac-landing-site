@@ -234,53 +234,6 @@
     });
   });
 
-  // ---- Live Google rating (optional) --------------------------------------
-  // If a Place ID + API key are set on the badge (index.html only), fetch
-  // the current rating/review count from the Google Places API (New) and
-  // replace the static text. Missing config or a failed request just leaves
-  // the static fallback already in the HTML untouched — nothing breaks.
-  // Cached in localStorage for 24h so a returning visitor (or a scripted
-  // request flood) triggers at most one real API call per day.
-  (function () {
-    var badge = document.getElementById('google-rating-badge');
-    if (!badge) return;
-    var apiKey = badge.dataset.apiKey;
-    var placeId = badge.dataset.placeId;
-    if (!apiKey || !placeId) return;
-
-    var CACHE_KEY = 'caloric_google_rating_v1';
-    var CACHE_TTL_MS = 24 * 60 * 60 * 1000;
-
-    // Keeps the star icon already in the badge, replaces only the text.
-    function render(rating, count) {
-      var star = badge.querySelector('svg');
-      badge.textContent = '';
-      if (star) badge.appendChild(star);
-      badge.appendChild(document.createTextNode(' ' + rating.toFixed(1) + '/5 pe Google (' + count + ' recenzii)'));
-    }
-
-    try {
-      var cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-      if (cached && (Date.now() - cached.ts) < CACHE_TTL_MS) {
-        render(cached.rating, cached.count);
-        return;
-      }
-    } catch (e) { /* localStorage unavailable — just fetch fresh below */ }
-
-    fetch('https://places.googleapis.com/v1/places/' + encodeURIComponent(placeId)
-      + '?fields=rating,userRatingCount&key=' + encodeURIComponent(apiKey))
-      .then(function (res) { return res.ok ? res.json() : Promise.reject(res.status); })
-      .then(function (data) {
-        if (typeof data.rating === 'number' && typeof data.userRatingCount === 'number') {
-          render(data.rating, data.userRatingCount);
-          try {
-            localStorage.setItem(CACHE_KEY, JSON.stringify({ rating: data.rating, count: data.userRatingCount, ts: Date.now() }));
-          } catch (e) { /* ignore — non-critical */ }
-        }
-      })
-      .catch(function () { /* keep the static fallback already rendered */ });
-  })();
-
   // ---- Product detail modal + full-size image zoom ------------------------
   // Any element with class="product-card" and a data-modal-title attribute
   // (see the productCard() macro) opens this on click. The card's own

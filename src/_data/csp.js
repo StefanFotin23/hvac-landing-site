@@ -44,8 +44,6 @@ module.exports = {
     "'self'",
     // Contact form submit
     "https://api.web3forms.com",
-    // Google rating and review count next to the reviews link
-    "https://places.googleapis.com",
     // GA4 measurement (after consent)
     "https://*.google-analytics.com",
     "https://*.analytics.google.com",
