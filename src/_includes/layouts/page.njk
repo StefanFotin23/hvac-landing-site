@@ -1,0 +1,98 @@
+---
+layout: base.njk
+---
+{#
+  Content page layout (2026-12-10): guides (src/ghiduri/), calculators,
+  "Despre noi", "Mărci". Front matter:
+    title, description           <title> and Google snippet
+    h1, kicker, lead             page header (h1 defaults to title)
+    updated                      "2026-12-10", shown and used as dateModified
+    breadcrumb                   [{name, url}] (guides get it from ghiduri.11tydata.js)
+    calculator: "btu" | "cost"   loads assets/calc.js; mark the widget's place in
+                                 the Markdown with the HTML comment <!--calc-->
+    related                      [{title, url, text}] "Citește și" cards
+    faq                          [{q, a}] questions, with FAQPage data
+    articleType: false           no Article structured data (about pages)
+#}
+<nav aria-label="Breadcrumb" class="bg-ice-950 pt-20 md:pt-24">
+  <ol class="max-w-7xl mx-auto px-5 sm:px-8 py-3 flex flex-wrap items-center gap-1.5 text-sm text-ice-100/70">
+    {% for b in breadcrumb %}
+    <li class="flex items-center gap-1.5">
+      {% if not loop.last %}
+      <a href="{{ b.url }}" class="hover:text-white hover:underline transition-colors">{{ b.name }}</a>
+      <span aria-hidden="true" class="text-ice-100/40">›</span>
+      {% else %}
+      <span aria-current="page" class="text-white">{{ b.name }}</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</nav>
+
+<header class="bg-ice-950 text-white">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8 pt-8 pb-14 sm:pt-12 sm:pb-16">
+    {% if kicker %}<p class="text-sm font-semibold uppercase tracking-wider text-ice-300">{{ kicker }}</p>{% endif %}
+    <h1 class="mt-3 text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">{{ h1 or title }}</h1>
+    {% if lead %}<p class="mt-5 text-lg sm:text-xl text-ice-100/90 leading-relaxed">{{ lead }}</p>{% endif %}
+    {% if updated %}
+    <p class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ice-100/60">
+      <span>Actualizat: <time datetime="{{ updated }}">{{ updated | roDate }}</time></span>
+      <span aria-hidden="true">·</span>
+      <span>{{ content | readingTime }} min de citit</span>
+    </p>
+    {% endif %}
+  </div>
+</header>
+
+<article class="py-12 sm:py-16 bg-white dark:bg-ice-950">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8 service-prose">
+    {#- The calculator is rendered here, not inside the Markdown: Markdown
+        would break its HTML at the first blank line. The page marks the
+        spot with an HTML comment <!--calc--> (see the comment at the top). #}
+    {%- if calculator %}
+    {%- set calcHtml %}{% include "partials/calc-" + calculator + ".njk" %}{% endset %}
+    {{ content | replace("<!--calc-->", calcHtml) | safe }}
+    {%- else %}
+    {{ content | safe }}
+    {%- endif %}
+  </div>
+
+  <aside class="max-w-3xl mx-auto px-5 sm:px-8 mt-14" aria-label="Contact">
+    <div class="rounded-3xl bg-ice-950 text-white p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center gap-6 justify-between">
+      <div>
+        <p class="text-xl font-extrabold">Vrei o părere pentru casa ta?</p>
+        <p class="mt-2 text-ice-100/80">Venim la fața locului, îți spunem sincer ce se potrivește și primești oferta în scris.</p>
+      </div>
+      <div class="flex flex-col gap-3 shrink-0">
+        <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-ember-500 hover:bg-ember-600 text-ice-950 font-semibold px-6 py-3 rounded-xl transition-colors">{% icon "bolt" %} Cere ofertă</a>
+        <a href="{{ site.phoneHref }}" class="inline-flex items-center justify-center gap-2 border border-white/30 hover:bg-white/10 font-semibold px-6 py-3 rounded-xl transition-colors">{% icon "phone" %} {{ site.phone }}</a>
+      </div>
+    </div>
+  </aside>
+</article>
+
+{% if related and related.length %}
+{% include "partials/related.njk" %}
+{% endif %}
+
+{% if faq and faq.length %}
+<section class="py-16 sm:py-20 bg-ice-50/60 dark:bg-ice-900/40" aria-labelledby="faq-title">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8">
+    <h2 id="faq-title" class="text-3xl font-extrabold text-ice-950 dark:text-ice-50 text-center">Întrebări frecvente</h2>
+    <div class="mt-10 flex flex-col gap-4">
+      {% for f in faq %}
+      <details class="group rounded-2xl border border-ice-100 dark:border-ice-800 bg-white dark:bg-ice-900 p-6">
+        <summary class="cursor-pointer list-none flex items-start justify-between gap-4 font-bold text-ice-950 dark:text-ice-50">
+          {{ f.q }}<span aria-hidden="true" class="text-ice-500 group-open:rotate-45 transition-transform text-xl leading-none">+</span>
+        </summary>
+        <p class="mt-3 text-ice-900/80 dark:text-ice-100/80 leading-relaxed">{{ f.a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<script type="application/ld+json">{{ page | articleJsonLd(h1 or title, description, updated, faq, articleType) | safe }}</script>
+
+{% include "partials/contact.njk" %}

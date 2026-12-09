@@ -1,0 +1,56 @@
+---
+layout: layouts/page.njk
+title: "Ghiduri despre aer condiționat și pompe de căldură | Caloric"
+description: "Ghiduri pe înțeles de la Caloric Brăila: consumul unei pompe de căldură, SCOP și SEER, aer-aer vs aer-apă vs centrală, panouri fotovoltaice, revizie și mituri."
+h1: "Ghiduri despre încălzire și climatizare"
+ogTitle: "Ghiduri Caloric: încălzire și climatizare"
+ogKicker: "Ghiduri gratuite"
+kicker: "Ghiduri gratuite"
+lead: "Răspunsurile pe care le dăm zilnic clienților, scrise o dată, pe înțeles. Fără reclame, fără prețuri umflate, cu cifre pe care le poți verifica."
+permalink: "ghiduri/index.html"
+pageLabel: "Ghiduri"
+navActive: "ghiduri"
+isHome: false
+articleType: "CollectionPage"
+formSubject: "Cerere ofertă nouă - Caloric (pagina Ghiduri)"
+breadcrumb:
+  - name: "Acasă"
+    url: "/"
+  - name: "Ghiduri"
+    url: "/ghiduri/"
+---
+{#
+  Guides hub (2026-12-10): lists collections.guideList (every Markdown file
+  in src/ghiduri/, in front-matter `order`) and the two calculators. A new
+  guide appears here by itself.
+#}
+<ul class="not-prose grid grid-cols-1 sm:grid-cols-2 gap-5">
+  {% for g in collections.guideList %}
+  <li>
+    <a href="{{ g.url }}" class="group block h-full rounded-2xl border border-ice-100 dark:border-ice-800 bg-ice-50/60 dark:bg-ice-900 p-6 hover:border-ice-300 hover:shadow-md transition-all">
+      <span class="block text-lg font-bold text-ice-950 dark:text-ice-50 group-hover:text-ice-700 dark:group-hover:text-ice-300">{{ g.data.h1 or g.data.navTitle }}</span>
+      <span class="mt-2 block text-sm text-ice-900/70 dark:text-ice-100/70 leading-relaxed">{{ g.data.description }}</span>
+      <span class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-ice-700 dark:text-ice-300">Citește ghidul {% icon "arrow-right", "text-xs" %}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+
+<h2>Calculatoare gratuite</h2>
+
+<ul class="not-prose grid grid-cols-1 sm:grid-cols-2 gap-5">
+  <li>
+    <a href="/calculator-btu/" class="group block h-full rounded-2xl bg-ice-950 text-white p-6 hover:-translate-y-0.5 hover:shadow-lg transition-all">
+      <span class="flex items-center gap-2 text-lg font-bold">{% icon "snowflake", "text-ice-300" %} Calculator BTU</span>
+      <span class="mt-2 block text-sm text-ice-100/80 leading-relaxed">Ce putere de aer condiționat îți trebuie pentru cameră: 9.000, 12.000, 18.000 sau 24.000 BTU.</span>
+    </a>
+  </li>
+  <li>
+    <a href="/calculator-cost-incalzire/" class="group block h-full rounded-2xl bg-ice-950 text-white p-6 hover:-translate-y-0.5 hover:shadow-lg transition-all">
+      <span class="flex items-center gap-2 text-lg font-bold">{% icon "fire", "text-ember-400" %} Calculator cost încălzire</span>
+      <span class="mt-2 block text-sm text-ice-100/80 leading-relaxed">Aer condiționat, pompă aer-apă, gaz sau calorifere electrice: cât te costă pe an, cu prețurile tale.</span>
+    </a>
+  </li>
+</ul>
+
+<p>Ai o întrebare la care nu găsești răspuns aici? <a href="#contact">Scrie-ne</a> sau sună-ne la <a href="{{ site.phoneHref }}">{{ site.phone }}</a>: îți răspundem, iar dacă întrebarea e frecventă, o transformăm în ghid.</p>

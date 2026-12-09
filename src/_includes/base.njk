@@ -164,6 +164,7 @@
 {% include "partials/product-modal.njk" %}
 
 <script src="/assets/site.js" defer></script>
+{% if calculator %}<script src="/assets/calc.js" defer></script>{% endif %}
 <!-- Web3Forms client script (renders the hCaptcha widget) is lazy-loaded from
      site.js once the visitor actually scrolls to #contact — see the
      "hCaptcha lazy-load" block there — instead of on every single page

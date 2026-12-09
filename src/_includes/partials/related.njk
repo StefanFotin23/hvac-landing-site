@@ -1,0 +1,21 @@
+{#
+  "Citește și" cards (2026-12-10): 2-4 links from front matter `related`
+  (title, url, text). Used by service pages and guides, so every page
+  links to its neighbours: helpful for visitors and for Google's crawler.
+#}
+<section class="py-14 sm:py-16 bg-white dark:bg-ice-950" aria-labelledby="related-title">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8">
+    <h2 id="related-title" class="text-2xl font-extrabold text-ice-950 dark:text-ice-50">Citește și</h2>
+    <ul class="mt-6 grid grid-cols-1 {% if related.length >= 3 %}md:grid-cols-3{% elif related.length == 2 %}md:grid-cols-2{% endif %} gap-5">
+      {% for r in related %}
+      <li>
+        <a href="{{ r.url }}" class="group block h-full rounded-2xl border border-ice-100 dark:border-ice-800 bg-ice-50/60 dark:bg-ice-900 p-6 hover:border-ice-300 hover:shadow-md transition-all">
+          <span class="font-bold text-ice-950 dark:text-ice-50 group-hover:text-ice-700 dark:group-hover:text-ice-300">{{ r.title }}</span>
+          {% if r.text %}<span class="mt-2 block text-sm text-ice-900/70 dark:text-ice-100/70 leading-relaxed">{{ r.text }}</span>{% endif %}
+          <span class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-ice-700 dark:text-ice-300">Citește {% icon "arrow-right", "text-xs" %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

@@ -127,6 +127,10 @@ layout: base.njk
 </section>
 {% endif %}
 
+{% if related and related.length %}
+<!-- RELATED: guides, calculators and other services (internal links, 2026-12-10) -->
+{% include "partials/related.njk" %}
+{% endif %}
 {% if faq and faq.length %}
 <!-- FAQ -->
 <section class="py-16 sm:py-20 bg-ice-50/60 dark:bg-ice-900/40">
