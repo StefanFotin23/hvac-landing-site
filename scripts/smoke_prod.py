@@ -181,6 +181,21 @@ def main():
 
     c.run("content security policy", "error", "CSP set (header or <meta>), object-src 'none', no 'unsafe-inline' scripts", csp)
 
+    # security.txt (RFC 9116). Its Expires is set at build time, a year ahead;
+    # a warning a month before it runs out means: redeploy.
+    def security_txt():
+        status, _, body, _ = request(f"{base}/.well-known/security.txt")
+        if status != 200:
+            return False, f"HTTP {status}"
+        m = re.search(rb"^Expires:\s*(\S+)", body, re.M)
+        if not m or not re.search(rb"^Contact:", body, re.M):
+            return False, "Contact or Expires missing"
+        expires = datetime.fromisoformat(m.group(1).decode().replace("Z", "+00:00"))
+        days = (expires - datetime.now(timezone.utc)).days
+        return days > 30, f"expires in {days} days" + ("" if days > 30 else " (redeploy to refresh it)")
+
+    c.run("security.txt", "warning", "/.well-known/security.txt served, Contact set, Expires more than 30 days ahead", security_txt)
+
     # ---- Transport -------------------------------------------------------------
     def compression(path):
         status, h, _, _ = request(f"{base}{path}", headers={"Accept-Encoding": "br, gzip"})

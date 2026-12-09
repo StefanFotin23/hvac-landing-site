@@ -80,6 +80,9 @@ module.exports = {
   mapEmbedSrc:
     "https://www.google.com/maps?q=Bd.%20Dorobantilor%20466%2C%20Br%C4%83ila%2C%20Romania&output=embed",
   web3formsAccessKey: "b88e84eb-a1e4-42fc-b390-1f04e5352c5d",
+  // Google rating shown on the home page. Updated by hand (decided
+  // 2026-12-09, instead of the Places API): copy the score and the number
+  // of reviews from the Google Business Profile every month or two.
   googleRating: {
     value: "4.8",
     count: 11,

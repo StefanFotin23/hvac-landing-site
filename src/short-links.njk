@@ -1,0 +1,33 @@
+---
+# Short links for QR codes — 2026-12-09. One tiny page per entry in
+# src/_data/shortLinks.json, at caloric.ro/<slug>, that forwards at once to
+# its target. Printed QR codes point here, not at the target, so a target
+# can change (new review link, other campaign) without reprinting anything.
+# The /s and /c targets carry UTM tags, so GA4 shows visits from stickers
+# and business cards separately (for visitors who accept statistics).
+# noindex, outside collections and the sitemap. QR images: scripts/make_qr.py.
+pagination:
+  data: shortLinks
+  size: 1
+  alias: link
+permalink: "{{ link.slug }}/index.html"
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ link.to }}">
+<title>{{ link.title }}</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;background:#f5f9fc;color:#0b2135}a{color:#0b5c8c;font-weight:700;font-size:1.15rem}</style>
+</head>
+<body>
+<main>
+<h1>Caloric</h1>
+<p><a href="{{ link.to }}">{{ link.label }}</a></p>
+</main>
+<script>location.replace({{ link.to | dump | safe }});</script>
+</body>
+</html>

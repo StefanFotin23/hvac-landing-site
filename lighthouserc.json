@@ -3,7 +3,12 @@
     "collect": {
       "staticDistDir": "./_site",
       "numberOfRuns": 3,
-      "autodiscoverUrlBlocklist": ["/404.html"]
+      "url": [
+        "http://localhost/",
+        "http://localhost/daikin/",
+        "http://localhost/value/",
+        "http://localhost/confidentialitate/"
+      ]
     },
     "assert": {
       "assertions": {

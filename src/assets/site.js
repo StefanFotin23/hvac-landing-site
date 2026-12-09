@@ -211,6 +211,13 @@
   document.querySelectorAll('.mobile-link').forEach(function (link) {
     link.addEventListener('click', closeMobileMenu);
   });
+  // Escape closes the open menu and puts focus back on its button
+  // (keyboard pass, 2026-12-09).
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !mobileMenu || !mobileMenu.classList.contains('open')) return;
+    closeMobileMenu();
+    if (menuBtn) menuBtn.focus();
+  });
 
   // ---- Smooth scroll for same-page "#anchor" links -------------------------
   // Accounts for the fixed navbar (+ index.html's secondary sub-nav, when
@@ -230,56 +237,19 @@
       var subnavHeight = (subnav && subnav.offsetParent !== null) ? subnav.offsetHeight : 0;
       var navHeight = navbar.offsetHeight + subnavHeight;
       var top = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 12;
+      // Move keyboard focus to the target too (keyboard pass, 2026-12-09):
+      // without it, preventDefault() left focus on the link, so "Sari la
+      // conținut" and "Cere ofertă" scrolled but the next Tab went back to
+      // the top of the page. Focus first (an old Safari without
+      // preventScroll jumps there), then the smooth, navbar-aware scroll.
+      if (!/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(target.tagName) && !target.hasAttribute('tabindex')) {
+        target.setAttribute('tabindex', '-1');
+        target.classList.add('anchor-target');
+      }
+      try { target.focus({ preventScroll: true }); } catch (err) { target.focus(); }
       window.scrollTo({ top: top, behavior: 'smooth' });
     });
   });
-
-  // ---- Live Google rating (optional) --------------------------------------
-  // If a Place ID + API key are set on the badge (index.html only), fetch
-  // the current rating/review count from the Google Places API (New) and
-  // replace the static text. Missing config or a failed request just leaves
-  // the static fallback already in the HTML untouched — nothing breaks.
-  // Cached in localStorage for 24h so a returning visitor (or a scripted
-  // request flood) triggers at most one real API call per day.
-  (function () {
-    var badge = document.getElementById('google-rating-badge');
-    if (!badge) return;
-    var apiKey = badge.dataset.apiKey;
-    var placeId = badge.dataset.placeId;
-    if (!apiKey || !placeId) return;
-
-    var CACHE_KEY = 'caloric_google_rating_v1';
-    var CACHE_TTL_MS = 24 * 60 * 60 * 1000;
-
-    // Keeps the star icon already in the badge, replaces only the text.
-    function render(rating, count) {
-      var star = badge.querySelector('svg');
-      badge.textContent = '';
-      if (star) badge.appendChild(star);
-      badge.appendChild(document.createTextNode(' ' + rating.toFixed(1) + '/5 pe Google (' + count + ' recenzii)'));
-    }
-
-    try {
-      var cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-      if (cached && (Date.now() - cached.ts) < CACHE_TTL_MS) {
-        render(cached.rating, cached.count);
-        return;
-      }
-    } catch (e) { /* localStorage unavailable — just fetch fresh below */ }
-
-    fetch('https://places.googleapis.com/v1/places/' + encodeURIComponent(placeId)
-      + '?fields=rating,userRatingCount&key=' + encodeURIComponent(apiKey))
-      .then(function (res) { return res.ok ? res.json() : Promise.reject(res.status); })
-      .then(function (data) {
-        if (typeof data.rating === 'number' && typeof data.userRatingCount === 'number') {
-          render(data.rating, data.userRatingCount);
-          try {
-            localStorage.setItem(CACHE_KEY, JSON.stringify({ rating: data.rating, count: data.userRatingCount, ts: Date.now() }));
-          } catch (e) { /* ignore — non-critical */ }
-        }
-      })
-      .catch(function () { /* keep the static fallback already rendered */ });
-  })();
 
   // ---- Product detail modal + full-size image zoom ------------------------
   // Any element with class="product-card" and a data-modal-title attribute
@@ -304,16 +274,28 @@
     // read by assistive tech — so Tab naturally stays confined to the open
     // dialog's own controls without any manual key interception. Widely
     // supported in evergreen browsers; a no-op elsewhere (nothing breaks).
-    var BG_SELECTORS = ['#navbar', '#main-content', 'footer', '#whatsapp-float', '#consent-banner'];
+    // 2026-12-09: every child of <body> except the dialog is made inert, not
+    // a fixed list: the list had missed the skip link, so Tab left the modal
+    // through it. Each dialog remembers what it made inert and restores only
+    // that, so the zoom overlay can open over the product modal (making the
+    // modal inert too) and close again without touching the modal's state.
+    var inertByDialog = {};
     var modalLastFocused = null;
     var zoomLastFocused = null;
 
-    var setBackgroundInert = function (on) {
-      BG_SELECTORS.forEach(function (sel) {
-        var el = document.querySelector(sel);
-        if (!el) return;
-        if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
-      });
+    var setBackgroundInert = function (on, dialog) {
+      var key = dialog.id;
+      if (on) {
+        inertByDialog[key] = [];
+        Array.prototype.forEach.call(document.body.children, function (el) {
+          if (el === dialog || el.tagName === 'SCRIPT' || el.hasAttribute('inert')) return;
+          el.setAttribute('inert', '');
+          inertByDialog[key].push(el);
+        });
+      } else {
+        (inertByDialog[key] || []).forEach(function (el) { el.removeAttribute('inert'); });
+        inertByDialog[key] = [];
+      }
     };
 
     var openProductModal = function (card) {
@@ -337,7 +319,7 @@
       productModal.classList.remove('hidden'); productModal.classList.add('flex');
       productModal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('overflow-hidden');
-      setBackgroundInert(true);
+      setBackgroundInert(true, productModal);
       if (productModalClose) productModalClose.focus();
     };
 
@@ -345,7 +327,7 @@
       productModal.classList.add('hidden'); productModal.classList.remove('flex');
       productModal.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('overflow-hidden');
-      setBackgroundInert(false);
+      setBackgroundInert(false, productModal);
       if (modalLastFocused && typeof modalLastFocused.focus === 'function') modalLastFocused.focus();
     };
 
@@ -358,9 +340,8 @@
     };
 
     // Warm the modal's gallery images on hover/focus/touchstart — before the
-    // click. modalImages often point at a larger crop than the card's own
-    // thumbnail (e.g. the Unsplash-hosted cards: w=1200 vs w=600), so that
-    // request previously only started once openProductModal() ran, causing
+    // click. modalImages can point at a different or larger file than the
+    // card's own thumbnail, so that request previously only started once openProductModal() ran, causing
     // a visible lag on the *first* open (instant on later opens, since the
     // browser HTTP cache already had it by then). Hover/focus is a strong
     // intent signal — by the time a click actually lands, this prefetch is
@@ -404,11 +385,13 @@
       zoomImg.src = src; zoomImg.alt = alt || '';
       zoomOverlay.classList.remove('hidden'); zoomOverlay.classList.add('flex');
       zoomOverlay.setAttribute('aria-hidden', 'false');
+      setBackgroundInert(true, zoomOverlay);
       zoomOverlay.focus();
     };
     var closeZoom = function () {
       zoomOverlay.classList.add('hidden'); zoomOverlay.classList.remove('flex');
       zoomOverlay.setAttribute('aria-hidden', 'true');
+      setBackgroundInert(false, zoomOverlay);
       if (zoomLastFocused && typeof zoomLastFocused.focus === 'function') zoomLastFocused.focus();
     };
 

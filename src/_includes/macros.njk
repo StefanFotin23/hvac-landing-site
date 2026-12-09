@@ -65,3 +65,20 @@
   {% endfor %}
 </div>
 {% endmacro %}
+
+{# One finished job from src/_data/lucrari.js (2026-12-09): photo, title,
+   optional place/date line, short description. Used by the home page's
+   "Lucrări Recente" section and by /lucrari/. The <img> gets its AVIF/WebP
+   sources and width/height at build time (picture-sources, img-dimensions). #}
+{% macro lucrareCard(l, delay=0, level=3) %}
+<div class="reveal bg-white border border-ice-100 dark:bg-ice-900 dark:border-ice-800 rounded-2xl overflow-hidden shadow-sm"{% if delay %} style="transition-delay: {{ delay }}ms;"{% endif %}>
+  <img src="{{ l.poza }}" alt="{{ l.alt or l.titlu }}" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-ice-100 dark:bg-ice-800">
+  <div class="p-6">
+    <h{{ level }} class="font-bold text-ice-950 dark:text-ice-50">{{ l.titlu }}</h{{ level }}>
+    {% if l.localitate or l.data %}
+    <p class="mt-1 flex items-center gap-1.5 text-xs font-medium text-ice-700 dark:text-ice-300">{% icon "location-dot", "shrink-0" %}{{ [l.localitate, l.data] | select | join(" · ") }}</p>
+    {% endif %}
+    <p class="mt-2 text-sm text-ice-900/70 dark:text-ice-100/70 leading-relaxed">{{ l.descriere }}</p>
+  </div>
+</div>
+{% endmacro %}

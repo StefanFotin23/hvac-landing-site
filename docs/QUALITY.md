@@ -9,13 +9,14 @@ Regula de bază: **pragurile se urcă, nu se coboară.** Când o metrică se îm
 | **Quality checks** (`quality.yml`) | la fiecare PR și push pe `main` | da: X roșu pe PR = nu se face merge | build, compatibilitate browsere, validare HTML W3C, structură/SEO, Lighthouse (lab), accesibilitate WCAG 2.1 AA, linkuri interne, secrete în cod |
 | **CodeQL** (`codeql.yml`) | la fiecare PR, push pe `main`, miercuri | da, pentru vulnerabilități noi | analiză statică de securitate a JS-ului și a workflow-urilor |
 | **Production audit** (`production-audit.yml`) | după fiecare deploy, luni dimineața, manual | da (marcat roșu în Actions) | site-ul live: Lighthouse mobil + desktop, redirect-uri, headere de securitate, TLS, compresie, HTTP/2, certificat, linkuri externe |
+| **Daily monitor** (`monitor.yml`) | zilnic, 07:17 (ora României, iarna) | da: deschide un issue pe GitHub, atribuit ție (primești email), și îl închide singur când totul merge din nou | site-ul live (testele de producție) și formularul de contact (Web3Forms + hCaptcha), fără să trimită mesaje de test |
 | **Dependabot** (`dependabot.yml`) | lunar | n/a | deschide un PR grupat cu actualizări de unelte și de Actions; trece prin aceleași verificări |
 
 Deploy-ul (`deploy.yml`) rămâne separat: verificările se uită la PR înainte de merge, iar merge-ul îl decizi tu.
 
 ## 2. Pragurile pe PR (build local, „lab”)
 
-Lighthouse rulează de 3 ori pe fiecare pagină (mobil, rețea simulată 4G lent) pe serverul din CI. Pragul se aplică pe **mediana** celor 3 rulări. Valorile sunt în [`lighthouserc.json`](../lighthouserc.json).
+Lighthouse rulează de 3 ori pe fiecare pagină (mobil, rețea simulată 4G lent) pe serverul din CI. Pragul se aplică pe **mediana** celor 3 rulări. Valorile sunt în [`lighthouserc.json`](../lighthouserc.json). Paginile testate sunt listate explicit acolo (`ci.collect.url`); `check_site.py` dă eroare dacă o pagină indexabilă nouă lipsește din listă.
 
 | Metrică | Prag (eroare) | Valoare la 9 dec 2026, cea mai slabă pagină (înainte → după imaginile hero pentru mobil) |
 |---|---|---|
@@ -66,6 +67,9 @@ Rulează pe build, fără dependențe (`python3 scripts/check_site.py _site`). V
 - Canonical absolut pe `https://caloric.ro`, spre o pagină care există. `og:url` = canonical. Toate tag-urile Open Graph prezente, imaginea OG există.
 - JSON-LD valid, cu `@context` schema.org și `@type`. Breadcrumb-urile duc la pagini reale.
 - Fiecare `<img>` are `alt` și `width`/`height` (puse automat la build din fișierul imaginii, vezi `img-dimensions` în `.eleventy.js`). Dacă imaginea are variante AVIF/WebP (`scripts/optimize_images.py`), build-ul o pune într-un `<picture>` cu ele (`picture-sources`); JPG/PNG-ul rămâne rezerva pentru browserele vechi.
+- Nicio imagine cu **locație GPS** în metadate (o poză făcută la client i-ar publica adresa); pozele trec prin `scripts/prepare_photos.py`, care o șterge.
+- `/.well-known/security.txt` există, cu `Contact` și un `Expires` în următorul an.
+- Paginile de redirecționare pentru coduri QR (`src/short-links.njk`) sunt `noindex` și duc la o destinație validă.
 - Căi doar absolute (`/assets/...`), inclusiv `url()` din CSS (o cale relativă a stricat odată imaginea hero). Linkuri interne fără `.html`. Nimic pe `http://` sau `www.`.
 - **CSP**: fiecare pagină are exact o politică `Content-Security-Policy` (`<meta>`, scrisă la build din `src/_data/csp.js`), înaintea oricărui `<script>`, cu `object-src 'none'`, fără `'unsafe-inline'` sau gazde generice la scripturi, și cu hash-ul fiecărui script inline. Un serviciu extern nou se adaugă în `csp.js`, altfel browserul îl blochează.
 - `sitemap.xml` valid, doar pagini existente și indexabile. `robots.txt` indică sitemap-ul. Iconițele din manifest există.

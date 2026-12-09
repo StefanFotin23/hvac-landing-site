@@ -62,7 +62,7 @@ formSubject: "Cerere ofertă nouă - Caloric"
       <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-ice-100/90 text-sm font-medium">
         <span class="flex items-center gap-2">{% icon "medal", "text-ice-300" %} Peste 30 de ani de experiență</span>
         <span class="flex items-center gap-2">{% icon "certificate", "text-ember-400" %} Partener Oficial Daikin</span>
-        <span id="google-rating-badge" class="flex items-center gap-2" data-place-id="" data-api-key="">{% icon "star", "text-ember-400" %} {{ site.googleRating.value }}/5 pe Google ({{ site.googleRating.count }} recenzii)</span>
+        <span id="google-rating-badge" class="flex items-center gap-2">{% icon "star", "text-ember-400" %} {{ site.googleRating.value }}/5 pe Google ({{ site.googleRating.count }} recenzii)</span>
       </div>
     </div>
   </div>
@@ -269,37 +269,21 @@ formSubject: "Cerere ofertă nouă - Caloric"
         </div>
       </div>
 
-      <!-- Real project, real photo — from Caloric's own Facebook page (montaj pompă de căldură + boiler) -->
-      <div class="reveal bg-white border border-ice-100 dark:bg-ice-900 dark:border-ice-800 rounded-2xl overflow-hidden shadow-sm" style="transition-delay: 80ms;">
-        <picture>
-          <source srcset="/assets/portfolio-pompa-caldura.webp" type="image/webp">
-          <img src="/assets/portfolio-pompa-caldura.jpg" alt="Instalație pompă de căldură cu boiler pentru apă caldă menajeră, montată de Caloric" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-ice-100 dark:bg-ice-800">
-        </picture>
-        <div class="p-6">
-          <h3 class="font-bold text-ice-950 dark:text-ice-50">Pompe de Căldură</h3>
-          <p class="mt-2 text-sm text-ice-900/70 dark:text-ice-100/70 leading-relaxed">
-            Alternativa modernă la centrala clasică: fără gaze, fără poluare, consum redus. Merge cu calorifere sau încălzire în pardoseală, asigură apă caldă menajeră și poate face și răcire pe timp de vară.
-          </p>
-        </div>
-      </div>
-
-      <!-- Real project, real photo — from Caloric's own Facebook page (vitrină + cameră frig, florărie) -->
-      <div class="reveal bg-white border border-ice-100 dark:bg-ice-900 dark:border-ice-800 rounded-2xl overflow-hidden shadow-sm" style="transition-delay: 160ms;">
-        <picture>
-          <source srcset="/assets/portfolio-vitrina-flori.webp" type="image/webp">
-          <img src="/assets/portfolio-vitrina-flori.jpg" alt="Vitrină frigorifică personalizată pentru o florărie, instalată de Caloric" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-ice-100 dark:bg-ice-800">
-        </picture>
-        <div class="p-6">
-          <h3 class="font-bold text-ice-950 dark:text-ice-50">Vitrine Frigorifice pentru Comerț</h3>
-          <p class="mt-2 text-sm text-ice-900/70 dark:text-ice-100/70 leading-relaxed">
-            Soluții personalizate de refrigerare pentru florării, magazine și HoReCa: vitrine și camere frig care păstrează temperatura și umiditatea optime pentru flori, băuturi sau produse proaspete.
-          </p>
-        </div>
-      </div>
+      {# The two most recent jobs from src/_data/lucrari.js (2026-12-09; until
+         then these two cards were written out here). Real projects, real
+         photos from Caloric's own Facebook page. #}
+      {% for l in lucrari.slice(0, 2) %}
+      {{ m.lucrareCard(l, 80 * loop.index) }}
+      {% endfor %}
 
     </div>
 
-    <div class="mt-12 text-center reveal">
+    <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 text-center reveal">
+      {% if lucrari.length > 2 %}
+      <a href="/lucrari/" class="inline-flex items-center gap-2 font-semibold text-ice-700 hover:text-ice-900 dark:text-ice-300 dark:hover:text-white px-6 py-4">
+        Vezi toate lucrările ({{ lucrari.length }}) {% icon "arrow-right" %}
+      </a>
+      {% endif %}
       <a href="{{ site.facebookUrl }}" target="_blank" rel="noopener" class="inline-flex items-center gap-3 bg-[#1877F2] hover:bg-[#1461cf] text-white font-semibold px-8 py-4 rounded-xl shadow-lg shadow-blue-900/10 transition-colors">
         {% icon "facebook", "text-xl" %}
         Urmărește-ne pe Facebook

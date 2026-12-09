@@ -1,0 +1,60 @@
+---js
+{
+  layout: "base.njk",
+  title: "Lucrări Realizate | Caloric Brăila",
+  description: "Lucrări Caloric din Brăila și împrejurimi: aer condiționat, pompe de căldură, ventilație și vitrine frigorifice montate pentru case și firme.",
+  permalink: "lucrari/index.html",
+  pageLabel: "Lucrări",
+  isHome: false,
+  navActive: "",
+  formSubject: "Cerere ofertă nouă - Caloric (pagina Lucrări)",
+  breadcrumb: [
+    { name: "Acasă", url: "/" },
+    { name: "Lucrări", url: "/lucrari/" },
+  ],
+  pagination: {
+    data: "lucrari",
+    size: 1000,
+    alias: "toate",
+    before: function (items) {
+      return items.length > 2 ? items : [];
+    },
+  },
+}
+---
+{#
+  All finished jobs, from src/_data/lucrari.js — 2026-12-09.
+  The page exists only when there are more than the two the home page
+  already shows: pagination's `before` (front matter above) hands it an empty
+  list otherwise, and Eleventy then writes no page at all
+  (generatePageOnEmptyData is false by default). So nothing appears
+  half-empty while there are few photos.
+#}
+{% import "macros.njk" as m %}
+
+<section class="pt-32 pb-20 sm:pt-40 sm:pb-28 bg-ice-50/60 dark:bg-ice-950">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl">
+      <span class="text-ice-700 dark:text-ice-300 font-semibold uppercase tracking-wider text-sm">Portofoliu</span>
+      <h1 class="mt-3 text-3xl sm:text-4xl font-extrabold text-ice-950 dark:text-ice-50">Lucrări Realizate</h1>
+      <p class="mt-4 text-ice-900/70 dark:text-ice-100/70 text-lg">
+        Câteva dintre lucrările noastre din Brăila și împrejurimi: climatizare, pompe de căldură, ventilație și
+        refrigerare comercială, pentru case și firme.
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for l in toate %}
+      {{ m.lucrareCard(l, 40 * (loop.index0 % 3), 2) }}
+      {% endfor %}
+    </div>
+
+    <div class="mt-14 text-center reveal">
+      <a href="#contact" class="inline-flex items-center gap-2 bg-ember-500 hover:bg-ember-600 text-white font-semibold px-8 py-4 rounded-xl shadow-lg transition-colors">
+        {% icon "bolt" %} Cere o ofertă gratuită
+      </a>
+    </div>
+  </div>
+</section>
+
+{% include "partials/contact.njk" %}

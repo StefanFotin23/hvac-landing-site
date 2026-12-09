@@ -21,10 +21,12 @@ JSON file with every finding when --json is given.
 
 import argparse
 import base64
+import datetime
 import hashlib
 import json
 import os
 import re
+import struct
 import sys
 from html.parser import HTMLParser
 from urllib.parse import urlparse
@@ -170,6 +172,22 @@ def check_page(site, file, report, seen):
     is_404 = path == "/404.html"
     robots = " ".join(meta(p, "name", "robots")).lower()
     noindex = "noindex" in robots
+
+    # Short-link pages for QR codes (src/short-links.njk): they only forward,
+    # so they need noindex, a target and the CSP, not titles/OG/canonical.
+    refresh = meta(p, "http-equiv", "refresh")
+    if refresh:
+        target = refresh[0].split("url=", 1)[1] if "url=" in refresh[0] else ""
+        if not noindex:
+            report.error(path, "short-link", "forwarding page must be noindex")
+        if not target.startswith(("/", "https://")):
+            report.error(path, "short-link", f"forwards to {target!r}, expected a root-relative or https URL")
+        elif target.startswith("/") and not os.path.exists(file_for_url_path(site, target)):
+            report.error(path, "short-link", f"forwards to {target}, which does not exist in the build")
+        if len(meta(p, "http-equiv", "Content-Security-Policy")) != 1:
+            report.error(path, "csp", "expected exactly one Content-Security-Policy <meta>")
+        seen["noindex"].append(path)
+        return
 
     if p.html_lang != LANG:
         report.error(path, "html-lang", f'<html lang> is "{p.html_lang}", expected "{LANG}"')
@@ -376,6 +394,110 @@ def check_sitemap_and_robots(site, report, seen):
             report.error("/robots.txt", "robots", "contains 'Disallow: /' (blocks the whole site)")
 
 
+def _tiff_has_gps(tiff):
+    """True if an EXIF (TIFF) block's first IFD points to GPS data (tag 0x8825)."""
+    if len(tiff) < 8 or tiff[:2] not in (b"II", b"MM"):
+        return False
+    end = "<" if tiff[:2] == b"II" else ">"
+    (ifd,) = struct.unpack(end + "I", tiff[4:8])
+    if ifd + 2 > len(tiff):
+        return False
+    (count,) = struct.unpack(end + "H", tiff[ifd:ifd + 2])
+    for i in range(count):
+        at = ifd + 2 + 12 * i
+        if at + 2 <= len(tiff) and struct.unpack(end + "H", tiff[at:at + 2])[0] == 0x8825:
+            return True
+    return False
+
+
+def _exif_blocks(data):
+    """EXIF blocks inside a JPEG (APP1 "Exif"), PNG (eXIf) or WebP (EXIF chunk)."""
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 4 <= len(data) and data[i] == 0xFF:
+            marker, size = data[i + 1], struct.unpack(">H", data[i + 2:i + 4])[0]
+            if marker == 0xE1 and data[i + 4:i + 10] == b"Exif\x00\x00":
+                yield data[i + 10:i + 2 + size]
+            if marker == 0xDA:
+                break
+            i += 2 + size
+    elif data[:8] == b"\x89PNG\r\n\x1a\n":
+        i = 8
+        while i + 8 <= len(data):
+            size, kind = struct.unpack(">I4s", data[i:i + 8])
+            if kind == b"eXIf":
+                yield data[i + 8:i + 8 + size]
+            i += 12 + size
+    elif data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        i = 12
+        while i + 8 <= len(data):
+            kind, size = data[i:i + 4], struct.unpack("<I", data[i + 4:i + 8])[0]
+            if kind == b"EXIF":
+                block = data[i + 8:i + 8 + size]
+                yield block[6:] if block.startswith(b"Exif\x00\x00") else block
+            i += 8 + size + (size & 1)
+
+
+def check_image_privacy(site, report):
+    """No image on the site may carry a GPS location: a photo taken at a
+    client's house would publish their address. scripts/prepare_photos.py
+    strips it; this catches a photo that skipped that step."""
+    for root, _dirs, files in os.walk(site):
+        for name in files:
+            if os.path.splitext(name)[1].lower() not in (".jpg", ".jpeg", ".png", ".webp"):
+                continue
+            f = os.path.join(root, name)
+            with open(f, "rb") as fh:
+                data = fh.read()
+            if any(_tiff_has_gps(b) for b in _exif_blocks(data)):
+                report.error("/" + os.path.relpath(f, site).replace(os.sep, "/"), "image-gps",
+                             "image contains a GPS location; run it through scripts/prepare_photos.py")
+
+
+def check_lighthouse_coverage(report, seen):
+    """Every indexable page must be in lighthouserc.json's URL list, or the
+    PR gate never measures it (the list is explicit: autodiscovery tested at
+    most five pages and also opened the QR forwarding pages)."""
+    cfg = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lighthouserc.json")
+    try:
+        with open(cfg, encoding="utf-8") as fh:
+            urls = json.load(fh)["ci"]["collect"].get("url", [])
+    except (OSError, KeyError, json.JSONDecodeError) as e:
+        report.error("lighthouserc.json", "lighthouse-coverage", f"cannot read the URL list: {e}")
+        return
+    covered = {urlparse(u).path for u in urls}
+    for path in seen["indexable"]:
+        if path not in covered:
+            report.error(path, "lighthouse-coverage",
+                         f'indexable page not tested by Lighthouse: add "http://localhost{path}" to ci.collect.url in lighthouserc.json')
+
+
+def check_security_txt(site, report):
+    """/.well-known/security.txt (RFC 9116): a Contact and an Expires that is
+    in the future (at most a year ahead, as the RFC recommends)."""
+    f = os.path.join(site, ".well-known", "security.txt")
+    where = "/.well-known/security.txt"
+    if not os.path.isfile(f):
+        report.error(where, "security-txt", "missing")
+        return
+    with open(f, encoding="utf-8") as fh:
+        fields = {}
+        for line in fh:
+            if ":" in line and not line.startswith("#"):
+                k, v = line.split(":", 1)
+                fields.setdefault(k.strip().lower(), []).append(v.strip())
+    if not fields.get("contact"):
+        report.error(where, "security-txt", "no Contact field")
+    exp = (fields.get("expires") or [""])[0]
+    try:
+        expires = datetime.datetime.fromisoformat(exp.replace("Z", "+00:00"))
+        days = (expires - datetime.datetime.now(datetime.timezone.utc)).days
+        if not 0 < days <= 366:
+            report.error(where, "security-txt", f"Expires {exp} should be within the next year")
+    except ValueError:
+        report.error(where, "security-txt", f"Expires {exp!r} is not an RFC 3339 date")
+
+
 def check_manifest(site, report):
     f = os.path.join(site, "manifest.webmanifest")
     if not os.path.isfile(f):
@@ -445,6 +567,9 @@ def main():
         merge_vnu(site, args.vnu, report)
     check_sitemap_and_robots(site, report, seen)
     check_manifest(site, report)
+    check_security_txt(site, report)
+    check_lighthouse_coverage(report, seen)
+    check_image_privacy(site, report)
 
     errors, warnings = report.count("ERROR"), report.count("WARNING")
     in_actions = os.environ.get("GITHUB_ACTIONS") == "true"

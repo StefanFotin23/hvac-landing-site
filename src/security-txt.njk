@@ -1,0 +1,12 @@
+---
+permalink: ".well-known/security.txt"
+eleventyExcludeFromCollections: true
+---
+# security.txt (RFC 9116): how to report a security problem on caloric.ro.
+# Expires is set one year minus a day after each build; smoke_prod.py warns
+# a month before it runs out, so a deploy refreshes it.
+Contact: mailto:{{ site.email }}
+Contact: {{ site.baseUrl }}/#contact
+Expires: {{ 364 | isoDateInDays }}
+Preferred-Languages: ro, en
+Canonical: {{ site.baseUrl }}/.well-known/security.txt

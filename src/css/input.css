@@ -350,3 +350,18 @@ picture[data-auto] {
 picture[data-auto] > source {
   display: none;
 }
+
+/* Sections that same-page links move keyboard focus to (site.js, smooth
+   scroll block). They are focused only so the next Tab continues from
+   there; a focus ring around a whole section would just be noise. */
+.anchor-target:focus {
+  outline: none;
+}
+
+/* The HTML hidden attribute must always hide (2026-12-09). Tailwind's own
+   [hidden] rule has the same weight as a display utility and comes first,
+   so `<form hidden class="flex">` stayed visible: the consent banner opened
+   with its Settings panel and "Salvează alegerea" already showing. */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none !important;
+}

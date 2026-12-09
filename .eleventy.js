@@ -27,9 +27,9 @@ module.exports = function (eleventyConfig) {
   // because WebP didn't beat it at good quality — see
   // daikin-altherma-m-hw.jpg, whose photo content just doesn't compress
   // well in WebP) silently falls back to plain <img>, no template branch
-  // needed per-file. Only siteassets are eligible (not the Unsplash-hosted
-  // stock photos used for a few service cards — those are hotlinked, not
-  // ours to convert).
+  // needed per-file. Only site assets are eligible; since 2026-12-09 that
+  // includes the stock photos (src/assets/stock-*.jpg), which used to be
+  // hotlinked from Unsplash.
   // gitLastmod(inputPath) — 2026-12-08, sitemap pass. A page's <lastmod> is
   // the date of the newest commit touching the page itself OR anything every
   // page is built from (layout/partials, _data, css). Before this, every URL
@@ -39,6 +39,14 @@ module.exports = function (eleventyConfig) {
   // git isn't available.
   const { execFileSync } = require("child_process");
   const lastmodCache = new Map();
+  // isoDateInDays(days) — 2026-12-09, for security.txt's Expires field:
+  // the build time plus that many days, as an RFC 3339 timestamp.
+  eleventyConfig.addFilter("isoDateInDays", function (days) {
+    const d = new Date(Date.now() + Number(days) * 24 * 60 * 60 * 1000);
+    d.setUTCHours(0, 0, 0, 0);
+    return d.toISOString().replace(".000Z", "Z");
+  });
+
   eleventyConfig.addFilter("gitLastmod", function (inputPath) {
     if (lastmodCache.has(inputPath)) return lastmodCache.get(inputPath);
     let date;
@@ -79,8 +87,8 @@ module.exports = function (eleventyConfig) {
   // reserves the right space and nothing below it jumps when it arrives
   // (CLS). Done as a transform on the final HTML instead of by hand in each
   // template, so a newly added image cannot forget them. Sizes come from the
-  // file header (PNG, JPEG, GIF, WebP, SVG) for /assets/ files, and from the
-  // w/h query parameters for hotlinked Unsplash crops. An <img> that already
+  // file header (PNG, JPEG, GIF, WebP, SVG) of /assets/ files (every image is
+  // local since the Unsplash photos were self-hosted). An <img> that already
   // has both attributes is left alone; one whose size cannot be known is
   // left alone too, and scripts/check_site.py reports it in CI.
   const imageSizeCache = new Map();
@@ -134,10 +142,6 @@ module.exports = function (eleventyConfig) {
   function imageSizeFor(src) {
     const local = src.replace(/^https:\/\/caloric\.ro/, "").split(/[?#]/)[0];
     if (local.startsWith("/assets/")) return readImageSize(path.join(__dirname, "src", local));
-    if (src.startsWith("https://images.unsplash.com/")) {
-      const q = new URL(src.replace(/&amp;/g, "&")).searchParams;
-      if (q.get("w") && q.get("h")) return { w: +q.get("w"), h: +q.get("h") };
-    }
     return null;
   }
   // Lighter formats — 2026-12-09. scripts/optimize_images.py writes an AVIF
