@@ -147,6 +147,12 @@
 
 <a href="#main-content" class="skip-link">Sari la conținut</a>
 
+{# Consent banner right after the skip link (keyboard pass, 2026-12-09): it
+   is fixed at the bottom of the screen, but keyboard and screen-reader
+   users meet things in source order, and at the end of the page it was
+   reached only after ~60 Tab stops. #}
+{% include "partials/consent-banner.njk" %}
+
 {% include "partials/nav.njk" %}
 
 <main id="main-content">
@@ -156,7 +162,6 @@
 {% include "partials/footer.njk" %}
 {% include "partials/whatsapp-float.njk" %}
 {% include "partials/product-modal.njk" %}
-{% include "partials/consent-banner.njk" %}
 
 <script src="/assets/site.js" defer></script>
 <!-- Web3Forms client script (renders the hCaptcha widget) is lazy-loaded from

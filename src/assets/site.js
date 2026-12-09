@@ -211,6 +211,13 @@
   document.querySelectorAll('.mobile-link').forEach(function (link) {
     link.addEventListener('click', closeMobileMenu);
   });
+  // Escape closes the open menu and puts focus back on its button
+  // (keyboard pass, 2026-12-09).
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !mobileMenu || !mobileMenu.classList.contains('open')) return;
+    closeMobileMenu();
+    if (menuBtn) menuBtn.focus();
+  });
 
   // ---- Smooth scroll for same-page "#anchor" links -------------------------
   // Accounts for the fixed navbar (+ index.html's secondary sub-nav, when
@@ -230,6 +237,16 @@
       var subnavHeight = (subnav && subnav.offsetParent !== null) ? subnav.offsetHeight : 0;
       var navHeight = navbar.offsetHeight + subnavHeight;
       var top = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 12;
+      // Move keyboard focus to the target too (keyboard pass, 2026-12-09):
+      // without it, preventDefault() left focus on the link, so "Sari la
+      // conținut" and "Cere ofertă" scrolled but the next Tab went back to
+      // the top of the page. Focus first (an old Safari without
+      // preventScroll jumps there), then the smooth, navbar-aware scroll.
+      if (!/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(target.tagName) && !target.hasAttribute('tabindex')) {
+        target.setAttribute('tabindex', '-1');
+        target.classList.add('anchor-target');
+      }
+      try { target.focus({ preventScroll: true }); } catch (err) { target.focus(); }
       window.scrollTo({ top: top, behavior: 'smooth' });
     });
   });
@@ -257,16 +274,28 @@
     // read by assistive tech — so Tab naturally stays confined to the open
     // dialog's own controls without any manual key interception. Widely
     // supported in evergreen browsers; a no-op elsewhere (nothing breaks).
-    var BG_SELECTORS = ['#navbar', '#main-content', 'footer', '#whatsapp-float', '#consent-banner'];
+    // 2026-12-09: every child of <body> except the dialog is made inert, not
+    // a fixed list: the list had missed the skip link, so Tab left the modal
+    // through it. Each dialog remembers what it made inert and restores only
+    // that, so the zoom overlay can open over the product modal (making the
+    // modal inert too) and close again without touching the modal's state.
+    var inertByDialog = {};
     var modalLastFocused = null;
     var zoomLastFocused = null;
 
-    var setBackgroundInert = function (on) {
-      BG_SELECTORS.forEach(function (sel) {
-        var el = document.querySelector(sel);
-        if (!el) return;
-        if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
-      });
+    var setBackgroundInert = function (on, dialog) {
+      var key = dialog.id;
+      if (on) {
+        inertByDialog[key] = [];
+        Array.prototype.forEach.call(document.body.children, function (el) {
+          if (el === dialog || el.tagName === 'SCRIPT' || el.hasAttribute('inert')) return;
+          el.setAttribute('inert', '');
+          inertByDialog[key].push(el);
+        });
+      } else {
+        (inertByDialog[key] || []).forEach(function (el) { el.removeAttribute('inert'); });
+        inertByDialog[key] = [];
+      }
     };
 
     var openProductModal = function (card) {
@@ -290,7 +319,7 @@
       productModal.classList.remove('hidden'); productModal.classList.add('flex');
       productModal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('overflow-hidden');
-      setBackgroundInert(true);
+      setBackgroundInert(true, productModal);
       if (productModalClose) productModalClose.focus();
     };
 
@@ -298,7 +327,7 @@
       productModal.classList.add('hidden'); productModal.classList.remove('flex');
       productModal.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('overflow-hidden');
-      setBackgroundInert(false);
+      setBackgroundInert(false, productModal);
       if (modalLastFocused && typeof modalLastFocused.focus === 'function') modalLastFocused.focus();
     };
 
@@ -356,11 +385,13 @@
       zoomImg.src = src; zoomImg.alt = alt || '';
       zoomOverlay.classList.remove('hidden'); zoomOverlay.classList.add('flex');
       zoomOverlay.setAttribute('aria-hidden', 'false');
+      setBackgroundInert(true, zoomOverlay);
       zoomOverlay.focus();
     };
     var closeZoom = function () {
       zoomOverlay.classList.add('hidden'); zoomOverlay.classList.remove('flex');
       zoomOverlay.setAttribute('aria-hidden', 'true');
+      setBackgroundInert(false, zoomOverlay);
       if (zoomLastFocused && typeof zoomLastFocused.focus === 'function') zoomLastFocused.focus();
     };
 
