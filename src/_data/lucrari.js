@@ -13,6 +13,9 @@
 //    primele) și completează-l. Doar titlu, descriere și poza sunt
 //    obligatorii.
 // 3. Commit + PR, ca de obicei; verificările din CI prind o poză lipsă.
+//    La a treia lucrare apare pagina /lucrari/: adaugă atunci și
+//    "http://localhost/lucrari/" în lighthouserc.json (ci.collect.url),
+//    altfel CI-ul spune exact asta și nu lasă merge-ul.
 //
 // Model:
 //   {

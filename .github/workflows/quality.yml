@@ -64,6 +64,8 @@ jobs:
           name: site
           path: _site
           retention-days: 7
+          # .well-known/security.txt: dot-folders are left out unless asked.
+          include-hidden-files: true
 
   html-seo:
     name: HTML validation + site structure/SEO

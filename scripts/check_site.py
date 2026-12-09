@@ -454,6 +454,24 @@ def check_image_privacy(site, report):
                              "image contains a GPS location; run it through scripts/prepare_photos.py")
 
 
+def check_lighthouse_coverage(report, seen):
+    """Every indexable page must be in lighthouserc.json's URL list, or the
+    PR gate never measures it (the list is explicit: autodiscovery tested at
+    most five pages and also opened the QR forwarding pages)."""
+    cfg = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lighthouserc.json")
+    try:
+        with open(cfg, encoding="utf-8") as fh:
+            urls = json.load(fh)["ci"]["collect"].get("url", [])
+    except (OSError, KeyError, json.JSONDecodeError) as e:
+        report.error("lighthouserc.json", "lighthouse-coverage", f"cannot read the URL list: {e}")
+        return
+    covered = {urlparse(u).path for u in urls}
+    for path in seen["indexable"]:
+        if path not in covered:
+            report.error(path, "lighthouse-coverage",
+                         f'indexable page not tested by Lighthouse: add "http://localhost{path}" to ci.collect.url in lighthouserc.json')
+
+
 def check_security_txt(site, report):
     """/.well-known/security.txt (RFC 9116): a Contact and an Expires that is
     in the future (at most a year ahead, as the RFC recommends)."""
@@ -550,6 +568,7 @@ def main():
     check_sitemap_and_robots(site, report, seen)
     check_manifest(site, report)
     check_security_txt(site, report)
+    check_lighthouse_coverage(report, seen)
     check_image_privacy(site, report)
 
     errors, warnings = report.count("ERROR"), report.count("WARNING")
