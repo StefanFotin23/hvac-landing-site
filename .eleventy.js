@@ -297,7 +297,10 @@ module.exports = function (eleventyConfig) {
     const outputPath = (this.page && this.page.outputPath) || arguments[1] || "";
     if (!String(outputPath).endsWith(".html")) return content;
     const hashes = [];
-    content.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (all, attrs, body) => {
+    // End tag matched as the HTML parser does: "</script", then anything up
+    // to ">" (so "</script >" and "</SCRIPT foo>" count too; CodeQL
+    // js/bad-tag-filter).
+    content.replace(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi, (all, attrs, body) => {
       if (/\ssrc=/i.test(attrs)) return all;
       const type = (attrs.match(/\stype="([^"]*)"/i) || [])[1];
       if (type && !/^(module|text\/javascript|application\/javascript)$/i.test(type)) return all;
