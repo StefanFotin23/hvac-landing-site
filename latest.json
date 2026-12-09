@@ -1,0 +1,351 @@
+{
+  "updated": "2026-12-09 09:45 UTC",
+  "regressions": [],
+  "rows": [
+    {
+      "date": "2026-12-09 09:44",
+      "commit": "433fd40",
+      "form_factor": "mobile",
+      "page": "/",
+      "performance": 97,
+      "accessibility": 100,
+      "best_practices": 81,
+      "seo": 100,
+      "lcp_ms": 2662.9790000000003,
+      "fcp_ms": 1006.8689999999999,
+      "tbt_ms": 24.5,
+      "cls": 0,
+      "si_ms": 1634.2636221425873,
+      "bytes": 503402,
+      "requests": 23,
+      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48273244577"
+    },
+    {
+      "date": "2026-12-09 09:44",
+      "commit": "433fd40",
+      "form_factor": "mobile",
+      "page": "/daikin/",
+      "performance": 98,
+      "accessibility": 100,
+      "best_practices": 81,
+      "seo": 100,
+      "lcp_ms": 2400.4719999999998,
+      "fcp_ms": 984.345,
+      "tbt_ms": 28.5,
+      "cls": 0,
+      "si_ms": 1155.4676344356433,
+      "bytes": 415185,
+      "requests": 22,
+      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48273244577"
+    },
+    {
+      "date": "2026-12-09 09:44",
+      "commit": "433fd40",
+      "form_factor": "mobile",
+      "page": "/value/",
+      "performance": 96,
+      "accessibility": 100,
+      "best_practices": 81,
+      "seo": 100,
+      "lcp_ms": 2741.724,
+      "fcp_ms": 938.5589999999997,
+      "tbt_ms": 25,
+      "cls": 0,
+      "si_ms": 1407.497408122797,
+      "bytes": 437176,
+      "requests": 22,
+      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48273244577"
+    },
+    {
+      "date": "2026-12-09 09:45",
+      "commit": "433fd40",
+      "form_factor": "desktop",
+      "page": "/",
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 81,
+      "seo": 100,
+      "lcp_ms": 759.1950000000002,
+      "fcp_ms": 506.08700000000005,
+      "tbt_ms": 0,
+      "cls": 0,
+      "si_ms": 561.049763893912,
+      "bytes": 812734,
+      "requests": 25,
+      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48273244577"
+    },
+    {
+      "date": "2026-12-09 09:45",
+      "commit": "433fd40",
+      "form_factor": "desktop",
+      "page": "/daikin/",
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 81,
+      "seo": 100,
+      "lcp_ms": 692.37,
+      "fcp_ms": 472.0669999999999,
+      "tbt_ms": 0,
+      "cls": 0,
+      "si_ms": 472.0669999999999,
+      "bytes": 457340,
+      "requests": 22,
+      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48273244577"
+    },
+    {
+      "date": "2026-12-09 09:45",
+      "commit": "433fd40",
+      "form_factor": "desktop",
+      "page": "/value/",
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 81,
+      "seo": 100,
+      "lcp_ms": 710.2114999999999,
+      "fcp_ms": 272.829,
+      "tbt_ms": 0,
+      "cls": 0,
+      "si_ms": 393.3858133486343,
+      "bytes": 505366,
+      "requests": 22,
+      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48273244577"
+    }
+  ],
+  "smoke": {
+    "generatedAt": "2026-12-09T09:42:33.115517+00:00",
+    "base": "https://caloric.ro",
+    "results": [
+      {
+        "id": "sitemap",
+        "level": "error",
+        "description": "sitemap.xml is served and lists pages",
+        "ok": true,
+        "detail": "HTTP 200, 3 URLs"
+      },
+      {
+        "id": "page /daikin/",
+        "level": "error",
+        "description": "https://caloric.ro/daikin/ returns 200 HTML with a self-canonical",
+        "ok": true,
+        "detail": "HTTP 200, text/html; charset=utf-8, canonical=https://caloric.ro/daikin/, 93 ms"
+      },
+      {
+        "id": "page /",
+        "level": "error",
+        "description": "https://caloric.ro/ returns 200 HTML with a self-canonical",
+        "ok": true,
+        "detail": "HTTP 200, text/html; charset=utf-8, canonical=https://caloric.ro/, 69 ms"
+      },
+      {
+        "id": "page /value/",
+        "level": "error",
+        "description": "https://caloric.ro/value/ returns 200 HTML with a self-canonical",
+        "ok": true,
+        "detail": "HTTP 200, text/html; charset=utf-8, canonical=https://caloric.ro/value/, 75 ms"
+      },
+      {
+        "id": "asset /robots.txt",
+        "level": "error",
+        "description": "/robots.txt is served with the right type",
+        "ok": true,
+        "detail": "HTTP 200, text/plain; charset=utf-8"
+      },
+      {
+        "id": "asset /manifest.webmanifest",
+        "level": "error",
+        "description": "/manifest.webmanifest is served with the right type",
+        "ok": true,
+        "detail": "HTTP 200, application/manifest+json; charset=utf-8"
+      },
+      {
+        "id": "asset /assets/css/site.css",
+        "level": "error",
+        "description": "/assets/css/site.css is served with the right type",
+        "ok": true,
+        "detail": "HTTP 200, text/css; charset=utf-8"
+      },
+      {
+        "id": "asset /assets/site.js",
+        "level": "error",
+        "description": "/assets/site.js is served with the right type",
+        "ok": true,
+        "detail": "HTTP 200, application/javascript; charset=utf-8"
+      },
+      {
+        "id": "404",
+        "level": "error",
+        "description": "Unknown URLs return a real 404 with the noindex 404 page",
+        "ok": true,
+        "detail": "HTTP 404 (a soft 404 would hurt SEO)"
+      },
+      {
+        "id": "redirect http://caloric.ro/",
+        "level": "error",
+        "description": "http://caloric.ro/ permanently redirects to https://caloric.ro/",
+        "ok": true,
+        "detail": "http://caloric.ro/ [301] -> https://caloric.ro/ [200]"
+      },
+      {
+        "id": "redirect https://www.caloric.ro/",
+        "level": "error",
+        "description": "https://www.caloric.ro/ permanently redirects to https://caloric.ro/",
+        "ok": true,
+        "detail": "https://www.caloric.ro/ [301] -> https://caloric.ro/ [200]"
+      },
+      {
+        "id": "redirect http://www.caloric.ro/",
+        "level": "error",
+        "description": "http://www.caloric.ro/ permanently redirects to https://caloric.ro/",
+        "ok": true,
+        "detail": "http://www.caloric.ro/ [301] -> https://caloric.ro/ [200]"
+      },
+      {
+        "id": "redirect https://caloric.ro/index.html",
+        "level": "error",
+        "description": "https://caloric.ro/index.html permanently redirects to https://caloric.ro/",
+        "ok": true,
+        "detail": "https://caloric.ro/index.html [301] -> https://caloric.ro/ [200]"
+      },
+      {
+        "id": "redirect https://caloric.ro/daikin.html",
+        "level": "error",
+        "description": "https://caloric.ro/daikin.html permanently redirects to https://caloric.ro/daikin/",
+        "ok": true,
+        "detail": "https://caloric.ro/daikin.html [301] -> https://caloric.ro/daikin/ [200]"
+      },
+      {
+        "id": "redirect https://caloric.ro/value.html",
+        "level": "error",
+        "description": "https://caloric.ro/value.html permanently redirects to https://caloric.ro/value/",
+        "ok": true,
+        "detail": "https://caloric.ro/value.html [301] -> https://caloric.ro/value/ [200]"
+      },
+      {
+        "id": "redirect https://caloric.ro/privacy.html",
+        "level": "error",
+        "description": "https://caloric.ro/privacy.html permanently redirects to https://caloric.ro/confidentialitate/",
+        "ok": true,
+        "detail": "https://caloric.ro/privacy.html [301] -> https://caloric.ro/confidentialitate/ [200]"
+      },
+      {
+        "id": "redirect https://caloric.ro/daikin",
+        "level": "error",
+        "description": "https://caloric.ro/daikin permanently redirects to https://caloric.ro/daikin/",
+        "ok": true,
+        "detail": "https://caloric.ro/daikin [301] -> https://caloric.ro/daikin/ [200]"
+      },
+      {
+        "id": "header hsts",
+        "level": "error",
+        "description": "Strict-Transport-Security, max-age >= 15552000",
+        "ok": true,
+        "detail": "max-age=15552000"
+      },
+      {
+        "id": "header x-content-type-options",
+        "level": "error",
+        "description": "x-content-type-options is set",
+        "ok": true,
+        "detail": "nosniff"
+      },
+      {
+        "id": "header referrer-policy",
+        "level": "error",
+        "description": "referrer-policy is set",
+        "ok": true,
+        "detail": "strict-origin-when-cross-origin"
+      },
+      {
+        "id": "header permissions-policy",
+        "level": "error",
+        "description": "permissions-policy is set",
+        "ok": true,
+        "detail": "camera=(), microphone=(), geolocation=(), payment=()"
+      },
+      {
+        "id": "header x-frame-options",
+        "level": "error",
+        "description": "x-frame-options is set",
+        "ok": true,
+        "detail": "SAMEORIGIN"
+      },
+      {
+        "id": "header content-security-policy",
+        "level": "warning",
+        "description": "content-security-policy is set",
+        "ok": false,
+        "detail": "missing"
+      },
+      {
+        "id": "compression /",
+        "level": "error",
+        "description": "/ is compressed (br/gzip)",
+        "ok": true,
+        "detail": "content-encoding: br"
+      },
+      {
+        "id": "compression /assets/css/site.css",
+        "level": "error",
+        "description": "/assets/css/site.css is compressed (br/gzip)",
+        "ok": true,
+        "detail": "content-encoding: gzip"
+      },
+      {
+        "id": "compression /assets/site.js",
+        "level": "error",
+        "description": "/assets/site.js is compressed (br/gzip)",
+        "ok": true,
+        "detail": "content-encoding: gzip"
+      },
+      {
+        "id": "http2",
+        "level": "error",
+        "description": "HTTP/2 is negotiated",
+        "ok": true,
+        "detail": "HTTP/2, status 200 "
+      },
+      {
+        "id": "http3",
+        "level": "warning",
+        "description": "HTTP/3 is advertised (alt-svc)",
+        "ok": true,
+        "detail": "h3=\":443\"; ma=86400"
+      },
+      {
+        "id": "tls1.3",
+        "level": "error",
+        "description": "TLS 1.3 works",
+        "ok": true,
+        "detail": "handshake OK (TLSv1.3)"
+      },
+      {
+        "id": "tls1.2",
+        "level": "error",
+        "description": "TLS 1.2 works (older devices in the browser policy need it)",
+        "ok": true,
+        "detail": "handshake OK (TLSv1.2)"
+      },
+      {
+        "id": "tls1.1",
+        "level": "warning",
+        "description": "TLS 1.1 is refused (minimum is 1.2)",
+        "ok": true,
+        "detail": "refused: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1081)"
+      },
+      {
+        "id": "certificate",
+        "level": "error",
+        "description": "TLS certificate valid for at least 14 more days",
+        "ok": true,
+        "detail": "expires 2027-01-29 (51 days)"
+      },
+      {
+        "id": "ttfb",
+        "level": "warning",
+        "description": "Homepage responds in under 800 ms from the CI runner",
+        "ok": true,
+        "detail": "51 ms"
+      }
+    ]
+  }
+}
