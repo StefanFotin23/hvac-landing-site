@@ -47,14 +47,14 @@
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ site.baseUrl }}{{ page.url }}">
-<meta property="og:image" content="{{ site.baseUrl }}/{{ site.ogImage }}">
+<meta property="og:image" content="{{ site.baseUrl }}/{{ page.url | ogImageFor }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ title }}">
 <meta name="twitter:description" content="{{ description }}">
-<meta name="twitter:image" content="{{ site.baseUrl }}/{{ site.ogImage }}">
+<meta name="twitter:image" content="{{ site.baseUrl }}/{{ page.url | ogImageFor }}">
 
 <!-- JSON-LD LocalBusiness (HVACBusiness subtype) — name/address/phone/hours
      for local-search rich results. Deliberately NO aggregateRating here:

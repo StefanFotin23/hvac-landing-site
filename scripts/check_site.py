@@ -270,6 +270,10 @@ def check_page(site, file, report, seen):
             u = urlparse(img)
             if f"{u.scheme}://{u.netloc}" == BASE_URL and not os.path.isfile(file_for_url_path(site, u.path)):
                 report.error(path, "open-graph", f"og:image {img} does not exist in the build")
+            # Each indexable page beyond the home page should have its own
+            # preview card (scripts/make_og_images.py), not the site default.
+            if not noindex and path != "/" and "/assets/og/" not in u.path:
+                report.warning(path, "og-card", "uses the site-wide preview image; run python3 scripts/make_og_images.py")
         if not noindex:
             seen["indexable"].append(path)
     if noindex:
