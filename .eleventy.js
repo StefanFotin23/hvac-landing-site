@@ -285,6 +285,39 @@ module.exports = function (eleventyConfig) {
         pre + list.split(",").map((part) => part.replace(/^(\s*)(\S+)/, (x, ws, url) => ws + assetUrl(url))).join(",") + post);
   });
 
+  // Content Security Policy — 2026-12-09. The directives live in
+  // src/_data/csp.js (with the reason for each host). Written as a <meta>
+  // right after <meta charset>, before any script, with the SHA-256 hash of
+  // every inline <script> on the page added to script-src, so the policy
+  // always matches the page's own inline code. JSON-LD blocks are data,
+  // not code, and need no hash. Runs after every other transform, so it
+  // hashes the final bytes.
+  const cspDirectives = require("./src/_data/csp.js");
+  eleventyConfig.addTransform("csp", function (content) {
+    const outputPath = (this.page && this.page.outputPath) || arguments[1] || "";
+    if (!String(outputPath).endsWith(".html")) return content;
+    const hashes = [];
+    // End tag matched as the HTML parser does: "</script", then anything up
+    // to ">" (so "</script >" and "</SCRIPT foo>" count too; CodeQL
+    // js/bad-tag-filter).
+    content.replace(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi, (all, attrs, body) => {
+      if (/\ssrc=/i.test(attrs)) return all;
+      const type = (attrs.match(/\stype="([^"]*)"/i) || [])[1];
+      if (type && !/^(module|text\/javascript|application\/javascript)$/i.test(type)) return all;
+      const h = `'sha256-${crypto.createHash("sha256").update(body, "utf8").digest("base64")}'`;
+      if (!hashes.includes(h)) hashes.push(h);
+      return all;
+    });
+    const policy = Object.entries(cspDirectives)
+      .map(([name, values]) => {
+        const list = name === "script-src" ? [values[0], ...hashes, ...values.slice(1)] : values;
+        return [name, ...list].join(" ");
+      })
+      .join("; ");
+    const tag = `<meta http-equiv="Content-Security-Policy" content="${policy}">`;
+    return content.replace(/(<meta charset="[^"]*">)/i, `$1\n${tag}`);
+  });
+
   // Product-modal gallery data, ready for the browser: versioned URLs and
   // each local image's AVIF/WebP siblings (when they exist, see
   // imageSiblings), so site.js no longer keeps its own hand-maintained list
