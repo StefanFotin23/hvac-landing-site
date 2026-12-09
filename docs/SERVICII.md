@@ -1,0 +1,42 @@
+# Pagini de serviciu: cum adaugi una
+
+O pagină de serviciu înseamnă **un singur fișier Markdown** în `src/servicii/`. Restul se face singur la build:
+
+| Ce | Unde apare |
+|---|---|
+| Adresa | `/servicii/<nume-fișier>/` |
+| Linkul | în footer (coloana „Servicii”) și pe homepage, sub categoria din `category` |
+| Sitemap | automat. Paginile cu `noindex: true` nu intră în sitemap și nici în liste |
+| Breadcrumb | vizibil (Acasă › Servicii › Pagina) și în datele structurate |
+| Datele structurate | `Service` legat de firmă, cu `Offer` de la `priceFrom`; `FAQPage` dacă există `faq` |
+| Formularul | subiectul emailului și un câmp ascuns `serviciu` spun de pe ce pagină vine cererea |
+
+## Pașii
+
+1. Copiază [`docs/templates/serviciu.md`](templates/serviciu.md) în `src/servicii/<slug>.md` (de exemplu `montaj-aer-conditionat.md`).
+2. Completează front matter-ul și textul. Lasă `noindex: true` cât timp lucrezi la pagină.
+3. Deschide un PR. Verificările de calitate rulează și pe pagina nouă: titlu și descriere unice, un singur H1, imagini cu dimensiuni, date structurate valide, accesibilitate, Lighthouse.
+4. După merge, pagina e online, dar nelistată și neindexată. Verific-o pe telefon.
+5. Când e gata, șterge linia `noindex: true` într-un PR nou. Pagina apare atunci în liste, în sitemap și în Google. Cere indexarea din Search Console.
+
+## Câmpurile
+
+| Câmp | Obligatoriu | Ce face |
+|---|---|---|
+| `title` | da | `<title>` și titlul din Google. Sub 60-65 de caractere. |
+| `description` | da | Descrierea din Google, 70-160 de caractere. |
+| `navTitle` | recomandat | Numele scurt din breadcrumb, footer și homepage. |
+| `h1` | nu | Titlul mare de pe pagină. Implicit: `title`. |
+| `lead` | recomandat | Fraza de sub H1. |
+| `category` | recomandat | `cat-climatizare`, `cat-incalzire`, `cat-ventilatie` sau `cat-refrigerare` (id-urile din `src/_data/services.js`). |
+| `order` | nu | Ordinea în liste. |
+| `serviceType`, `priceFrom` | nu | Pentru datele structurate. `priceFrom` = cel mai mic preț din tabel, în lei. |
+| `noindex` | nu | `true` = pagina nu e indexată și nu apare în liste. |
+| `hero` | nu | `src` + `alt`: poză de fundal în hero. |
+| `prices`, `pricesNote` | nu | Tabelul „Prețuri orientative”: `label`, `from` (lei), `includes`. |
+| `gallery` | nu | Poze de la lucrări: `src`, `alt`, `caption`. |
+| `faq` | nu | Întrebări frecvente: `q`, `a`. |
+| `steps` | nu | Înlocuiește cei 5 pași standard: `title`, `text`. |
+| `brands` | nu | `false` ascunde secțiunea cu Daikin și Value. |
+
+Pozele noi se pun în `src/assets/`. Dimensiunile și versiunea din URL le primesc automat la build.

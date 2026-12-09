@@ -89,6 +89,16 @@ formSubject: "Cerere ofertă nouă - Caloric"
         </div>
         <h3 class="text-xl sm:text-2xl font-bold text-ice-950 dark:text-ice-50">{{ category.title }}</h3>
       </div>
+      {#- Service pages whose front matter says `category: <this id>` (T14):
+          listed here automatically as soon as they exist. #}
+      {% set categoryPages = collections.serviceList | inCategory(category.id) %}
+      {% if categoryPages.length %}
+      <ul class="reveal -mt-3 mb-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+        {% for sp in categoryPages %}
+        <li><a href="{{ sp.url }}" class="inline-flex items-center gap-1.5 text-ice-700 dark:text-ice-300 hover:underline">{{ sp.data.navTitle or sp.data.title }} {% icon "arrow-right", "text-[10px]" %}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
       {#
         Subcategories (2026-09-06) — Climatizare is the first category
         migrated from a flat card list to named subcategories (Aer
