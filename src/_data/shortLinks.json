@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "recenzie",
+    "to": "https://search.google.com/local/writereview?placeid=ChIJdZClqN8pt0ARRXk5kkZWDIA",
+    "title": "Lasă o recenzie pentru Caloric pe Google",
+    "label": "Deschide formularul de recenzie Google",
+    "qr": "carti de vizita, facturi: recenzii Google"
+  },
+  {
+    "slug": "s",
+    "to": "/?utm_source=sticker&utm_medium=qr&utm_campaign=lucrari",
+    "title": "Caloric Brăila: climatizare, pompe de căldură, refrigerare",
+    "label": "Mergi la caloric.ro",
+    "qr": "stickere pe aparatele montate: clienti noi"
+  },
+  {
+    "slug": "c",
+    "to": "/?utm_source=carte-vizita&utm_medium=qr&utm_campaign=carti-vizita",
+    "title": "Caloric Brăila: climatizare, pompe de căldură, refrigerare",
+    "label": "Mergi la caloric.ro",
+    "qr": "fata cartilor de vizita: site"
+  }
+]

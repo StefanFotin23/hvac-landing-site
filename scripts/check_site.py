@@ -172,6 +172,22 @@ def check_page(site, file, report, seen):
     robots = " ".join(meta(p, "name", "robots")).lower()
     noindex = "noindex" in robots
 
+    # Short-link pages for QR codes (src/short-links.njk): they only forward,
+    # so they need noindex, a target and the CSP, not titles/OG/canonical.
+    refresh = meta(p, "http-equiv", "refresh")
+    if refresh:
+        target = refresh[0].split("url=", 1)[1] if "url=" in refresh[0] else ""
+        if not noindex:
+            report.error(path, "short-link", "forwarding page must be noindex")
+        if not target.startswith(("/", "https://")):
+            report.error(path, "short-link", f"forwards to {target!r}, expected a root-relative or https URL")
+        elif target.startswith("/") and not os.path.exists(file_for_url_path(site, target)):
+            report.error(path, "short-link", f"forwards to {target}, which does not exist in the build")
+        if len(meta(p, "http-equiv", "Content-Security-Policy")) != 1:
+            report.error(path, "csp", "expected exactly one Content-Security-Policy <meta>")
+        seen["noindex"].append(path)
+        return
+
     if p.html_lang != LANG:
         report.error(path, "html-lang", f'<html lang> is "{p.html_lang}", expected "{LANG}"')
 
