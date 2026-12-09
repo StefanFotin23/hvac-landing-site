@@ -9,6 +9,7 @@ Regula de bază: **pragurile se urcă, nu se coboară.** Când o metrică se îm
 | **Quality checks** (`quality.yml`) | la fiecare PR și push pe `main` | da: X roșu pe PR = nu se face merge | build, compatibilitate browsere, validare HTML W3C, structură/SEO, Lighthouse (lab), accesibilitate WCAG 2.1 AA, linkuri interne, secrete în cod |
 | **CodeQL** (`codeql.yml`) | la fiecare PR, push pe `main`, miercuri | da, pentru vulnerabilități noi | analiză statică de securitate a JS-ului și a workflow-urilor |
 | **Production audit** (`production-audit.yml`) | după fiecare deploy, luni dimineața, manual | da (marcat roșu în Actions) | site-ul live: Lighthouse mobil + desktop, redirect-uri, headere de securitate, TLS, compresie, HTTP/2, certificat, linkuri externe |
+| **Daily monitor** (`monitor.yml`) | zilnic, 07:17 (ora României, iarna) | da: deschide un issue pe GitHub, atribuit ție (primești email), și îl închide singur când totul merge din nou | site-ul live (testele de producție) și formularul de contact (Web3Forms + hCaptcha), fără să trimită mesaje de test |
 | **Dependabot** (`dependabot.yml`) | lunar | n/a | deschide un PR grupat cu actualizări de unelte și de Actions; trece prin aceleași verificări |
 
 Deploy-ul (`deploy.yml`) rămâne separat: verificările se uită la PR înainte de merge, iar merge-ul îl decizi tu.
