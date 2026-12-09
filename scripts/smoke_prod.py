@@ -163,9 +163,23 @@ def main():
         ("referrer-policy", lambda v: bool(v), "error"),
         ("permissions-policy", lambda v: bool(v), "error"),
         ("x-frame-options", lambda v: v.upper() in ("DENY", "SAMEORIGIN"), "error"),
-        ("content-security-policy", lambda v: bool(v), "warning"),  # task 12, not set yet
     ):
         c.run(f"header {name}", level, f"{name} is set", lambda name=name, check=check: (check(home_h.get(name, "")), home_h.get(name, "missing")))
+
+    # The CSP is a <meta> written at build time (src/_data/csp.js), so it is
+    # checked in the page, not in the headers; a header would also count.
+    def csp():
+        if home_h.get("content-security-policy"):
+            return True, "header: " + home_h["content-security-policy"][:80]
+        _, _, body, _ = request(f"{base}/")
+        m = re.search(rb'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', body)
+        if not m:
+            return False, "missing (no header, no <meta>)"
+        policy = m.group(1).decode()
+        ok = "object-src 'none'" in policy and "'unsafe-inline'" not in policy.split("script-src", 1)[1].split(";", 1)[0]
+        return ok, "meta: " + policy[:80] + "..."
+
+    c.run("content security policy", "error", "CSP set (header or <meta>), object-src 'none', no 'unsafe-inline' scripts", csp)
 
     # ---- Transport -------------------------------------------------------------
     def compression(path):

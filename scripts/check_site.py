@@ -20,6 +20,8 @@ JSON file with every finding when --json is given.
 """
 
 import argparse
+import base64
+import hashlib
 import json
 import os
 import re
@@ -56,8 +58,11 @@ class PageParser(HTMLParser):
         self.urls = []          # (tag, attr, value) for every URL-bearing attribute
         self.jsonld = []
         self.ids = []
+        self.inline_scripts = []   # bodies of executable inline <script>s
+        self.csp_before_scripts = None  # True if the CSP <meta> precedes every <script>
         self._in_title = False
         self._in_jsonld = False
+        self._in_script = False
         self._heading = None
         self._buf = []
 
@@ -72,12 +77,19 @@ class PageParser(HTMLParser):
             self._buf = []
         elif tag == "meta":
             self.metas.append(a)
+            if (a.get("http-equiv") or "").lower() == "content-security-policy" and self.csp_before_scripts is None:
+                self.csp_before_scripts = True
         elif tag == "link":
             self.links.append(a)
         elif tag == "img":
             self.imgs.append(a)
         elif tag == "script" and a.get("type") == "application/ld+json":
             self._in_jsonld = True
+            self._buf = []
+        if tag == "script" and self.csp_before_scripts is None:
+            self.csp_before_scripts = False
+        if tag == "script" and "src" not in a and a.get("type", "text/javascript") in ("text/javascript", "module", "application/javascript"):
+            self._in_script = True
             self._buf = []
         elif re.fullmatch(r"h[1-6]", tag):
             self._heading = int(tag[1])
@@ -99,12 +111,15 @@ class PageParser(HTMLParser):
         elif tag == "script" and self._in_jsonld:
             self.jsonld.append("".join(self._buf))
             self._in_jsonld = False
+        elif tag == "script" and self._in_script:
+            self.inline_scripts.append("".join(self._buf))
+            self._in_script = False
         elif self._heading and tag == f"h{self._heading}":
             self.headings.append((self._heading, " ".join("".join(self._buf).split())))
             self._heading = None
 
     def handle_data(self, data):
-        if self._in_title or self._in_jsonld or self._heading:
+        if self._in_title or self._in_jsonld or self._in_script or self._heading:
             self._buf.append(data)
 
 
@@ -168,6 +183,24 @@ def check_page(site, file, report, seen):
             report.warning(path, "title-length", f"title is {len(t)} characters (over {TITLE_MAX}, Google may truncate it)")
         if not noindex:
             seen["title"].setdefault(t, []).append(path)
+
+    # Content Security Policy (<meta> written by the "csp" transform)
+    csps = meta(p, "http-equiv", "Content-Security-Policy")
+    if len(csps) != 1:
+        report.error(path, "csp", f"expected exactly one Content-Security-Policy <meta>, found {len(csps)}")
+    else:
+        directives = {d.split()[0]: d.split()[1:] for d in (x.strip() for x in csps[0].split(";")) if d}
+        if not p.csp_before_scripts:
+            report.error(path, "csp", "the Content-Security-Policy <meta> must come before every <script>, or it does not apply to them")
+        for name, want in (("object-src", "'none'"), ("base-uri", "'self'"), ("default-src", "'self'")):
+            if want not in directives.get(name, []):
+                report.error(path, "csp", f"{name} must include {want}")
+        if any(v in directives.get("script-src", []) for v in ("'unsafe-inline'", "'unsafe-eval'", "*", "https:")):
+            report.error(path, "csp", "script-src must not allow 'unsafe-inline', 'unsafe-eval' or any host")
+        for body in p.inline_scripts:
+            h = "'sha256-" + base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode() + "'"
+            if h not in directives.get("script-src", []):
+                report.error(path, "csp", f"inline script {body[:40]!r}... is not allowed by script-src (missing {h})")
 
     # Meta description
     descs = meta(p, "name", "description")

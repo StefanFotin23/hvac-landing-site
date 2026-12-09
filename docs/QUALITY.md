@@ -49,11 +49,11 @@ Teste de producție (blochează):
 - Fiecare pagină din sitemap răspunde 200, e HTML și are canonical spre ea însăși.
 - 404 real (nu „soft 404”) pentru adrese inexistente.
 - Redirect-uri permanente: `http://`, `www.`, `/index.html`, `/daikin.html`, `/value.html`, `/privacy.html`, `/daikin` fără slash.
-- Headere: HSTS ≥ 6 luni, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`.
+- Headere: HSTS ≥ 6 luni, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`. CSP prezent (ca `<meta>` în pagină), cu `object-src 'none'` și fără `'unsafe-inline'` la scripturi.
 - TLS 1.3 și 1.2 funcționează. Certificatul mai are cel puțin 14 zile.
 - HTML, CSS și JS servite comprimat (Brotli sau gzip). Se negociază HTTP/2.
 
-Doar raportate, fără blocare: CSP (încă nesetat, task 12), HTTP/3, refuzul TLS 1.1, timpul de răspuns, linkurile externe.
+Doar raportate, fără blocare: HTTP/3, refuzul TLS 1.1, timpul de răspuns, linkurile externe.
 
 Pe lângă praguri, fiecare audit se compară cu cel anterior: o scădere de 3+ puncte, LCP mai lent cu 15% și 200 ms, CLS +0,02 sau pagina mai grea cu 10% apar ca **regresie**, chiar dacă pragul încă trece.
 
@@ -67,6 +67,7 @@ Rulează pe build, fără dependențe (`python3 scripts/check_site.py _site`). V
 - JSON-LD valid, cu `@context` schema.org și `@type`. Breadcrumb-urile duc la pagini reale.
 - Fiecare `<img>` are `alt` și `width`/`height` (puse automat la build din fișierul imaginii, vezi `img-dimensions` în `.eleventy.js`). Dacă imaginea are variante AVIF/WebP (`scripts/optimize_images.py`), build-ul o pune într-un `<picture>` cu ele (`picture-sources`); JPG/PNG-ul rămâne rezerva pentru browserele vechi.
 - Căi doar absolute (`/assets/...`), inclusiv `url()` din CSS (o cale relativă a stricat odată imaginea hero). Linkuri interne fără `.html`. Nimic pe `http://` sau `www.`.
+- **CSP**: fiecare pagină are exact o politică `Content-Security-Policy` (`<meta>`, scrisă la build din `src/_data/csp.js`), înaintea oricărui `<script>`, cu `object-src 'none'`, fără `'unsafe-inline'` sau gazde generice la scripturi, și cu hash-ul fiecărui script inline. Un serviciu extern nou se adaugă în `csp.js`, altfel browserul îl blochează.
 - `sitemap.xml` valid, doar pagini existente și indexabile. `robots.txt` indică sitemap-ul. Iconițele din manifest există.
 - Plus toate erorile **validatorului W3C** (Nu Html Checker), în același tabel.
 
@@ -80,5 +81,5 @@ Rulează pe build, fără dependențe (`python3 scripts/check_site.py _site`). V
 ## 6. Ce nu acoperă (încă)
 
 - **Date reale de la vizitatori** (Chrome UX Report): site-ul nu are încă destul trafic ca Google să publice date de teren. Până atunci, Lighthouse simulează un telefon modest pe 4G lent. După bannerul de consimțământ (task 11), GA4 poate colecta Web Vitals reale.
-- **CSP**: urmează la task 12; testul există deja ca avertisment.
+- **CSP la serviciile externe**: build-ul verifică politica, dar nu poate încărca GA4, hCaptcha sau harta în CI. După o schimbare la `csp.js`, verifică pe site-ul live, în consola browserului, că nu apar erori „Content Security Policy” la formular, hartă și statistici.
 - Testele de accesibilitate automate prind cam o treime până la jumătate din problemele WCAG. Restul (ordinea logică la tastatură, texte alternative cu sens) cer verificare manuală.
