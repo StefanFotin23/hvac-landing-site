@@ -35,3 +35,9 @@ date,commit,form_factor,page,performance,accessibility,best_practices,seo,lcp_ms
 2026-12-09 21:13,51ab53d,desktop,/,100,100,100,100,419.86400000000003,268.86400000000003,0,0,350.7230214111452,618940,20,https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48405916157
 2026-12-09 21:13,51ab53d,desktop,/daikin/,100,100,100,100,423.7235,267.04449999999997,0,0,269.92702355097055,394017,17,https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48405916157
 2026-12-09 21:13,51ab53d,desktop,/value/,100,100,100,100,423.1395,257.1395,0,0,287.14928268846904,464914,17,https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48405916157
+2026-12-09 21:19,3914c43,mobile,/,100,100,100,100,1369.025,916.817,0,0,916.817,349063,18,https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48407027108
+2026-12-09 21:19,3914c43,mobile,/daikin/,99,100,100,100,1485.7525,940.4475,101,0,940.4475,352583,17,https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48407027108
+2026-12-09 21:19,3914c43,mobile,/value/,100,100,100,100,1457.016,910.016,0,0,992.8523661837223,397008,17,https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48407027108
+2026-12-09 21:19,3914c43,desktop,/,100,100,100,100,380.672,265.672,0,0,308.62813772362404,619055,20,https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48407027108
+2026-12-09 21:19,3914c43,desktop,/daikin/,100,100,100,100,422.712,308.712,0,0,328.393373500003,394043,17,https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48407027108
+2026-12-09 21:19,3914c43,desktop,/value/,100,100,100,100,454.3215,250.4945,0,0,272.31897165767134,464976,17,https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48407027108

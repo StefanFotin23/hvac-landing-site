@@ -1,6 +1,6 @@
 # Metrici caloric.ro (producție)
 
-Actualizat automat: **2026-12-09 21:14 UTC** · [rularea](https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48405916157) · commit `51ab53d`
+Actualizat automat: **2026-12-09 21:19 UTC** · [rularea](https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48407027108) · commit `3914c43`
 
 Fișier generat de workflow-ul *Production audit* după fiecare deploy și o dată pe săptămână. Nu-l edita de mână. Istoricul complet e în [`history.csv`](history.csv); pragurile și explicațiile sunt în [`docs/QUALITY.md`](https://github.com/StefanFotin23/hvac-landing-site/blob/main/docs/QUALITY.md) pe `main`.
 
@@ -12,17 +12,17 @@ Niciuna.
 
 | Pagină | Performanță | Accesibilitate | Bune practici | SEO | LCP | FCP | TBT | CLS | Greutate |
 |---|---|---|---|---|---|---|---|---|---|
-| `/` | 100 | 100 | 100 | 100 | 1.42 s | 946 ms | 12 ms | 0.000 | 341 KB |
-| `/daikin/` | 100 | 100 | 100 | 100 | 1.55 s | 949 ms | 32 ms | 0.000 | 344 KB |
-| `/value/` | 100 | 100 | 100 | 100 | 1.65 s (+68 ms) | 939 ms | 1 ms | 0.000 | 388 KB |
+| `/` | 100 | 100 | 100 | 100 | 1.37 s | 917 ms | 0 ms | 0.000 | 341 KB |
+| `/daikin/` | 99 (-1) | 100 | 100 | 100 | 1.49 s (-59 ms) | 940 ms | 101 ms (+70 ms) | 0.000 | 344 KB |
+| `/value/` | 100 | 100 | 100 | 100 | 1.46 s (-189 ms) | 910 ms | 0 ms | 0.000 | 388 KB |
 
 ## Lighthouse Desktop (mediana a 3 rulări)
 
 | Pagină | Performanță | Accesibilitate | Bune practici | SEO | LCP | FCP | TBT | CLS | Greutate |
 |---|---|---|---|---|---|---|---|---|---|
-| `/` | 100 | 100 | 100 | 100 | 420 ms (-143 ms) | 269 ms (-80 ms) | 0 ms | 0.000 | 604 KB |
-| `/daikin/` | 100 | 100 | 100 | 100 | 424 ms (-152 ms) | 267 ms (-57 ms) | 0 ms | 0.000 | 385 KB |
-| `/value/` | 100 | 100 | 100 | 100 | 423 ms (-134 ms) | 257 ms | 0 ms | 0.000 | 454 KB |
+| `/` | 100 | 100 | 100 | 100 | 381 ms | 266 ms | 0 ms | 0.000 | 605 KB |
+| `/daikin/` | 100 | 100 | 100 | 100 | 423 ms | 309 ms | 0 ms | 0.000 | 385 KB |
+| `/value/` | 100 | 100 | 100 | 100 | 454 ms | 250 ms | 0 ms | 0.000 | 454 KB |
 
 ## Teste de producție (redirect-uri, headere, TLS, compresie)
 
@@ -45,6 +45,7 @@ Niciuna.
 
 | Data | Commit | Perf | A11y | BP | SEO | LCP | CLS |
 |---|---|---|---|---|---|---|---|
+| 2026-12-09 21:19 | `3914c43` | 100 | 100 | 100 | 100 | 1.37 s | 0 |
 | 2026-12-09 21:13 | `51ab53d` | 100 | 100 | 100 | 100 | 1.42 s | 0 |
 | 2026-12-09 14:41 | `cb29c18` | 100 | 100 | 100 | 100 | 1.43 s | 0 |
 | 2026-12-09 14:23 | `650aeab` | 99 | 100 | 100 | 100 | 1.83 s | 0 |
