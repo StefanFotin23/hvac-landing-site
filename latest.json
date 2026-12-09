@@ -1,118 +1,118 @@
 {
-  "updated": "2026-12-09 14:42 UTC",
+  "updated": "2026-12-09 21:14 UTC",
   "regressions": [],
   "rows": [
     {
-      "date": "2026-12-09 14:41",
-      "commit": "cb29c18",
+      "date": "2026-12-09 21:13",
+      "commit": "51ab53d",
       "form_factor": "mobile",
       "page": "/",
       "performance": 100,
       "accessibility": 100,
       "best_practices": 100,
       "seo": 100,
-      "lcp_ms": 1429.2244999999998,
-      "fcp_ms": 934.1914999999999,
-      "tbt_ms": 10,
+      "lcp_ms": 1417.254,
+      "fcp_ms": 945.622,
+      "tbt_ms": 12,
       "cls": 0,
-      "si_ms": 1003.0957143507865,
-      "bytes": 339701,
+      "si_ms": 1055.7641846750794,
+      "bytes": 349088,
       "requests": 18,
-      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48326112465"
+      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48405916157"
     },
     {
-      "date": "2026-12-09 14:41",
-      "commit": "cb29c18",
+      "date": "2026-12-09 21:13",
+      "commit": "51ab53d",
       "form_factor": "mobile",
       "page": "/daikin/",
       "performance": 100,
       "accessibility": 100,
       "best_practices": 100,
       "seo": 100,
-      "lcp_ms": 1527.4775,
-      "fcp_ms": 969.5500000000002,
-      "tbt_ms": 0,
+      "lcp_ms": 1545.1875,
+      "fcp_ms": 948.648,
+      "tbt_ms": 31.5,
       "cls": 0,
-      "si_ms": 1103.205029387227,
-      "bytes": 343291,
+      "si_ms": 1208.3144621648194,
+      "bytes": 352659,
       "requests": 17,
-      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48326112465"
+      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48405916157"
     },
     {
-      "date": "2026-12-09 14:41",
-      "commit": "cb29c18",
+      "date": "2026-12-09 21:13",
+      "commit": "51ab53d",
       "form_factor": "mobile",
       "page": "/value/",
       "performance": 100,
       "accessibility": 100,
       "best_practices": 100,
       "seo": 100,
-      "lcp_ms": 1578.296,
-      "fcp_ms": 937.8850000000001,
-      "tbt_ms": 0,
+      "lcp_ms": 1646.085,
+      "fcp_ms": 939.3315,
+      "tbt_ms": 1,
       "cls": 0,
-      "si_ms": 1003.2716324307565,
-      "bytes": 361442,
+      "si_ms": 982.0524837853452,
+      "bytes": 397060,
       "requests": 17,
-      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48326112465"
+      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48405916157"
     },
     {
-      "date": "2026-12-09 14:41",
-      "commit": "cb29c18",
+      "date": "2026-12-09 21:13",
+      "commit": "51ab53d",
       "form_factor": "desktop",
       "page": "/",
       "performance": 100,
       "accessibility": 100,
       "best_practices": 100,
       "seo": 100,
-      "lcp_ms": 562.4295000000002,
-      "fcp_ms": 349.1240000000001,
+      "lcp_ms": 419.86400000000003,
+      "fcp_ms": 268.86400000000003,
       "tbt_ms": 0,
       "cls": 0,
-      "si_ms": 451.9513490030414,
-      "bytes": 581440,
+      "si_ms": 350.7230214111452,
+      "bytes": 618940,
       "requests": 20,
-      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48326112465"
+      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48405916157"
     },
     {
-      "date": "2026-12-09 14:41",
-      "commit": "cb29c18",
+      "date": "2026-12-09 21:13",
+      "commit": "51ab53d",
       "form_factor": "desktop",
       "page": "/daikin/",
       "performance": 100,
       "accessibility": 100,
       "best_practices": 100,
       "seo": 100,
-      "lcp_ms": 575.426,
-      "fcp_ms": 323.774,
+      "lcp_ms": 423.7235,
+      "fcp_ms": 267.04449999999997,
       "tbt_ms": 0,
       "cls": 0,
-      "si_ms": 398.0032083526261,
-      "bytes": 384851,
+      "si_ms": 269.92702355097055,
+      "bytes": 394017,
       "requests": 17,
-      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48326112465"
+      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48405916157"
     },
     {
-      "date": "2026-12-09 14:41",
-      "commit": "cb29c18",
+      "date": "2026-12-09 21:13",
+      "commit": "51ab53d",
       "form_factor": "desktop",
       "page": "/value/",
       "performance": 100,
       "accessibility": 100,
       "best_practices": 100,
       "seo": 100,
-      "lcp_ms": 557.144,
-      "fcp_ms": 297.654,
+      "lcp_ms": 423.1395,
+      "fcp_ms": 257.1395,
       "tbt_ms": 0,
       "cls": 0,
-      "si_ms": 392.845306408498,
-      "bytes": 429425,
+      "si_ms": 287.14928268846904,
+      "bytes": 464914,
       "requests": 17,
-      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48326112465"
+      "run_url": "https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48405916157"
     }
   ],
   "smoke": {
-    "generatedAt": "2026-12-09T14:39:07.966884+00:00",
+    "generatedAt": "2026-12-09T21:11:33.101472+00:00",
     "base": "https://caloric.ro",
     "results": [
       {
@@ -127,21 +127,21 @@
         "level": "error",
         "description": "https://caloric.ro/daikin/ returns 200 HTML with a self-canonical",
         "ok": true,
-        "detail": "HTTP 200, text/html; charset=utf-8, canonical=https://caloric.ro/daikin/, 145 ms"
+        "detail": "HTTP 200, text/html; charset=utf-8, canonical=https://caloric.ro/daikin/, 146 ms"
       },
       {
         "id": "page /",
         "level": "error",
         "description": "https://caloric.ro/ returns 200 HTML with a self-canonical",
         "ok": true,
-        "detail": "HTTP 200, text/html; charset=utf-8, canonical=https://caloric.ro/, 141 ms"
+        "detail": "HTTP 200, text/html; charset=utf-8, canonical=https://caloric.ro/, 145 ms"
       },
       {
         "id": "page /value/",
         "level": "error",
         "description": "https://caloric.ro/value/ returns 200 HTML with a self-canonical",
         "ok": true,
-        "detail": "HTTP 200, text/html; charset=utf-8, canonical=https://caloric.ro/value/, 138 ms"
+        "detail": "HTTP 200, text/html; charset=utf-8, canonical=https://caloric.ro/value/, 145 ms"
       },
       {
         "id": "asset /robots.txt",
@@ -239,7 +239,7 @@
         "level": "error",
         "description": "Strict-Transport-Security, max-age >= 15552000",
         "ok": true,
-        "detail": "max-age=15552000"
+        "detail": "max-age=31536000; includeSubDomains; preload"
       },
       {
         "id": "header x-content-type-options",
@@ -275,6 +275,13 @@
         "description": "CSP set (header or <meta>), object-src 'none', no 'unsafe-inline' scripts",
         "ok": true,
         "detail": "meta: default-src 'self'; script-src 'self' 'sha256-KNuD1ynueBzLSGX111qgNmO2YTBs5H+5Xp..."
+      },
+      {
+        "id": "security.txt",
+        "level": "warning",
+        "description": "/.well-known/security.txt served, Contact set, Expires more than 30 days ahead",
+        "ok": true,
+        "detail": "expires in 363 days"
       },
       {
         "id": "compression /",
@@ -344,7 +351,7 @@
         "level": "warning",
         "description": "Homepage responds in under 800 ms from the CI runner",
         "ok": true,
-        "detail": "44 ms"
+        "detail": "60 ms"
       }
     ]
   }
