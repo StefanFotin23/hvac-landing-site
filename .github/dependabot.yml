@@ -11,6 +11,13 @@ updates:
     groups:
       build-tools:
         patterns: ["*"]
+    # Major versions of the build tools change how the site is built
+    # (Eleventy 3 is ESM-first, Tailwind 4 has a new config and CLI), so
+    # they are migrations done on purpose, not monthly bumps. The first
+    # grouped PR tried Tailwind 3 -> 4 and the build gate stopped it.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 2
 
   - package-ecosystem: github-actions

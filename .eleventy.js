@@ -202,6 +202,31 @@ module.exports = function (eleventyConfig) {
     hashCache.delete(cssFile); // its own hash must reflect the rewritten bytes
   });
 
+  // HTML comments are notes for whoever edits the templates, not for
+  // visitors: on the homepage they were ~1.5 KB of every compressed page
+  // load. Stripped from the output, except inside <script>, <style>, <pre>
+  // and <textarea>, whose content is left exactly as written.
+  eleventyConfig.addTransform("strip-html-comments", function (content) {
+    const outputPath = (this.page && this.page.outputPath) || arguments[1] || "";
+    if (!String(outputPath).endsWith(".html")) return content;
+    // Replaced until nothing changes, so nested or overlapping markers
+    // cannot leave a partial "<!--" behind (CodeQL: incomplete
+    // multi-character sanitization). The input is our own template output,
+    // but the transform should be correct for any input.
+    const stripComments = (text) => {
+      let previous;
+      do {
+        previous = text;
+        text = text.replace(/<!--[\s\S]*?-->\n?/g, "");
+      } while (text !== previous);
+      return text;
+    };
+    return content
+      .split(/(<(script|style|pre|textarea)\b[\s\S]*?<\/\2>)/i)
+      .map((part, i) => (i % 3 === 0 ? stripComments(part) : i % 3 === 1 ? part : ""))
+      .join("");
+  });
+
   eleventyConfig.addTransform("asset-versions", function (content) {
     const outputPath = (this.page && this.page.outputPath) || arguments[1] || "";
     if (!String(outputPath).endsWith(".html")) return content;
