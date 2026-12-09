@@ -1,0 +1,23 @@
+# Keeps the build tools and the GitHub Actions used by the workflows up to
+# date. Monthly, one grouped pull request per ecosystem, so it stays quiet;
+# every Dependabot PR goes through the same quality gate as any other change
+# and is only merged by hand.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      build-tools:
+        patterns: ["*"]
+    open-pull-requests-limit: 2
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    open-pull-requests-limit: 2

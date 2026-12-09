@@ -1,0 +1,14 @@
+{
+  "defaults": {
+    "standard": "WCAG2AA",
+    "runners": ["axe", "htmlcs"],
+    "timeout": 60000,
+    "wait": 1500,
+    "viewport": { "width": 1280, "height": 12000 },
+    "chromeLaunchConfig": {
+      "executablePath": "/usr/bin/google-chrome",
+      "args": ["--no-sandbox", "--disable-dev-shm-usage"]
+    },
+    "reporters": ["cli", ["json", { "fileName": "./reports/pa11y.json" }]]
+  }
+}

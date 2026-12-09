@@ -1,0 +1,190 @@
+name: Production audit
+
+# Audits the LIVE site, https://caloric.ro, after every deploy and once a
+# week (Cloudflare or GitHub can change things without a commit). Stricter
+# than the pull-request gate, because production has the real CDN,
+# compression and HTTP/2: Lighthouse mobile + desktop, smoke tests of the
+# redirects/headers/TLS, and an external link check.
+#
+# Each audit's numbers are appended to the `quality-metrics` branch
+# (history.csv + a README.md overview that GitHub renders), so the current
+# state and the trend are always one click away. That branch is a log: it is
+# never merged and never deployed. Thresholds: lighthouserc.production.json,
+# scripts/smoke_prod.py; explained in docs/QUALITY.md.
+on:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+  schedule:
+    - cron: "37 5 * * 1" # Mondays 05:37 UTC (07:37/08:37 in Romania)
+  workflow_dispatch:
+  # Changes to the audit itself are tested on their PR (read-only: no
+  # history is written from a pull request).
+  pull_request:
+    paths:
+      - .github/workflows/production-audit.yml
+      - lighthouserc.production.json
+      - scripts/smoke_prod.py
+      - scripts/lhci-report.mjs
+      - scripts/metrics_history.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-audit-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+env:
+  SITE: https://caloric.ro
+  # Cloudflare challenges requests that look like anonymous scripts (curl's
+  # default user agent), so every request from this workflow says who it is.
+  AUDIT_UA: "caloric-audit/1.0 (+https://github.com/StefanFotin23/hvac-landing-site)"
+  NODE_VERSION: 22
+  LHCI: "@lhci/cli@0.16.x"
+
+jobs:
+  smoke:
+    name: Smoke tests (redirects, headers, TLS, compression)
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Let the CDN pick up a fresh deploy
+        if: github.event_name == 'workflow_run'
+        run: sleep 90
+      # Blocking, except on a pull request: there the audit only shows the
+      # current state of production, which the PR has not changed yet.
+      - name: Smoke tests
+        run: python3 scripts/smoke_prod.py --base "$SITE" --json reports/smoke.json >> "$GITHUB_STEP_SUMMARY" || [ "${{ github.event_name }}" = "pull_request" ]
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: prod-smoke
+          path: reports
+          retention-days: 90
+
+  lighthouse:
+    name: Lighthouse (${{ matrix.form_factor }}, production)
+    needs: smoke
+    if: always() && needs.smoke.result != 'skipped' && needs.smoke.result != 'cancelled'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        form_factor: [mobile, desktop]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Pages to audit (from the live sitemap)
+        id: urls
+        run: |
+          URLS=$(curl -fsS --retry 3 -A "$AUDIT_UA" "$SITE/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//')
+          test -n "$URLS"
+          echo "$URLS"
+          echo "args=$(for u in $URLS; do printf -- '--url=%s ' "$u"; done)" >> "$GITHUB_OUTPUT"
+
+      - name: Collect (3 runs per page)
+        run: |
+          PRESET=""
+          if [ "${{ matrix.form_factor }}" = "desktop" ]; then PRESET="--settings.preset=desktop"; fi
+          npx --yes ${{ env.LHCI }} collect --config=lighthouserc.production.json ${{ steps.urls.outputs.args }} $PRESET
+
+      - name: Publish reports (public links, kept 7 days by Google)
+        continue-on-error: true
+        run: npx --yes ${{ env.LHCI }} upload --config=lighthouserc.production.json
+
+      - name: Check thresholds
+        id: assert
+        continue-on-error: true
+        run: npx --yes ${{ env.LHCI }} assert --config=lighthouserc.production.json
+
+      - name: Summary
+        if: always()
+        run: |
+          node scripts/lhci-report.mjs --dir .lighthouseci --label "Production" --json "reports/metrics-${{ matrix.form_factor }}.json" >> "$GITHUB_STEP_SUMMARY"
+          cp -r .lighthouseci "reports/lighthouse-${{ matrix.form_factor }}"
+
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: prod-lighthouse-${{ matrix.form_factor }}
+          path: reports
+          retention-days: 90
+
+      - name: Fail if a threshold was missed
+        if: steps.assert.outcome == 'failure' && github.event_name != 'pull_request'
+        run: |
+          echo "::error::Production Lighthouse thresholds failed (${{ matrix.form_factor }}), see the summary and lighthouserc.production.json"
+          exit 1
+
+  external-links:
+    name: External links (report only)
+    needs: smoke
+    if: always() && needs.smoke.result != 'skipped' && needs.smoke.result != 'cancelled'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pages to check
+        id: urls
+        run: |
+          LIST=$(curl -fsS --retry 3 -A "$AUDIT_UA" "$SITE/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' | paste -sd' ')
+          test -n "$LIST"
+          echo "list=$LIST" >> "$GITHUB_OUTPUT"
+      # Social networks answer bots with 400/403/429 no matter what, so
+      # they are skipped; everything else must answer 2xx (or 429, which
+      # means "busy", not "gone"). Report only: a partner's site being
+      # down is not a reason to fail our audit.
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-retries 3 --timeout 30 --user-agent "${{ env.AUDIT_UA }}"
+            --accept 200..=299,429
+            --exclude facebook.com --exclude instagram.com --exclude wa.me --exclude api.whatsapp.com
+            --exclude-mail
+            ${{ steps.urls.outputs.list }}
+          fail: false
+
+  record:
+    name: Record metrics history
+    needs: [smoke, lighthouse]
+    if: always() && github.event_name != 'pull_request' && needs.smoke.result != 'skipped' && needs.smoke.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # pushes to the quality-metrics branch only
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: prod-*
+          path: reports
+          merge-multiple: true
+
+      - name: Check out the history branch (created on first run)
+        run: |
+          if git ls-remote --exit-code --heads origin quality-metrics >/dev/null; then
+            git fetch --depth 1 origin quality-metrics
+            git worktree add metrics FETCH_HEAD
+          else
+            git worktree add --detach metrics
+            git -C metrics checkout --orphan quality-metrics
+            git -C metrics rm -rfq .
+          fi
+
+      - name: Update history.csv and README.md
+        run: |
+          python3 scripts/metrics_history.py --history-dir metrics \
+            --lighthouse reports/metrics-mobile.json reports/metrics-desktop.json \
+            --smoke reports/smoke.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit
+        run: |
+          cd metrics
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history.csv README.md latest.json
+          git commit -qm "Production audit $(date -u +%Y-%m-%dT%H:%MZ) (${GITHUB_SHA::7})"
+          git push origin HEAD:quality-metrics

@@ -28,6 +28,10 @@ npm run build        # build final, scrie totul în _site/ (ce se publică)
 - Editezi culorile → `tailwind.config.js`
 - Adaugi conținut nou pe o pagină → `src/index.njk` / `src/daikin.njk` / `src/value.njk`
 
+## Calitate
+
+Fiecare PR trece automat prin build, validare HTML W3C, verificări de structură/SEO, Lighthouse, accesibilitate (WCAG 2.1 AA), linkuri, scanare de secrete și CodeQL; site-ul live e auditat după fiecare deploy. Praguri, rapoarte și istoric: [`docs/QUALITY.md`](docs/QUALITY.md). Starea curentă a site-ului live: branch-ul [`quality-metrics`](https://github.com/StefanFotin23/hvac-landing-site/tree/quality-metrics).
+
 ## Deploy
 
 Nu mai trimiți fișiere finale manual. La fiecare `git push` pe `main`, [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) rulează automat `npm ci && npm run build` pe serverele GitHub și publică rezultatul.

@@ -26,7 +26,11 @@
   </div>
 </div>
 
-<!-- Full-size image zoom, opened from inside the product modal -->
+<!-- Full-size image zoom, opened from inside the product modal.
+     site.js sets the real src on open. Until then the img holds a 1x1
+     transparent GIF: HTML requires a non-empty src, and src="" is invalid
+     markup (W3C validator error) that some older browsers even re-request
+     as the page URL. -->
 <div id="image-zoom-overlay" role="dialog" aria-modal="true" aria-label="Imagine mărită" tabindex="-1" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 sm:p-8 bg-ice-950/90 cursor-zoom-out" aria-hidden="true">
-  <img id="image-zoom-img" src="" alt="" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl">
+  <img id="image-zoom-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl">
 </div>
