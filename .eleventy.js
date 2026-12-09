@@ -460,7 +460,7 @@ module.exports = function (eleventyConfig) {
 
   // Minutes to read the page text (about 200 words a minute, at least 1).
   eleventyConfig.addFilter("readingTime", function (html) {
-    const words = String(html || "").replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+    const words = String(html || "").replace(/<script\b[\s\S]*?<\/script\b[^>]*>|<style\b[\s\S]*?<\/style\b[^>]*>/gi, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
     return Math.max(1, Math.round(words / 200));
   });
 
