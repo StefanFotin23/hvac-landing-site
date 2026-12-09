@@ -208,7 +208,9 @@
 
   // ---- Product detail modal + full-size image zoom ------------------------
   // Any element with class="product-card" and a data-modal-title attribute
-  // (see the productCard() macro) opens this on click.
+  // (see the productCard() macro) opens this on click. The card's own
+  // <button> covers the card, so keyboard users get Enter/Space for free
+  // and the click bubbles up to the card listener below.
   var productModal = document.getElementById('product-modal');
   if (productModal) {
     var productModalBackdrop = document.getElementById('product-modal-backdrop');
@@ -314,9 +316,8 @@
 
     document.querySelectorAll('.product-card[data-modal-title]').forEach(function (card) {
       card.addEventListener('click', function () { openProductModal(card); });
-      card.addEventListener('keydown', activateOnKey(function () { openProductModal(card); }));
       card.addEventListener('mouseenter', function () { warmModalImages(card); });
-      card.addEventListener('focus', function () { warmModalImages(card); });
+      card.addEventListener('focusin', function () { warmModalImages(card); });
       card.addEventListener('touchstart', function () { warmModalImages(card); }, { passive: true });
     });
     if (productModalClose) productModalClose.addEventListener('click', closeProductModal);
