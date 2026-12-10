@@ -132,6 +132,14 @@
     track('form_start', { page_label: document.body.getAttribute('data-page') || '' });
   });
 
+  // ---- Flip cards (myth cards in the guides, 2026-12-10) ---------------
+  document.addEventListener('click', function (e) {
+    var card = e.target && e.target.closest ? e.target.closest('[data-flip]') : null;
+    if (!card) return;
+    card.setAttribute('aria-pressed', card.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  });
+  document.documentElement.className += ' js-flip';
+
   // ---- Footer year -------------------------------------------------------
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();

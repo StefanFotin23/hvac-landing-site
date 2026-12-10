@@ -414,3 +414,24 @@ picture[data-auto] > source {
   .calc-toggle[aria-pressed="true"] { background: #93d3fd; border-color: #93d3fd; color: #0f1a2e; }
 }
 @media (prefers-reduced-motion: reduce) { .calc-bar, .calc-seg { transition: none; } }
+
+/* Myth cards (partials/myth-cards.njk, 2026-12-10). With JavaScript
+   (html.js-flip) the card shows its front and turns on click; without it,
+   or with reduced motion, both faces are shown one under the other. */
+.myth-inner { display: grid; }
+.myth-face { display: block; }
+.js-flip .myth-inner { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; position: relative; min-height: 11rem; }
+.js-flip .myth-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.js-flip .myth-back { transform: rotateY(180deg); }
+.js-flip .myth-card[aria-pressed="true"] .myth-inner { transform: rotateY(180deg); }
+.myth-card:focus-visible { outline: 2px solid #3a9df3; outline-offset: 3px; border-radius: 1rem; }
+.myth-inner > .myth-face + .myth-face { margin-top: 0.5rem; }
+.js-flip .myth-inner > .myth-face + .myth-face { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .js-flip .myth-inner { transform-style: flat; transition: none; }
+  .js-flip .myth-face { backface-visibility: visible; -webkit-backface-visibility: visible; }
+  .js-flip .myth-back { transform: none; display: none; }
+  .js-flip .myth-card[aria-pressed="true"] .myth-inner { transform: none; }
+  .js-flip .myth-card[aria-pressed="true"] .myth-front { display: none; }
+  .js-flip .myth-card[aria-pressed="true"] .myth-back { display: block; }
+}

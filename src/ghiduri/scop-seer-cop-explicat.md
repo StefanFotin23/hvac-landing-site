@@ -26,6 +26,7 @@ faq:
     a: "Pentru că pompa de căldură trebuie să „urce” căldura de la o temperatură mai joasă (aerul de afară) la cea din casă. Cu cât diferența e mai mare, cu atât compresorul muncește mai mult pentru aceeași căldură, deci COP-ul scade."
   - q: "Pot compara SCOP-ul unui aer condiționat cu al unei pompe aer-apă?"
     a: "Cu grijă. Ambele se măsoară după același standard (EN 14825), dar la pompa aer-apă SCOP-ul depinde mult de temperatura apei: 35°C pentru încălzirea în pardoseală sau 55°C pentru calorifere. Compară cifre date pentru același climat și pentru temperatura apei pe care o vei folosi."
+calculator: "cop"
 ---
 
 Când te uiți la un aer condiționat sau la o pompă de căldură, vezi pe fișă patru prescurtări: **COP, EER, SCOP și SEER**. Toate răspund la aceeași întrebare: **câtă căldură (sau răcoare) primești pentru fiecare kWh de curent**. Diferența dintre ele e *când* și *cum* se măsoară.
@@ -63,10 +64,12 @@ De exemplu, aparatele **Daikin Perfera** de 2,5 și 3,5 kW au, conform fișei te
 
 Pe măsură ce afară se răcește, scad **două lucruri**:
 
-1. **Eficiența (COP-ul)**: pompa de căldură trebuie să ridice căldura de la o temperatură mai joasă, deci consumă mai mult pentru aceeași căldură. Un aparat care are COP în jur de 4-5 la +7°C poate ajunge pe la jumătate din asta la -10°C. Rămâne totuși peste caloriferul electric, care are mereu „COP 1”.
+1. **Eficiența (COP-ul)**: pompa de căldură trebuie să ridice căldura de la o temperatură mai joasă, deci consumă mai mult pentru aceeași căldură. La un Daikin Perfera de 3,5 kW, COP-ul certificat scade de la 6,25 la +7°C (când merge la putere mică) la 3,55 la -7°C și 2,5 la -20°C. Rămâne totuși mult peste caloriferul electric, care are mereu „COP 1”. Graficul de mai jos arată toată curba.
 2. **Puterea de încălzire**: un aparat dă mai puțină căldură pe ger. Fișele tehnice europene arată exact asta, la rubrica **Pdh la -10°C**. Pentru Perfera de 2,5 și 3,5 kW, Daikin indică aproximativ **2,2-2,35 kW la -10°C**.
 
 De aceea, când un aer condiționat sau o pompă de căldură e **încălzirea principală**, se dimensionează pentru **zilele reci**, nu pentru media iernii. Un aparat ales corect se descurcă; unul ales la limită va avea nevoie de ajutor în cele mai geroase zile.
+
+<!--calc-->
 
 ## Aer condiționat normal, aer-aer de top și aer-apă: ce compari
 

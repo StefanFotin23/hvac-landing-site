@@ -10,8 +10,7 @@
  */
 (function () {
   'use strict';
-  var E = window.CaloricEnergy;
-  if (!E) return;
+  var E = window.CaloricEnergy || null;
 
   function num(form, name, fallback) {
     var el = form.elements[name];
@@ -335,9 +334,10 @@
       function season(idx) {
         var load = agg(idx, 'load'), pvUsed = agg(idx, 'direct') + agg(idx, 'compensated');
         if (x.kwp <= 0) {
-          return 'Consumi ~' + fmt(round(load, 10)) + ' kWh, tot din rețea' +
-            (agg(idx, 'heat') > 0 ? ', din care încălzirea ~' + fmt(round(agg(idx, 'heat'), 10)) + ' kWh.' :
-              (agg(idx, 'cool') > 0 ? ', din care răcirea ~' + fmt(round(agg(idx, 'cool'), 10)) + ' kWh.' : '.'));
+          var parts = [];
+          if (agg(idx, 'heat') >= 5) parts.push('încălzirea ~' + fmt(round(agg(idx, 'heat'), 10)) + ' kWh');
+          if (agg(idx, 'cool') >= 5) parts.push('răcirea ~' + fmt(round(agg(idx, 'cool'), 10)) + ' kWh');
+          return 'Consumi ~' + fmt(round(load, 10)) + ' kWh, tot din rețea' + (parts.length ? ', din care ' + parts.join(' și ') : '') + '.';
         }
         var txt = 'Consumi ~' + fmt(round(load, 10)) + ' kWh; panourile acoperă ~' + fmt(load ? Math.round(100 * pvUsed / load) : 0) +
           '% (direct sau compensat în aceeași lună); cumperi din rețea ~' + fmt(round(agg(idx, 'bought'), 10)) + ' kWh.';
@@ -386,10 +386,56 @@
     });
   }
 
+  // ---- Efficiency vs outdoor temperature (illustration) ------------------
+  // Certified points of one unit (partials/calc-cop.njk); straight lines
+  // between them, as on the chart.
+  function initCop(box) {
+    var pts = JSON.parse(box.getAttribute('data-points') || '[]');
+    var g = JSON.parse(box.getAttribute('data-geom') || '[640,260,48,16,16,36]');
+    var W = g[0], H = g[1], L = g[2], R = g[3], T = g[4], B = g[5];
+    var ui = box.querySelector('[data-interactive]');
+    var range = box.querySelector('input[name="temp"]');
+    var marker = box.querySelector('[data-marker]');
+    if (!ui || !range || !marker || pts.length < 2) return;
+    var mline = marker.querySelector('[data-mline]'), mdot = marker.querySelector('[data-mdot]');
+    var out = function (k) { return box.querySelector('[data-out="' + k + '"]'); };
+    var bar = box.querySelector('[data-bar="cop"]');
+    var used = once(function () { track('calculator_use', { calculator: 'eficienta_ger' }); });
+    ui.className = ui.className.replace(/\bhidden\b/, '');
+    marker.setAttribute('class', '');
+    function copAt(t) {
+      if (t <= pts[0][0]) return pts[0][1];
+      for (var i = 1; i < pts.length; i++) {
+        if (t <= pts[i][0]) {
+          var a = pts[i - 1], b = pts[i];
+          return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]);
+        }
+      }
+      return pts[pts.length - 1][1];
+    }
+    function update() {
+      var t = parseInt(range.value, 10), cop = copAt(t);
+      var x = L + (t + 20) / 32 * (W - L - R), y = T + (8 - cop) / 8 * (H - T - B);
+      mline.setAttribute('x1', x); mline.setAttribute('x2', x);
+      mdot.setAttribute('cx', x); mdot.setAttribute('cy', y);
+      out('temp').textContent = fmt(t);
+      out('cop').textContent = fmt(cop, 1);
+      bar.style.width = Math.min(100, cop / 8 * 100) + '%';
+      out('note').textContent = 'La ' + fmt(t) + '°C, pentru 1 kWh de curent primești ~' + fmt(cop, 1) +
+        ' kWh de căldură, de ' + fmt(cop, 1) + ' ori mai mult decât de la un calorifer electric. ' +
+        (t <= -7 ? 'Pe ger aparatul merge aproape la maxim și eficiența scade, dar rămâne mult peste încălzirea electrică directă.'
+          : (t >= 7 ? 'În zilele blânde merge la putere mică, de aceea eficiența e atât de mare.'
+            : 'Asta e zona în care stă cea mai mare parte a iernii noastre.'));
+    }
+    range.addEventListener('input', function () { update(); used(); });
+    update();
+  }
+
   var boxes = document.querySelectorAll('[data-calc]');
   for (var b = 0; b < boxes.length; b++) {
     var type = boxes[b].getAttribute('data-calc');
-    if (type === 'btu') initBtu(boxes[b]);
-    else if (type === 'cost') initCost(boxes[b]);
+    if (type === 'btu' && E) initBtu(boxes[b]);
+    else if (type === 'cost' && E) initCost(boxes[b]);
+    else if (type === 'cop') initCop(boxes[b]);
   }
 })();

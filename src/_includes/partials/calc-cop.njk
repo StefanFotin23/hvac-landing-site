@@ -1,0 +1,74 @@
+{#
+  "How efficiency drops in the cold" (2026-12-10, cycle 3). An
+  illustration, not a calculator: the certified heating points of one real
+  unit (Daikin Perfera FTXM35R + RXM35R, Eurovent certificate 201724435,
+  EN 14825 average climate) and a slider for the outdoor temperature.
+  Without JavaScript the chart and the table below it still show the data;
+  calc.js (initCop) adds the slider and the moving marker.
+  Points: [outdoor °C, COP, heat delivered at that test point in kW].
+#}
+{%- set copPoints = [[-20, 2.50, 2.14], [-7, 3.55, 2.22], [2, 5.11, 1.35], [7, 6.25, 0.93], [12, 7.72, 1.08]] -%}
+{%- set W = 640 %}{% set H = 260 %}{% set L = 48 %}{% set R = 16 %}{% set T = 16 %}{% set B = 36 -%}
+{%- macro px(t) %}{{ (L + (t + 20) / 32 * (W - L - R)) | round(1) }}{% endmacro -%}
+{%- macro py(c) %}{{ (T + (8 - c) / 8 * (H - T - B)) | round(1) }}{% endmacro -%}
+<div id="eficienta-pe-ger" class="calc not-prose my-10 rounded-3xl border border-ice-100 dark:border-ice-800 bg-gradient-to-br from-ice-50 to-white dark:from-ice-900 dark:to-ice-950 p-6 sm:p-8 shadow-sm scroll-mt-28" data-calc="cop"
+     data-points="{{ copPoints | dump }}" data-geom="{{ [W, H, L, R, T, B] | dump }}">
+  <h2 class="text-2xl font-extrabold text-ice-950 dark:text-ice-50 flex items-center gap-3">{% icon "snowflake", "text-ice-600" %} Cum se schimbă eficiența cu temperatura de afară</h2>
+  <p class="mt-2 text-sm text-ice-900/70 dark:text-ice-100/70">Punctele certificate ale unui aparat real, Daikin Perfera de 3,5 kW, la încălzire. Mută temperatura și vezi câtă căldură dă pentru 1 kWh de curent.</p>
+
+  <div class="mt-6 rounded-2xl bg-white dark:bg-ice-950 border border-ice-100 dark:border-ice-800 p-3 sm:p-4">
+    <svg viewBox="0 0 {{ W }} {{ H }}" class="w-full h-auto" role="img" aria-labelledby="cop-chart-title">
+      <title id="cop-chart-title">COP-ul unui Daikin Perfera de 3,5 kW între -20°C și +12°C: de la 2,5 la 7,7</title>
+      {%- for c in [0, 2, 4, 6, 8] %}
+      <line x1="{{ L }}" x2="{{ W - R }}" y1="{{ py(c) }}" y2="{{ py(c) }}" class="stroke-ice-100 dark:stroke-ice-800" stroke-width="1"/>
+      <text x="{{ L - 8 }}" y="{{ py(c) | float + 4 }}" text-anchor="end" class="fill-ice-900/60 dark:fill-ice-100/60" font-size="12">{{ c }}</text>
+      {%- endfor %}
+      {%- for t in [-20, -15, -10, -5, 0, 5, 10] %}
+      <text x="{{ px(t) }}" y="{{ H - 12 }}" text-anchor="middle" class="fill-ice-900/60 dark:fill-ice-100/60" font-size="12">{{ t }}°C</text>
+      {%- endfor %}
+      <line x1="{{ L }}" x2="{{ W - R }}" y1="{{ py(1) }}" y2="{{ py(1) }}" class="stroke-red-500" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="{{ W - R }}" y="{{ py(1) | float - 6 }}" text-anchor="end" class="fill-red-600 dark:fill-red-400" font-size="12" font-weight="600">calorifer electric: 1</text>
+      <polyline fill="none" class="stroke-ice-600 dark:stroke-ice-300" stroke-width="3" stroke-linejoin="round"
+        points="{% for p in copPoints %}{{ px(p[0]) }},{{ py(p[1]) }} {% endfor %}"/>
+      {%- for p in copPoints %}
+      <circle cx="{{ px(p[0]) }}" cy="{{ py(p[1]) }}" r="5" class="fill-white stroke-ice-600 dark:fill-ice-950 dark:stroke-ice-300" stroke-width="2.5"/>
+      {%- endfor %}
+      <g data-marker class="hidden">
+        <line data-mline x1="0" x2="0" y1="{{ T }}" y2="{{ H - B }}" class="stroke-ember-500" stroke-width="2"/>
+        <circle data-mdot r="8" class="fill-ember-500 stroke-white" stroke-width="3"/>
+      </g>
+      <text x="{{ L }}" y="{{ T - 2 }}" class="fill-ice-900/70 dark:fill-ice-100/70" font-size="12" font-weight="600">COP (kWh căldură / kWh curent)</text>
+    </svg>
+  </div>
+
+  <div class="mt-5 hidden" data-interactive>
+    <label class="block">
+      <span class="text-sm font-semibold text-ice-900 dark:text-ice-200">Temperatura de afară: <span data-out="temp">-7</span>°C</span>
+      <input type="range" name="temp" min="-20" max="12" step="1" value="-7" class="mt-2 w-full accent-ember-500">
+    </label>
+    <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="rounded-2xl bg-ice-950 text-white p-5">
+        <p class="text-xs uppercase tracking-wider text-ice-300 font-semibold">Aer condiționat (pompă de căldură)</p>
+        <p class="mt-1 text-3xl font-extrabold"><span data-out="cop">3,6</span> <span class="text-base font-semibold text-ice-300">kWh căldură / 1 kWh curent</span></p>
+        <div class="mt-3 h-3 rounded-full bg-white/10 overflow-hidden"><div class="calc-bar h-full rounded-full bg-gradient-to-r from-ice-400 to-ember-400" data-bar="cop" style="width:45%"></div></div>
+      </div>
+      <div class="rounded-2xl bg-white dark:bg-ice-900 border border-ice-100 dark:border-ice-800 p-5">
+        <p class="text-xs uppercase tracking-wider text-red-600 dark:text-red-400 font-semibold">Calorifer electric</p>
+        <p class="mt-1 text-3xl font-extrabold text-ice-950 dark:text-ice-50">1 <span class="text-base font-semibold text-ice-900/60 dark:text-ice-100/60">kWh căldură / 1 kWh curent</span></p>
+        <div class="mt-3 h-3 rounded-full bg-ice-100 dark:bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-red-500" style="width:12.5%"></div></div>
+      </div>
+    </div>
+    <p class="mt-4 text-sm text-ice-900/80 dark:text-ice-100/80" data-out="note"></p>
+  </div>
+
+  <table class="mt-5 w-full text-sm text-left">
+    <caption class="sr-only">Punctele certificate Eurovent la încălzire</caption>
+    <thead><tr class="text-ice-900/70 dark:text-ice-100/70"><th class="py-1 font-semibold">Afară</th><th class="py-1 font-semibold">COP</th><th class="py-1 font-semibold">Căldură în punctul de test</th></tr></thead>
+    <tbody class="text-ice-950 dark:text-ice-50">
+      {%- for p in copPoints %}
+      <tr class="border-t border-ice-100 dark:border-ice-800"><td class="py-1">{{ p[0] }}°C</td><td class="py-1">{{ p[1] | string | replace(".", ",") }}</td><td class="py-1">{{ p[2] | string | replace(".", ",") }} kW</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  <p class="mt-3 text-xs text-ice-900/60 dark:text-ice-100/60">Sursa: certificatul Eurovent al combinației RXM35R / FTXM35R (climat mediu, EN 14825). În zilele blânde aparatul merge la putere mică, de aceea eficiența e foarte mare; pe ger merge aproape la maxim. La +7°C și putere maximă (punctul nominal din fișă), COP-ul e 4,04 la 4 kW.</p>
+</div>

@@ -10,6 +10,7 @@ layout: base.njk
     breadcrumb                   [{name, url}] (guides get it from ghiduri.11tydata.js)
     calculator: "btu" | "cost"   loads assets/calc.js; mark the widget's place in
                                  the Markdown with the HTML comment <!--calc-->
+    myths: [{myth, verdict, short, anchor}]  flip cards, placed with <!--myths-->
     related                      [{title, url, text}] "Citește și" cards
     faq                          [{q, a}] questions, with FAQPage data
     articleType: false           no Article structured data (about pages)
@@ -49,12 +50,16 @@ layout: base.njk
     {#- The calculator is rendered here, not inside the Markdown: Markdown
         would break its HTML at the first blank line. The page marks the
         spot with an HTML comment <!--calc--> (see the comment at the top). #}
+    {%- set body = content %}
     {%- if calculator %}
     {%- set calcHtml %}{% include "partials/calc-" + calculator + ".njk" %}{% endset %}
-    {{ content | replace("<!--calc-->", calcHtml) | safe }}
-    {%- else %}
-    {{ content | safe }}
+    {%- set body = body | replace("<!--calc-->", calcHtml) %}
     {%- endif %}
+    {%- if myths %}
+    {%- set mythHtml %}{% include "partials/myth-cards.njk" %}{% endset %}
+    {%- set body = body | replace("<!--myths-->", mythHtml) %}
+    {%- endif %}
+    {{ body | safe }}
   </div>
 
   <aside class="max-w-3xl mx-auto px-5 sm:px-8 mt-14" aria-label="Contact">
