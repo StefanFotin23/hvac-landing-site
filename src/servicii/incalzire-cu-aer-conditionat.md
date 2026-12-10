@@ -19,9 +19,9 @@ related:
   - title: "Aer-aer, aer-apă sau centrală pe gaz?"
     url: "/ghiduri/aer-aer-vs-aer-apa-vs-centrala/"
     text: "Comparația completă: investiție, consum, confort, deranj."
-  - title: "Aer condiționat și panouri fotovoltaice"
-    url: "/ghiduri/aer-conditionat-si-panouri-fotovoltaice/"
-    text: "Cum folosești energia produsă vara pentru căldura de iarnă."
+  - title: "Daikin Perfera 9000 sau 12000 BTU?"
+    url: "/ghiduri/daikin-perfera-9000-sau-12000-btu/"
+    text: "Ce putere dau pe ger și pe care îl alegi."
 faq:
   - q: "Chiar poate un aer condiționat să încălzească o casă iarna?"
     a: "Da, dacă e un aparat inverter de calitate, dimensionat corect. Aparatele moderne încălzesc și la temperaturi negative. De exemplu, la modelele Daikin Perfera de 2,5 și 3,5 kW, fișa tehnică indică puțin peste 2,2 kW căldură livrată la -10°C afară. Pentru o casă întreagă contează câte încăperi trebuie încălzite și cât de bine e izolată."

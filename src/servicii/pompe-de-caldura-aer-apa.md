@@ -18,9 +18,9 @@ related:
   - title: "Aer-aer, aer-apă sau centrală pe gaz?"
     url: "/ghiduri/aer-aer-vs-aer-apa-vs-centrala/"
     text: "Când merită aer-apă și când e mai bun un aer condiționat."
-  - title: "Calculator cost încălzire"
-    url: "/calculator-cost-incalzire/"
-    text: "Estimează costul anual pentru casa ta."
+  - title: "Pompă aer-apă pentru o casă de 120 mp"
+    url: "/ghiduri/pompa-de-caldura-aer-apa-casa-120-mp/"
+    text: "Ce putere îți trebuie și ce verificăm la vizită."
 faq:
   - q: "Merge o pompă de căldură aer-apă cu caloriferele existente?"
     a: "De multe ori da, mai ales dacă locuința e izolată și caloriferele sunt suficient de mari. Pompa e cea mai eficientă la temperaturi joase ale apei (în pardoseală, 30-35°C); cu calorifere obișnuite apa trebuie încălzită mai mult, iar eficiența scade. La vizită verificăm caloriferele și pierderile de căldură ale casei."

@@ -18,9 +18,9 @@ related:
   - title: "Încălzire cu aer condiționat"
     url: "/servicii/incalzire-cu-aer-conditionat/"
     text: "Același aparat te poate încălzi eficient iarna."
-  - title: "Revizia aerului condiționat"
-    url: "/ghiduri/revizie-aer-conditionat/"
-    text: "Ce se face la o revizie și cât de des."
+  - title: "Multisplit sau aparate separate?"
+    url: "/ghiduri/multisplit-sau-aparate-separate/"
+    text: "Eficiență, spațiu pe fațadă și ce se întâmplă la o defecțiune."
 faq:
   - q: "Ce putere de aer condiționat îmi trebuie (9.000, 12.000 sau 18.000 BTU)?"
     a: "Depinde de suprafață, de izolație, de cât soare intră și de câte persoane stau în cameră. Ca orientare, un aparat de 9.000 BTU (aprox. 2,5 kW) se potrivește pentru o cameră de până la 20-25 mp bine izolată. Pentru un calcul rapid folosește calculatorul nostru BTU, iar la vizită confirmăm alegerea."

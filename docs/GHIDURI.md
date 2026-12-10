@@ -7,7 +7,7 @@ Adăugat pe 10 decembrie 2026. Toate folosesc același layout, `src/_includes/la
 | Pagină | Fișier | Ce face |
 |---|---|---|
 | `/ghiduri/` | `src/ghiduri-hub.njk` | Lista ghidurilor (automat) și cele două calculatoare |
-| `/ghiduri/<slug>/` | `src/ghiduri/<slug>.md` | Câte un ghid. 6 la început: SCOP/SEER/COP, consumul pompei de căldură, aer-aer vs aer-apă vs centrală, panouri fotovoltaice, revizie, mituri |
+| `/ghiduri/<slug>/` | `src/ghiduri/<slug>.md` | Câte un ghid. 9 la început: SCOP/SEER/COP, consumul pompei de căldură, aer-aer vs aer-apă vs centrală, panouri fotovoltaice, revizie, mituri, Perfera 9000 sau 12000, multisplit, pompă aer-apă pentru 120 mp |
 | `/servicii/` | `src/servicii-hub.njk` | Paginile de serviciu, grupate pe categoriile din `src/_data/services.js` |
 | `/calculator-btu/` | `src/calculator-btu.md` | Puterea de aer condiționat pentru o cameră |
 | `/calculator-cost-incalzire/` | `src/calculator-cost-incalzire.md` | Costul pe an: aer-aer, aer-apă, gaz, calorifere electrice, cu surplus fotovoltaic |
