@@ -110,12 +110,17 @@
     var area = a.closest('section[id], header, footer, nav');
     var where = a.getAttribute('data-loc') || (area && (area.id || area.tagName.toLowerCase())) || 'page';
     var params = { link_location: where, page_label: document.body.getAttribute('data-page') || '' };
+    // Outside links are classified by their host name (a.hostname), never by
+    // a substring of the whole URL: "evil.example/?facebook.com" must not count.
+    var host = (a.hostname || '').toLowerCase();
+    var onHost = function (domain) { return host === domain || host.slice(-(domain.length + 1)) === '.' + domain; };
     if (href.indexOf('tel:') === 0) track('click_call', params);
-    else if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1) track('click_whatsapp', params);
+    else if (onHost('wa.me') || onHost('api.whatsapp.com')) track('click_whatsapp', params);
     else if (href.indexOf('mailto:') === 0 || href.indexOf('/cdn-cgi/l/email-protection') !== -1) track('click_email', params);
     // 2026-12-10: visits to our other profiles and route requests.
-    else if (href.indexOf('facebook.com') !== -1) track('click_social', Object.assign({ network: 'facebook' }, params));
-    else if (/google\.[a-z.]+\/maps|maps\.google\.|maps\.app\.goo\.gl/.test(href)) track('click_directions', params);
+    else if (onHost('facebook.com')) track('click_social', Object.assign({ network: 'facebook' }, params));
+    else if (onHost('maps.app.goo.gl') || /^maps\.google\.[a-z.]+$/.test(host) ||
+             (/^(www\.)?google\.[a-z.]+$/.test(host) && (a.pathname || '').indexOf('/maps') === 0)) track('click_directions', params);
   });
 
   // First interaction with a lead form (2026-12-10): with generate_lead it
