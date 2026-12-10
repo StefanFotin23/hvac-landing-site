@@ -68,9 +68,12 @@
   // We do not make offers on the page: the visitor sends us what they
   // entered. The form gets a subject and a prefilled message; the phone
   // number is theirs to add (the field gets the focus).
+  // Only the digits of the number are taken from data-wa (site.whatsappHref)
+  // and the address is always built on https://wa.me/, so nothing read from
+  // the page can turn the link into something else (CodeQL xss-through-dom).
   function waHref(box, text) {
-    var base = box.getAttribute('data-wa') || 'https://wa.me/';
-    return base + (base.indexOf('?') === -1 ? '?' : '&') + 'text=' + encodeURIComponent(text);
+    var phone = (box.getAttribute('data-wa') || '').replace(/\D/g, '');
+    return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
   }
   function fillForm(subject, message) {
     var form = document.getElementById('quote-form');
