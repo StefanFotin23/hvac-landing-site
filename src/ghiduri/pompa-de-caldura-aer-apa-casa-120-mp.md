@@ -71,7 +71,7 @@ Pentru 120 mp cu izolație medie, casa are nevoie de aproximativ **14.400 kWh de
 | Pompă aer-apă, pardoseală | ~4,0 | ~3.600 kWh |
 | Pompă aer-apă, calorifere | ~3,0 | ~4.800 kWh |
 
-Pune cifrele tale (inclusiv prețul curentului și eventualul surplus fotovoltaic) în [calculatorul de cost al încălzirii](/calculator-cost-incalzire/).
+Pune cifrele tale (suprafața, izolația, prețurile de pe facturi) în [calculatorul de cost al încălzirii](/calculator-cost-incalzire/).
 
 ## Ce facem la vizită
 

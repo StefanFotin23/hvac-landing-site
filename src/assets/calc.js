@@ -100,10 +100,9 @@
       var demand = num(form, 'demand', 0) || area * cfg.demand[ins];
       var pel = num(form, 'pel', cfg.pel);
       var pgas = num(form, 'pgas', cfg.pgas);
-      var pv = Math.max(0, parseFloat(form.elements.pv.value) || 0);
       var scopAw = form.elements.emitter.value === 'floor' ? cfg.scop.airWaterFloor : cfg.scop.airWaterRadiators;
 
-      function elCost(kwh) { return Math.max(0, kwh - pv) * pel; }
+      function elCost(kwh) { return kwh * pel; }
       var rows = {
         aa: { kwh: demand / cfg.scop.airAir, cost: elCost(demand / cfg.scop.airAir), unit: 'curent' },
         aw: { kwh: demand / scopAw, cost: elCost(demand / scopAw), unit: 'curent' },
@@ -127,7 +126,7 @@
       out('advice').textContent = 'Cel mai ieftin la aceste prețuri: ' + names[best] + '. ' +
         (saveVsGas > 0
           ? 'Față de centrala pe gaz, aer-aer economisește aproximativ ' + fmt(Math.round(saveVsGas / 10) * 10) + ' lei pe an.'
-          : 'La prețul plafonat al gazului, centrala iese mai ieftin la consum; diferența se schimbă dacă ai panouri fotovoltaice sau dacă prețul gazului crește.') +
+          : 'La prețul plafonat al gazului, centrala iese mai ieftin la consum; diferența se schimbă dacă prețul gazului crește sau dacă folosești curent de la panouri fotovoltaice.') +
         ' Investiția și întreținerea nu sunt incluse.';
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); });

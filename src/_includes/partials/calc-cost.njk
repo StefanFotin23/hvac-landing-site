@@ -42,11 +42,6 @@
         <option value="radiators" selected>Calorifere</option>
       </select>
     </label>
-    <label class="block">
-      <span class="text-sm font-semibold text-ice-900 dark:text-ice-200">Surplus fotovoltaic compensat iarna (kWh/an)</span>
-      <input name="pv" type="number" inputmode="numeric" min="0" max="50000" step="100" value="0" class="calc-input mt-1.5">
-      <span class="mt-1 block text-xs text-ice-900/60 dark:text-ice-100/60">Doar dacă ai panouri: energia trimisă în rețea vara, pe care o folosești iarna.</span>
-    </label>
   </form>
 
   <div class="calc-result mt-8 rounded-2xl bg-ice-950 text-white p-6" aria-live="polite">
@@ -77,7 +72,7 @@
       <li>Necesar de căldură estimat: {{ energyPrices.demandPerM2.good }} / {{ energyPrices.demandPerM2.medium }} / {{ energyPrices.demandPerM2.poor }} kWh pe mp pe an, pentru izolație bună / medie / slabă.</li>
       <li>Eficiență medie pe sezon (SCOP real, puțin sub cel din fișele tehnice): aer-aer {{ energyPrices.scop.airAir }}; aer-apă {{ energyPrices.scop.airWaterFloor }} în pardoseală și {{ energyPrices.scop.airWaterRadiators }} cu calorifere; centrală pe gaz cu randament {{ energyPrices.gasBoilerEfficiency * 100 }}%; încălzire electrică directă 100%.</li>
       <li>Prețuri implicite: curent {{ energyPrices.electricity }} lei/kWh, gaz {{ energyPrices.gas }} lei/kWh ({{ energyPrices.note }}). Pune prețurile de pe factura ta pentru un rezultat exact.</li>
-      <li>Nu include investiția, abonamentele, revizia centralei (ISCIR) sau întreținerea. Surplusul fotovoltaic se scade doar din curentul folosit la încălzire, conform compensării cantitative pentru prosumatori.</li>
+      <li>Nu include investiția, abonamentele, revizia centralei (ISCIR) sau întreținerea. Fără panouri fotovoltaice: din 2026 compensarea se face lună de lună, așa că efectul lor depinde de luna în care consumi (vezi ghidul despre panouri).</li>
     </ul>
   </details>
 </div>

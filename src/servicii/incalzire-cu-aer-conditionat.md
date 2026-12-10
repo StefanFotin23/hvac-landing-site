@@ -32,7 +32,7 @@ faq:
   - q: "E mai bună o unitate de perete sau o consolă?"
     a: "Pentru încălzire, consola (montată jos, ca un calorifer) are avantajul că suflă aerul cald de jos, unde stați. Unitatea de perete e mai bună când accentul cade pe răcirea de vară. Vă recomandăm la vizită, după cameră."
   - q: "Merge cu panourile fotovoltaice?"
-    a: "Foarte bine, pentru că folosește doar curent. Ce produc panourile vara acoperă răcirea, iar surplusul trimis în rețea se poate compensa iarna, după regulile pentru prosumatori. Detalii în ghidul despre aer condiționat și panouri fotovoltaice."
+    a: "Da, pentru că folosește doar curent. Vara, panourile acoperă răcirea; toamna și primăvara, o bună parte din încălzire. Iarna, cea mai mare parte a curentului vine din rețea, iar din 2026 surplusul de vară nu se mai mută în iarnă: se plătește în bani. Detalii și un exemplu în ghidul despre aer condiționat și panouri fotovoltaice."
   - q: "Pot renunța complet la centrala pe gaz?"
     a: "Depinde de casă. Într-un apartament sau o casă mică, bine izolată, unul sau două aparate pot acoperi tot. Într-o casă mare, cu multe camere, aer-aer poate prelua mare parte din încălzire, iar centrala rămâne pentru apa caldă sau pentru zilele foarte reci. Vă spunem sincer la vizită ce se potrivește."
 ---

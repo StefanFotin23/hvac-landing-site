@@ -70,4 +70,4 @@ Consumul nu e egal în fiecare lună. Cea mai mare parte se strânge în **decem
 - **Curbă climatică** reglată corect: pompa încălzește apa doar cât trebuie, după temperatura de afară.
 - **Nu o opri complet** când pleci pentru câteva ore; scade temperatura cu 2-3 grade.
 - **Filtre curate și revizie anuală**: un schimbător de căldură murdar înseamnă consum mai mare.
-- **Panouri fotovoltaice**: curentul produs vara poate acoperi o bună parte din încălzirea de iarnă. Vezi [ghidul despre panouri fotovoltaice](/ghiduri/aer-conditionat-si-panouri-fotovoltaice/).
+- **Panouri fotovoltaice**: acoperă o bună parte din consum toamna și primăvara; în lunile cele mai reci, mai puțin. Vezi [ghidul despre panouri fotovoltaice](/ghiduri/aer-conditionat-si-panouri-fotovoltaice/).
