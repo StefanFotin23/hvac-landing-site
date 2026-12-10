@@ -29,18 +29,11 @@
 #}
 <section id="acoperire" class="py-20 sm:py-28 bg-white dark:bg-ice-950 scroll-mt-32">
   <div class="max-w-7xl mx-auto px-5 sm:px-8">
-    {# Visible heading + one line of text (2026-12-10): the section had only
-       the map image (an untitled section for the HTML validator) and the
-       place names were readable only in the picture. #}
-    <div class="max-w-2xl mx-auto text-center reveal">
-      <span class="text-ice-700 dark:text-ice-300 font-semibold uppercase tracking-wider text-sm">Zonă de acoperire</span>
-      <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-ice-950 dark:text-ice-50">Unde lucrăm</h2>
-      <p class="mt-4 text-ice-900/70 dark:text-ice-100/70 text-lg">
-        Sediul nostru e în Brăila. Montăm și facem service în tot județul și în zona apropiată
-        ({{ site.areaServed.slice(1, 7) | join(", ") }}). Pentru proiecte mai mari mergem și mai departe, la cerere.
-      </p>
-    </div>
-    <div class="reveal max-w-4xl mx-auto mt-10">
+    {# Heading for screen readers and the HTML outline only (2026-12-10):
+       the owner wants just the map here, no visible heading or text (see
+       the note above), so the h2 is sr-only. #}
+    <h2 class="sr-only">Unde lucrăm: zona de acoperire</h2>
+    <div class="reveal max-w-4xl mx-auto">
       <img src="/assets/coverage-map.svg"
            alt="Harta zonei de acoperire Caloric: Brăila (sediu), zonă apropiată — Galați, Vrancea, Buzău, Vaslui, Ialomița, Tulcea, Ilfov, București, Călărași, Constanța — și zonă extinsă — Iași, Brașov, Argeș, Bacău, Dâmbovița, Prahova, Covasna, Neamț, Giurgiu."
            class="w-full h-auto drop-shadow-xl" width="960" height="600" loading="lazy" decoding="async">
