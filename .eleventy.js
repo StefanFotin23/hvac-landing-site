@@ -147,6 +147,11 @@ module.exports = function (eleventyConfig) {
           const bits = b.readUInt32LE(21);
           size = { w: (bits & 0x3fff) + 1, h: ((bits >> 14) & 0x3fff) + 1 };
         } else if (chunk === "VP8X") size = { w: b.readUIntLE(24, 3) + 1, h: b.readUIntLE(27, 3) + 1 };
+      } else if (b.slice(4, 8).toString() === "ftyp" && /avif|avis/.test(b.slice(8, 32).toString())) {
+        // AVIF: the image size is in the "ispe" box (type, version/flags,
+        // then width and height as 32-bit numbers).
+        const ispe = b.indexOf("ispe");
+        if (ispe > 0) size = { w: b.readUInt32BE(ispe + 8), h: b.readUInt32BE(ispe + 12) };
       } else {
         const text = b.slice(0, 2048).toString("utf8");
         const svg = text.match(/<svg\b[^>]*>/);
@@ -181,6 +186,7 @@ module.exports = function (eleventyConfig) {
   // here carries data-auto, styled display:contents (input.css), so the
   // <img> keeps laying out exactly as before, as if it were not wrapped.
   const siblingCache = new Map();
+  const SMALL_WIDTH = 800;
   function imageSiblings(src) {
     const local = String(src || "").split(/[?#]/)[0];
     if (!/^\/assets\/[^/]+\.(jpe?g|png)$/i.test(local)) return {};
@@ -192,7 +198,17 @@ module.exports = function (eleventyConfig) {
           fs.accessSync(path.join(__dirname, "src", url));
           found[ext] = url;
         } catch (e) {
-          // no sibling in this format
+          continue; // no sibling in this format
+        }
+        // A narrower copy for phones (scripts/optimize_images.py, "-800"):
+        // offered together with the full one, the browser picks by width.
+        const small = url.replace(/\.(avif|webp)$/, `-${SMALL_WIDTH}.$1`);
+        const full = readImageSize(path.join(__dirname, "src", url));
+        try {
+          fs.accessSync(path.join(__dirname, "src", small));
+          if (full && full.w > SMALL_WIDTH) found[ext + "Set"] = `${small} ${SMALL_WIDTH}w, ${url} ${full.w}w`;
+        } catch (e) {
+          // no narrow copy
         }
       }
       siblingCache.set(local, found);
@@ -202,20 +218,27 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addTransform("picture-sources", function (content) {
     const outputPath = (this.page && this.page.outputPath) || arguments[1] || "";
     if (!String(outputPath).endsWith(".html")) return content;
-    const source = (url, ext) => `<source srcset="${url}" type="image/${ext}">`;
+    // With a narrow copy, the <source> lists both widths and "sizes" says
+    // how wide the image is shown: the <img>'s own sizes="..." if it has
+    // one, otherwise the full screen width (never too small; on a phone
+    // that means the 800 px copy, on a desktop the full one).
+    const source = (sib, ext, sizes) => sib[ext + "Set"]
+      ? `<source srcset="${sib[ext + "Set"]}" sizes="${sizes}" type="image/${ext}">`
+      : `<source srcset="${sib[ext]}" type="image/${ext}">`;
     return content.replace(/<picture\b[^>]*>[\s\S]*?<\/picture>|<img\b[^>]*>/g, (block) => {
       const src = (block.match(/<img\b[^>]*?\ssrc="([^"]+)"/) || [])[1];
       const sib = imageSiblings(src);
+      const sizes = (block.match(/<img\b[^>]*?\ssizes="([^"]+)"/) || [])[1] || "100vw";
       if (!block.startsWith("<picture")) {
         if (!sib.avif && !sib.webp) return block;
-        return "<picture data-auto>" + (sib.avif ? source(sib.avif, "avif") : "") +
-          (sib.webp ? source(sib.webp, "webp") : "") + block + "</picture>";
+        return "<picture data-auto>" + (sib.avif ? source(sib, "avif", sizes) : "") +
+          (sib.webp ? source(sib, "webp", sizes) : "") + block + "</picture>";
       }
       // Existing <picture>: add only the formats it lacks. AVIF goes first,
       // right after <picture>; WebP goes just before the <img>.
       let out = block;
-      if (sib.avif && !/type="image\/avif"/.test(out)) out = out.replace(/^<picture\b[^>]*>/, (open) => open + source(sib.avif, "avif"));
-      if (sib.webp && !/type="image\/webp"/.test(out)) out = out.replace(/<img\b/, (img) => source(sib.webp, "webp") + img);
+      if (sib.avif && !/type="image\/avif"/.test(out)) out = out.replace(/^<picture\b[^>]*>/, (open) => open + source(sib, "avif", sizes));
+      if (sib.webp && !/type="image\/webp"/.test(out)) out = out.replace(/<img\b/, (img) => source(sib, "webp", sizes) + img);
       return out;
     });
   });

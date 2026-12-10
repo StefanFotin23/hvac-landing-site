@@ -27,6 +27,11 @@ browser would otherwise get; otherwise no file is written, so nothing
 changes for that image. Hero images (made separately, with mobile crops)
 and icons are left alone.
 
+Phones (2026-12-11): an image wider than 800 px also gets an 800 px copy
+of each sibling (photo-800.avif, photo-800.webp). The build offers both
+widths in the <source srcset>, so a phone (about 360-430 CSS px at 2x)
+downloads the 800 px one and a desktop the full one.
+
 Needs Pillow 11.3 or newer (AVIF support built in).
 """
 import io
@@ -40,6 +45,7 @@ SKIP_PREFIXES = ("hero-", "icon-", "favicon", "apple-touch-icon", "og-image")
 MAX_WIDTH = 1200          # cards show at most ~400 CSS px; 3x screens need ~1200
 AVIF_QUALITY = 50         # visually identical to the JPG at card and modal sizes
 MIN_SAVING = 0.10
+SMALL_WIDTH = 800         # phones: ~400 CSS px at 2x; must match .eleventy.js
 
 
 def encode_avif(im):
@@ -59,6 +65,35 @@ def encode_webp(im):
         im.save(buf, "WEBP", **kw)
         out.append(buf.getvalue())
     return min(out, key=len)
+
+
+def encode_small(im, fmt):
+    """The SMALL_WIDTH copy of a sibling, in the same format."""
+    rgba = fmt == "WEBP" and has_alpha(im)
+    im = im.convert("RGBA" if rgba else "RGB")
+    im = im.resize((SMALL_WIDTH, round(im.height * SMALL_WIDTH / im.width)), Image.LANCZOS)
+    buf = io.BytesIO()
+    if fmt == "AVIF":
+        im.save(buf, "AVIF", quality=AVIF_QUALITY, speed=4)
+    else:
+        im.save(buf, "WEBP", quality=82, method=6)
+    return buf.getvalue()
+
+
+def write_small_copies(src, im):
+    if im.width <= SMALL_WIDTH * 1.15:
+        return
+    for ext, fmt in ((".avif", "AVIF"), (".webp", "WEBP")):
+        full = src.with_suffix(ext)
+        small = src.with_name(src.stem + f"-{SMALL_WIDTH}" + ext)
+        if not full.exists() or small.exists():
+            continue
+        data = encode_small(im, fmt)
+        if len(data) >= full.stat().st_size * (1 - MIN_SAVING):
+            print(f"skip  {small.name}: not 10% under {full.name}")
+            continue
+        small.write_bytes(data)
+        print(f"wrote {small.name}: {len(data)//1024} KB ({full.name}: {full.stat().st_size//1024} KB)")
 
 
 def has_alpha(im):
@@ -83,7 +118,8 @@ def plan(src):
 
 def main():
     for src in sorted(ASSETS.glob("*")):
-        if src.suffix.lower() not in (".jpg", ".jpeg", ".png") or src.name.startswith(SKIP_PREFIXES):
+        if (src.suffix.lower() not in (".jpg", ".jpeg", ".png") or src.name.startswith(SKIP_PREFIXES)
+                or src.stem.endswith(f"-{SMALL_WIDTH}")):
             continue
         im = Image.open(src)
         im.load()
@@ -104,6 +140,7 @@ def main():
             out.write_bytes(data)
             print(f"wrote {out.name}: {len(data)//1024} KB (was {best//1024} KB)")
             best = len(data)
+        write_small_copies(src, im)
     return 0
 
 
