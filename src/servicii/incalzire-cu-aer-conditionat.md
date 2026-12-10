@@ -35,6 +35,7 @@ faq:
     a: "Da, pentru că folosește doar curent. Vara, panourile acoperă răcirea; toamna și primăvara, o bună parte din încălzire. Iarna, cea mai mare parte a curentului vine din rețea, iar din 2026 surplusul de vară nu se mai mută în iarnă: se plătește în bani. Detalii și un exemplu în ghidul despre aer condiționat și panouri fotovoltaice."
   - q: "Pot renunța complet la centrala pe gaz?"
     a: "Depinde de casă. Într-un apartament sau o casă mică, bine izolată, unul sau două aparate pot acoperi tot. Într-o casă mare, cu multe camere, aer-aer poate prelua mare parte din încălzire, iar centrala rămâne pentru apa caldă sau pentru zilele foarte reci. Vă spunem sincer la vizită ce se potrivește."
+calculator: "cost"
 ---
 
 Mulți oameni caută o **pompă de căldură** și se gândesc doar la cea **aer-apă**, cu calorifere sau încălzire în pardoseală. Există însă o variantă mai simplă, pe care o aveți poate deja pe perete: **aerul condiționat inverter este o pompă de căldură aer-aer**. Ia căldură din aerul de afară, chiar iarna, și o duce în casă, direct în aer.
@@ -55,6 +56,12 @@ Vă spunem și partea mai puțin plăcută, ca să alegeți corect:
 - **Căldura vine prin aer**, nu prin pereți sau pardoseală. Unora le place mai mult căldura „de calorifer”; o consolă montată jos se apropie de ea.
 - **Pe frig mare, puterea scade.** Un aparat dimensionat la limită poate să nu mai facă față singur în cele mai reci zile. De aceea dimensionăm cu rezervă pentru iarnă, nu doar pentru vară.
 - **Fiecare unitate încălzește în primul rând camera ei.** Pentru o casă cu multe încăperi se folosesc mai multe unități sau un sistem multi-split.
+
+## Cât costă pe an și cât acoperă panourile
+
+Calculul rulează doar în browserul tău. Poți trimite rezultatul pe WhatsApp sau prin formular, ca să pornim oferta de la cifrele tale.
+
+<!--calc-->
 
 ## Aer-aer, aer-apă sau centrală pe gaz?
 

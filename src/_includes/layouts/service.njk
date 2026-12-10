@@ -58,7 +58,12 @@ layout: base.njk
 <!-- CONTENT (the Markdown body: what we do, for whom, where, how fast) -->
 <section class="py-16 sm:py-20 bg-white dark:bg-ice-950">
   <div class="max-w-3xl mx-auto px-5 sm:px-8 service-prose">
+    {%- if calculator %}
+    {%- set calcHtml %}{% include "partials/calc-" + calculator + ".njk" %}{% endset %}
+    {{ content | replace("<!--calc-->", calcHtml) | safe }}
+    {%- else %}
     {{ content | safe }}
+    {%- endif %}
   </div>
 </section>
 

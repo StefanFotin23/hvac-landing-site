@@ -1,0 +1,23 @@
+{#
+  "Send this" row under a calculator (2026-12-10, cycle 3). We do not send
+  offers from the page: the visitor sends us the numbers, on WhatsApp or
+  through the contact form, prefilled with a subject and their inputs; the
+  form then asks for their phone number. calc.js fills in the WhatsApp text
+  and the form on click; without JavaScript the links still open WhatsApp
+  and the form, empty. `share` (set by the including partial) adds the
+  "copy link" button that reopens the calculator with the same values.
+#}
+<div class="mt-6 flex flex-wrap items-center gap-3" data-actions>
+  {% if share %}
+  <button type="button" data-act="link" class="inline-flex items-center gap-2 rounded-xl border border-ice-200 dark:border-ice-700 bg-white dark:bg-ice-900 px-4 py-2.5 text-sm font-semibold text-ice-950 dark:text-ice-50 hover:border-ice-400 transition-colors">
+    {% icon "paper-plane", "text-ice-600" %} Copiază linkul cu rezultatul
+  </button>
+  {% endif %}
+  <a data-act="wa" href="{{ site.whatsappHref }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-ice-950 hover:brightness-95 transition">
+    {% icon "whatsapp" %} Trimite-ne pe WhatsApp
+  </a>
+  <a data-act="form" href="#contact" class="inline-flex items-center gap-2 rounded-xl bg-ember-500 px-4 py-2.5 text-sm font-semibold text-ice-950 hover:bg-ember-600 transition-colors">
+    {% icon "envelope" %} Cere ofertă prin formular
+  </a>
+  <span class="text-sm text-ice-700 dark:text-ice-300" data-out="copied" aria-live="polite"></span>
+</div>

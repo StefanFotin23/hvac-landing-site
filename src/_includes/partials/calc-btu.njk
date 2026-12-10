@@ -1,11 +1,13 @@
 {#
-  BTU calculator (2026-12-10). Markup only; the maths is in
-  src/assets/calc.js (loaded on pages with `calculator` in front matter).
-  Without JavaScript the form still shows the rule of thumb in the note.
+  Room power calculator (2026-12-10; kW first since cycle 3, BTU in
+  brackets, as asked). Markup only; the maths is roomPower() in
+  src/assets/energy-model.js, wired up in src/assets/calc.js (loaded on
+  pages with `calculator` in front matter). Without JavaScript the note
+  still gives the rule of thumb.
 #}
-<div class="calc not-prose my-10 rounded-3xl border border-ice-100 dark:border-ice-800 bg-gradient-to-br from-ice-50 to-white dark:from-ice-900 dark:to-ice-950 p-6 sm:p-8 shadow-sm" data-calc="btu">
-  <h2 class="text-2xl font-extrabold text-ice-950 dark:text-ice-50 flex items-center gap-3">{% icon "snowflake", "text-ice-600" %} Calculator BTU</h2>
-  <p class="mt-2 text-sm text-ice-900/70 dark:text-ice-100/70">Ce putere de aer condiționat îți trebuie pentru o cameră. Completează și vezi rezultatul pe loc.</p>
+<div class="calc not-prose my-10 rounded-3xl border border-ice-100 dark:border-ice-800 bg-gradient-to-br from-ice-50 to-white dark:from-ice-900 dark:to-ice-950 p-6 sm:p-8 shadow-sm" data-calc="btu" data-wa="{{ site.whatsappHref }}" data-subject="Cerere ofertă - Calculator putere aer condiționat">
+  <h2 class="text-2xl font-extrabold text-ice-950 dark:text-ice-50 flex items-center gap-3">{% icon "snowflake", "text-ice-600" %} Ce putere îți trebuie</h2>
+  <p class="mt-2 text-sm text-ice-900/70 dark:text-ice-100/70">Puterea orientativă a unui aer condiționat pentru o cameră, în kW (și în BTU, cum apare în magazine). Completează și vezi rezultatul pe loc.</p>
 
   <form class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5" novalidate>
     <label class="block">
@@ -53,14 +55,16 @@
   </form>
 
   <div class="calc-result mt-8 rounded-2xl bg-ice-950 text-white p-6" aria-live="polite">
-    <p class="text-sm uppercase tracking-wider text-ice-300 font-semibold">Recomandare</p>
-    <p class="mt-2 text-4xl sm:text-5xl font-extrabold"><span data-out="btu">9.000</span> <span class="text-2xl font-bold text-ice-300">BTU</span></p>
+    <p class="text-sm uppercase tracking-wider text-ice-300 font-semibold">Putere orientativă</p>
+    <p class="mt-2 text-4xl sm:text-5xl font-extrabold"><span data-out="kw">2,5</span> <span class="text-2xl font-bold text-ice-300">kW</span></p>
+    <p class="mt-1 text-ice-100/80"><span data-out="btu">aproximativ 9.000 BTU</span></p>
     <p class="mt-1 text-ice-100/80" data-out="detail">Necesar estimat: aproximativ 2,4 kW.</p>
     <div class="mt-5 h-3 rounded-full bg-white/10 overflow-hidden" aria-hidden="true"><div class="calc-bar h-full rounded-full bg-gradient-to-r from-ice-400 to-ember-500" style="width:30%"></div></div>
-    <div class="mt-2 flex justify-between text-xs text-ice-100/60" aria-hidden="true"><span>9.000</span><span>12.000</span><span>18.000</span><span>24.000</span></div>
+    <div class="mt-2 flex justify-between text-xs text-ice-100/60" aria-hidden="true"><span>2,5 kW</span><span>3,5 kW</span><span>5 kW</span><span>7 kW</span></div>
     <p class="mt-5 text-sm text-ice-100/80" data-out="advice"></p>
   </div>
   <p class="mt-4 text-xs text-ice-900/60 dark:text-ice-100/60">
-    Estimare orientativă, după regulile folosite la dimensionarea uzuală (în medie 90-130 W pe mp la 2,6 m înălțime). Puterea exactă o stabilim la vizită, după ce vedem camera.
+    Estimare orientativă, după regulile folosite la dimensionarea uzuală (în medie 90-130 W pe mp la 2,6 m înălțime). Puterea exactă o stabilim la vizită, după ce vedem camera. 1 kW ≈ 3.412 BTU/h; aparatele de 2,5 / 3,5 / 5 / 7 kW se vând ca 9.000 / 12.000 / 18.000 / 24.000 BTU.
   </p>
+  {% set share = false %}{% include "partials/calc-actions.njk" %}
 </div>

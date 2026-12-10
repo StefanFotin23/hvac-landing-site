@@ -1,12 +1,12 @@
 ---
 layout: layouts/page.njk
-title: "Calculator cost încălzire: aer condiționat, pompă, gaz | Caloric"
-description: "Compară costul anual al încălzirii: aer condiționat, pompă de căldură aer-apă, centrală pe gaz sau calorifere electrice, cu prețurile tale."
-h1: "Cât te costă încălzirea pe an?"
+title: "Calculator cost încălzire și panouri, lună de lună | Caloric"
+description: "Costul anual al încălzirii cu aer condiționat, pompă aer-apă, gaz sau curent și, lună de lună, cât vine de la panourile fotovoltaice și cât din rețea."
+h1: "Cât te costă încălzirea și de unde vine curentul?"
 ogTitle: "Calculator: cât te costă încălzirea pe an?"
 ogKicker: "Calculator gratuit"
 kicker: "Calculator gratuit"
-lead: "Aceeași căldură, produsă în patru feluri: aer condiționat inverter, pompă de căldură aer-apă, centrală pe gaz și calorifere electrice. Pune prețurile de pe facturile tale și vezi diferența pe an."
+lead: "Aceeași căldură, produsă în patru feluri, plus graficul lună de lună: cât consumi vara și iarna, cât acoperă panourile și cât cumperi din rețea. Pune prețurile de pe facturi; poți trimite rezultatul ca link."
 permalink: "calculator-cost-incalzire/index.html"
 pageLabel: "Calculator cost încălzire"
 navActive: ""

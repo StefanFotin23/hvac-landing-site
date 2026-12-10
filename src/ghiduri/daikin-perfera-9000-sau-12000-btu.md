@@ -8,7 +8,7 @@ lead: "Cele două modele au aceeași eficiență pe hârtie. Diferența dintre e
 updated: "2026-12-10"
 order: 7
 related:
-  - title: "Calculator BTU"
+  - title: "Calculator putere (kW și BTU)"
     url: "/calculator-btu/"
     text: "Puterea potrivită pentru camera ta, în 30 de secunde."
   - title: "Încălzire cu aer condiționat (Perfera)"

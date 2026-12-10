@@ -28,6 +28,9 @@ faq:
     a: "Da, dar socoteala se schimbă: contează cât curent folosești chiar în lunile în care produci. Pompa de căldură consumă mult toamna și primăvara, când panourile produc bine, iar vara aerul condiționat răcește exact în orele cu soare. O baterie mărește partea folosită direct."
   - q: "Montați și panouri fotovoltaice?"
     a: "Nu montăm noi panouri, dar lucrăm cu parteneri pe care vi-i putem recomanda. Noi alegem și montăm aparatul potrivit și vă spunem cât curent consumă pe lună, ca instalația fotovoltaică să fie dimensionată corect."
+calculator: "cost"
+calcDefaults:
+  kwp: 5
 ---
 
 ## Ce s-a schimbat în 2026
@@ -60,6 +63,12 @@ Ce se vede:
 - **Vara**: răcirea și consumul casei sunt acoperite complet, iar restul devine surplus, plătit la prețul PZU.
 
 Costul încălzirii, la 1,30 lei/kWh (din care 0,80 lei energie activă) și un preț PZU de 0,40 lei/kWh: **~3.700 lei pe an fără panouri, ~3.000 lei cu panouri**. Surplusul de vară mai aduce separat aproximativ 1.300 de lei, care scad factura totală, dar nu acoperă încălzirea kWh cu kWh. Toate valorile sunt orientative.
+
+## Fă calculul pentru casa ta
+
+Calculatorul de mai jos pornește cu panouri de 5 kWp; schimbă suprafața, izolația, puterea panourilor și prețurile de pe factură. Graficul arată, lună de lună, cât vine din panouri, cât se compensează și cât cumperi din rețea.
+
+<!--calc-->
 
 ## De ce aerul condiționat rămâne un partener bun pentru panouri
 
