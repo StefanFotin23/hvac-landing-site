@@ -28,7 +28,7 @@ faq:
 
 ## Pe scurt
 
-| | Multisplit | Aparate separate (mono-split) |
+| Ce compari | Multisplit | Aparate separate (mono-split) |
 |---|---|---|
 | Unități exterioare | una pentru 2-5 camere | câte una pentru fiecare cameră |
 | Spațiu pe fațadă sau balcon | puțin | mai mult |

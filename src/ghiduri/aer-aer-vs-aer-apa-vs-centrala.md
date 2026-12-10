@@ -37,7 +37,7 @@ faq:
 
 ## Comparația, punct cu punct
 
-| | Aer-aer | Aer-apă | Centrală pe gaz |
+| Ce compari | Aer-aer | Aer-apă | Centrală pe gaz |
 |---|---|---|---|
 | Investiție | mică | mare | medie (mai mare fără racord la gaz) |
 | Lucrări | o gaură în perete pentru fiecare unitate | unitate exterioară, hidrobox, boiler, legătură la instalație; pardoseală = șapă nouă | racord la gaz, coș de fum, instalație |

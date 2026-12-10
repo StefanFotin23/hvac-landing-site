@@ -16,7 +16,7 @@ Deploy-ul (`deploy.yml`) rămâne separat: verificările se uită la PR înainte
 
 ## 2. Pragurile pe PR (build local, „lab”)
 
-Lighthouse rulează de 3 ori pe fiecare pagină (mobil, rețea simulată 4G lent) pe serverul din CI. Pragul se aplică pe **mediana** celor 3 rulări. Valorile sunt în [`lighthouserc.json`](../lighthouserc.json). Paginile testate sunt listate explicit acolo (`ci.collect.url`, 32 de pagini la 10 dec 2026, deci jobul durează mai mult); `check_site.py` dă eroare dacă o pagină indexabilă nouă lipsește din listă.
+Lighthouse rulează de 3 ori pe fiecare pagină (mobil, rețea simulată 4G lent) pe serverul din CI. Pragul se aplică pe **mediana** celor 3 rulări. Valorile sunt în [`lighthouserc.json`](../lighthouserc.json). Paginile testate sunt listate explicit acolo (`ci.collect.url`, 34 de pagini la 10 dec 2026, deci jobul durează mai mult); `check_site.py` dă eroare dacă o pagină indexabilă nouă lipsește din listă.
 
 | Metrică | Prag (eroare) | Valoare la 9 dec 2026, cea mai slabă pagină (înainte → după imaginile hero pentru mobil) |
 |---|---|---|
@@ -31,6 +31,8 @@ Lighthouse rulează de 3 ori pe fiecare pagină (mobil, rețea simulată 4G lent
 | Speed Index | ≤ 2,5 s | 0,91 s |
 | Greutate totală pagină | ≤ 500 KB | 497 KB → 450 KB |
 | JS / CSS / fonturi / HTML | ≤ 20 / 15 / 60 / 25 KB | 10 / 7 / 52 / 15 KB |
+
+JS-ul se măsoară comprimat, cum îl primește vizitatorul. Paginile cu calculator au cel mai mult (~16 KB); build-ul scoate comentariile din scripturi (`eleventy.after` în `.eleventy.js`), altfel ar trece de 20 KB.
 
 Pe build-ul local, LCP-ul e mai mare decât în producție: serverul din CI nu are CDN, iar mașinile GitHub variază de la o rulare la alta. De aceea pragul de LCP e 3,0 s aici și 2,5 s în producție.
 

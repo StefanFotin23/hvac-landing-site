@@ -44,7 +44,7 @@ Panourile produc aproape dublu față de cât consumă casa. Totuși, peste un s
 
 ## Iarna față de vară: ianuarie și august
 
-| | Ianuarie | August |
+| Casa din exemplu | Ianuarie | August |
 |---|---|---|
 | Produs de panouri | 391 kWh | 2.125 kWh |
 | Consumat de casă | 1.254 kWh | 1.013 kWh |

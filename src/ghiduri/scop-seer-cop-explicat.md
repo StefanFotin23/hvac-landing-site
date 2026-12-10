@@ -73,7 +73,7 @@ De aceea, când un aer condiționat sau o pompă de căldură e **încălzirea p
 
 ## Aer condiționat normal, aer-aer de top și aer-apă: ce compari
 
-| | Aparat inverter obișnuit | Aer-aer de top (ex. Perfera) | Pompă aer-apă |
+| Ce compari | Aparat inverter obișnuit | Aer-aer de top (ex. Perfera) | Pompă aer-apă |
 |---|---|---|---|
 | Ce încălzește | aerul din cameră | aerul din cameră | apa din calorifere sau pardoseală |
 | SCOP tipic (climat mediu) | în jur de 4 (A+) | 5,1 (A+++) | mai mare la 35°C (pardoseală), mai mic la 55°C (calorifere) |

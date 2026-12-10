@@ -45,7 +45,7 @@ Un sistem de ventilație cu recuperare **scoate aerul viciat** (din baie, bucăt
 
 ## Descentralizat sau centralizat
 
-| | Unități de perete (descentralizate) | Sistem centralizat |
+| Ce compari | Unități de perete (descentralizate) | Sistem centralizat |
 |---|---|---|
 | Montaj | câte o gaură în perete pentru fiecare cameră | unitate centrală + tubulatură prin tavan sau pardoseală |
 | Potrivit pentru | case și apartamente deja locuite | construcție nouă sau renovare completă |

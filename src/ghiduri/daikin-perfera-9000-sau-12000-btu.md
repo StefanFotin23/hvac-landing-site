@@ -34,7 +34,7 @@ faq:
 
 ## Cifrele din fișa tehnică
 
-| | Perfera 9000 BTU (FTXM25R) | Perfera 12000 BTU (FTXM35R) | Perfera 18000 BTU (FTXM50R) |
+| Ce compari | Perfera 9000 BTU (FTXM25R) | Perfera 12000 BTU (FTXM35R) | Perfera 18000 BTU (FTXM50R) |
 |---|---|---|---|
 | Putere de răcire (sarcina de proiectare) | 2,5 kW | 3,4 kW | 5,0 kW |
 | SEER / clasă la răcire | 8,65 / A+++ | 8,65 / A+++ | 7,41 / A++ |
