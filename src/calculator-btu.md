@@ -9,7 +9,7 @@ kicker: "Calculator gratuit"
 lead: "Răspunde la câteva întrebări despre cameră și vezi puterea orientativă în kW, cu echivalentul în BTU, cum apare în magazine. Puterea exactă o stabilim la vizită."
 permalink: "calculator-btu/index.html"
 pageLabel: "Calculator putere"
-navActive: ""
+navActive: "simulatoare"
 isHome: false
 calculator: "btu"
 updated: "2026-12-10"
@@ -17,6 +17,8 @@ formSubject: "Cerere ofertă nouă - Caloric (Calculator putere)"
 breadcrumb:
   - name: "Acasă"
     url: "/"
+  - name: "Simulatoare"
+    url: "/simulatoare/"
   - name: "Calculator putere (kW și BTU)"
     url: "/calculator-btu/"
 related:

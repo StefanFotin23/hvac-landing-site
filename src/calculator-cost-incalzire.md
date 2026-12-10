@@ -1,15 +1,15 @@
 ---
 layout: layouts/page.njk
-title: "Calculator cost încălzire și panouri, lună de lună | Caloric"
-description: "Costul anual al încălzirii cu aer condiționat, pompă aer-apă, gaz sau curent și, lună de lună, cât vine de la panourile fotovoltaice și cât din rețea."
-h1: "Cât te costă încălzirea și de unde vine curentul?"
+title: "Calculator cost încălzire: aer condiționat, pompă, gaz | Caloric"
+description: "Compară costul anual al încălzirii: aer condiționat, pompă de căldură aer-apă, centrală pe gaz sau calorifere electrice, cu prețurile tale."
+h1: "Cât te costă încălzirea pe an?"
 ogTitle: "Calculator: cât te costă încălzirea pe an?"
 ogKicker: "Calculator gratuit"
 kicker: "Calculator gratuit"
-lead: "Aceeași căldură, produsă în patru feluri, plus graficul lună de lună: cât consumi vara și iarna, cât acoperă panourile și cât cumperi din rețea. Pune prețurile de pe facturi; poți trimite rezultatul ca link."
+lead: "Aceeași căldură, produsă în patru feluri: aer condiționat inverter, pompă de căldură aer-apă, centrală pe gaz și calorifere electrice. Pune prețurile de pe facturile tale; poți trimite rezultatul ca link."
 permalink: "calculator-cost-incalzire/index.html"
 pageLabel: "Calculator cost încălzire"
-navActive: ""
+navActive: "simulatoare"
 isHome: false
 calculator: "cost"
 updated: "2026-12-10"
@@ -17,6 +17,8 @@ formSubject: "Cerere ofertă nouă - Caloric (Calculator cost încălzire)"
 breadcrumb:
   - name: "Acasă"
     url: "/"
+  - name: "Simulatoare"
+    url: "/simulatoare/"
   - name: "Calculator cost încălzire"
     url: "/calculator-cost-incalzire/"
 related:
@@ -37,7 +39,7 @@ faq:
   - q: "De unde știu câtă căldură îmi trebuie pe an?"
     a: "Cea mai bună sursă e consumul de gaz de iarna trecută, în kWh, de pe facturi. Dacă nu îl ai, calculatorul îl estimează din suprafață și izolație."
   - q: "Ce se întâmplă dacă am panouri fotovoltaice?"
-    a: "Panourile scad costul încălzirii cu pompă de căldură, dar mai puțin decât s-ar crede: din iulie 2026, compensarea se face lună de lună, iar iarna, când încălzirea consumă cel mai mult, panourile produc cel mai puțin. Surplusul de vară se plătește în bani, la prețul pieței. Ghidul despre panouri are un exemplu pe anotimpuri."
+    a: "Calculatorul de aici compară doar sistemele de încălzire. Cât din curent pot acoperi panourile, lună de lună, vezi în simulatorul de panouri și consum."
 ---
 <!--calc-->
 
@@ -55,6 +57,6 @@ Rezultatul: o pompă de căldură eficientă ajunge la un cost pe sezon **apropi
 - **Investiția**: un aer condiționat inverter costă de regulă mult mai puțin decât o pompă de căldură aer-apă cu instalația ei. Centrala are nevoie de racord la gaz și coș de fum.
 - **Răcirea de vară**: aer-aer și multe pompe aer-apă răcesc vara cu același echipament. Centrala nu.
 - **Întreținerea**: centrala cere revizie și verificare ISCIR periodic. Pompele de căldură și aparatele de aer condiționat au nevoie de curățare și revizie.
-- **Panourile fotovoltaice**: scad costul încălzirii cu pompă de căldură mai ales toamna și primăvara; iarna, cea mai mare parte a curentului vine din rețea. Exemplul pe anotimpuri e în [ghidul despre panouri fotovoltaice](/ghiduri/aer-conditionat-si-panouri-fotovoltaice/).
+- **Panourile fotovoltaice**: acoperă o bună parte din curentul pompei toamna și primăvara; iarna, cea mai mare parte vine din rețea. Vezi [simulatorul de panouri și consum](/calculator-panouri-fotovoltaice/).
 
 Pentru comparația completă, nu doar costul pe an, citește [aer-aer, aer-apă sau centrală pe gaz](/ghiduri/aer-aer-vs-aer-apa-vs-centrala/).

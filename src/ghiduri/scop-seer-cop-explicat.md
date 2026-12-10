@@ -64,7 +64,7 @@ De exemplu, aparatele **Daikin Perfera** de 2,5 și 3,5 kW au, conform fișei te
 
 Pe măsură ce afară se răcește, scad **două lucruri**:
 
-1. **Eficiența (COP-ul)**: pompa de căldură trebuie să ridice căldura de la o temperatură mai joasă, deci consumă mai mult pentru aceeași căldură. La un Daikin Perfera de 3,5 kW, COP-ul certificat scade de la 6,25 la +7°C (când merge la putere mică) la 3,55 la -7°C și 2,5 la -20°C. Rămâne totuși mult peste caloriferul electric, care are mereu „COP 1”. Graficul de mai jos arată toată curba.
+1. **Eficiența (COP-ul)**: pompa de căldură trebuie să ridice căldura de la o temperatură mai joasă, deci consumă mai mult pentru aceeași căldură. La un Daikin Perfera de 3,5 kW, COP-ul certificat e 4,04 la +7°C (punctul nominal), 3,55 la -7°C și 2,5 la -20°C. Rămâne totuși mult peste caloriferul electric, care are mereu „COP 1”. Graficul de mai jos pornește de la +7°C și arată, lângă aerul condiționat, o pompă aer-apă, centrala pe gaz și încălzirea electrică.
 2. **Puterea de încălzire**: un aparat dă mai puțină căldură pe ger. Fișele tehnice europene arată exact asta, la rubrica **Pdh la -10°C**. Pentru Perfera de 2,5 și 3,5 kW, Daikin indică aproximativ **2,2-2,35 kW la -10°C**.
 
 De aceea, când un aer condiționat sau o pompă de căldură e **încălzirea principală**, se dimensionează pentru **zilele reci**, nu pentru media iernii. Un aparat ales corect se descurcă; unul ales la limită va avea nevoie de ajutor în cele mai geroase zile.

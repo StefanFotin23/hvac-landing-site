@@ -1,12 +1,12 @@
-/* Calculators for caloric.ro — 2026-12-10 (cycle 3: kW first, monthly
- * view, send by WhatsApp / form, shareable link).
+/* Calculators and illustrations for caloric.ro — 2026-12-10 (cycle 3).
  *
  * Loaded only on pages whose front matter sets `calculator` (base.njk), after
- * assets/energy-model.js, which holds the maths (and is what the tests in
- * tests/ check). Markup: partials/calc-btu.njk, calc-cost.njk and
- * calc-actions.njk. Every number is recomputed on each input; nothing is
- * sent anywhere unless the visitor presses WhatsApp or the form. ES5 on
- * purpose (same browser policy as site.js: devices from the last ~8 years).
+ * assets/energy-model.js, which holds the maths (checked by tests/). Markup:
+ * partials/calc-btu.njk (room power, kW), calc-cost.njk (heating cost),
+ * calc-pv.njk (panels and consumption, month by month), calc-cop.njk
+ * (efficiency vs outdoor temperature) and calc-actions.njk (send buttons).
+ * Nothing is sent anywhere unless the visitor presses WhatsApp or the form.
+ * ES5 on purpose (same browser policy as site.js).
  */
 (function () {
   'use strict';
@@ -14,9 +14,9 @@
 
   function num(form, name, fallback) {
     var el = form.elements[name];
-    if (!el) return fallback;
+    if (!el || String(el.value) === '') return fallback;
     var v = parseFloat(String(el.value).replace(',', '.'));
-    return isFinite(v) && v >= 0 && String(el.value) !== '' ? v : fallback;
+    return isFinite(v) && v >= 0 ? v : fallback;
   }
   function fmt(n, decimals) {
     return Number(n).toLocaleString('ro-RO', { minimumFractionDigits: decimals || 0, maximumFractionDigits: decimals || 0 });
@@ -33,11 +33,41 @@
     var o = select.options[select.selectedIndex];
     return o ? o.text.replace(/\s*\(.*\)\s*$/, '').toLowerCase() : '';
   }
+  function outFn(box) { return function (k) { return box.querySelector('[data-out="' + k + '"]'); }; }
+  function kw(n) { return fmt(n, n % 1 ? 1 : 0); }
+
+  // ---- Link parameters (shareable results) --------------------------------
+  // params: { short name in the URL: form field name }; codes: { field: { short: value } }
+  function readParams(form, params, codes) {
+    var q = window.location.search.replace(/^\?/, '').split('&'), any = false;
+    for (var i = 0; i < q.length; i++) {
+      var kv = q[i].split('='), name = params[kv[0]];
+      if (!name || !form.elements[name] || kv.length < 2) continue;
+      var v = decodeURIComponent(kv[1]), el = form.elements[name];
+      if (el.type === 'checkbox') el.checked = v === '1';
+      else if (codes && codes[name]) { if (codes[name][v]) el.value = codes[name][v]; }
+      else if (/^\d+([.,]\d+)?$/.test(v)) el.value = v.replace(',', '.');
+      any = true;
+    }
+    return any;
+  }
+  function buildLink(form, params, codes) {
+    var parts = [];
+    for (var key in params) {
+      var name = params[key], el = form.elements[name], v;
+      if (!el) continue;
+      if (el.type === 'checkbox') v = el.checked ? '1' : '0';
+      else if (codes && codes[name]) { for (var c in codes[name]) if (codes[name][c] === el.value) v = c; }
+      else v = String(el.value).replace(',', '.');
+      if (v !== undefined && v !== '') parts.push(key + '=' + encodeURIComponent(v));
+    }
+    return window.location.href.split('#')[0].split('?')[0] + '?' + parts.join('&') + '#calculator';
+  }
 
   // ---- Sending the result (WhatsApp or the contact form) -----------------
   // We do not make offers on the page: the visitor sends us what they
-  // entered, and we answer. The form gets a subject and a prefilled message;
-  // the phone number is theirs to add (the field gets the focus).
+  // entered. The form gets a subject and a prefilled message; the phone
+  // number is theirs to add (the field gets the focus).
   function waHref(box, text) {
     var base = box.getAttribute('data-wa') || 'https://wa.me/';
     return base + (base.indexOf('?') === -1 ? '?' : '&') + 'text=' + encodeURIComponent(text);
@@ -45,27 +75,24 @@
   function fillForm(subject, message) {
     var form = document.getElementById('quote-form');
     if (!form) return false;
-    var subj = form.querySelector('[name="subject"]');
-    var msg = form.querySelector('[name="problem"]');
+    var subj = form.querySelector('[name="subject"]'), msg = form.querySelector('[name="problem"]');
     if (subj) subj.value = subject;
     if (msg) msg.value = message;
     var target = document.getElementById('contact');
     if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(function () {
-      var first = form.querySelector('[name="firstname"]');
-      var phone = form.querySelector('[name="phone"]');
+      var first = form.querySelector('[name="firstname"]'), phone = form.querySelector('[name="phone"]');
       var el = first && !first.value ? first : phone;
       if (el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
     }, 700);
     return true;
   }
-  // summary(): { text, subject, link? } for the current inputs.
+  // summary(): { text, subject, link? }
   function wireActions(box, calcName, summary) {
     var row = box.querySelector('[data-actions]');
     if (!row) return;
     var copied = row.querySelector('[data-out="copied"]');
-    var wa = row.querySelector('[data-act="wa"]');
-    var formLink = row.querySelector('[data-act="form"]');
+    var wa = row.querySelector('[data-act="wa"]'), formLink = row.querySelector('[data-act="form"]');
     var linkBtn = row.querySelector('[data-act="link"]');
     if (wa) wa.addEventListener('click', function () {
       var s = summary();
@@ -74,7 +101,7 @@
     });
     if (formLink) formLink.addEventListener('click', function (e) {
       var s = summary();
-      if (fillForm(s.subject, s.text + (s.link ? '\nRezultatul: ' + s.link : '') + '\nVă rog să mă contactați pentru o ofertă.')) e.preventDefault();
+      if (fillForm(s.subject, s.text + (s.link ? '\nRezultatul: ' + s.link : '') + '\nVă rog să mă contactați.')) e.preventDefault();
       track('calculator_send', { calculator: calcName, method: 'form' });
     });
     if (linkBtn) linkBtn.addEventListener('click', function () {
@@ -91,15 +118,86 @@
     });
   }
 
+  // ---- Bar chart: 12 months, side-by-side columns, stacked up, one down ---
+  // spec: { cols: [[{ key, cls }...], ...], down: { key, cls, col } | null }
+  var CHART_PX = 220;
+  function buildChart(el, spec) {
+    var months = [];
+    el.innerHTML = '';
+    el.className += ' flex items-stretch gap-1 sm:gap-2';
+    for (var i = 0; i < 12; i++) {
+      var month = document.createElement('div');
+      month.className = 'flex-1 min-w-0 flex flex-col';
+      var row = document.createElement('div');
+      row.className = 'flex items-stretch gap-px';
+      var cols = [];
+      for (var c = 0; c < spec.cols.length; c++) {
+        var col = document.createElement('div');
+        col.className = 'flex-1 min-w-0 flex flex-col';
+        var up = document.createElement('div');
+        up.className = 'flex flex-col-reverse overflow-hidden rounded-t-sm';
+        var down = document.createElement('div');
+        down.className = 'flex flex-col overflow-hidden rounded-b-sm border-t border-ice-900/30 dark:border-ice-100/30';
+        var segs = {};
+        for (var s = 0; s < spec.cols[c].length; s++) {
+          var seg = document.createElement('div');
+          seg.className = 'calc-seg ' + spec.cols[c][s].cls;
+          seg.style.height = '0px';
+          up.appendChild(seg);
+          segs[spec.cols[c][s].key] = seg;
+        }
+        if (spec.down && spec.down.col === c) {
+          var d = document.createElement('div');
+          d.className = 'calc-seg ' + spec.down.cls;
+          d.style.height = '0px';
+          down.appendChild(d);
+          segs[spec.down.key] = d;
+        }
+        col.appendChild(up); col.appendChild(down); row.appendChild(col);
+        cols.push({ up: up, down: down, segs: segs });
+      }
+      var label = document.createElement('div');
+      label.className = 'mt-1 text-center text-[10px] sm:text-xs text-ice-900/70 dark:text-ice-100/70';
+      label.textContent = E ? E.MONTHS[i] : String(i + 1);
+      month.appendChild(row); month.appendChild(label);
+      el.appendChild(month);
+      months.push({ el: month, cols: cols });
+    }
+    return months;
+  }
+  function drawChart(months, spec, rows, title) {
+    var maxUp = 0, maxDown = 0, i, c, s;
+    for (i = 0; i < 12; i++) {
+      for (c = 0; c < spec.cols.length; c++) {
+        var t = 0;
+        for (s = 0; s < spec.cols[c].length; s++) t += rows[i][spec.cols[c][s].key];
+        if (t > maxUp) maxUp = t;
+      }
+      if (spec.down && rows[i][spec.down.key] > maxDown) maxDown = rows[i][spec.down.key];
+    }
+    var scale = CHART_PX / Math.max(1, maxUp + maxDown);
+    for (i = 0; i < 12; i++) {
+      for (c = 0; c < spec.cols.length; c++) {
+        var col = months[i].cols[c];
+        col.up.style.height = Math.round(maxUp * scale) + 'px';
+        col.down.style.height = Math.round(maxDown * scale) + 'px';
+        for (s = 0; s < spec.cols[c].length; s++) {
+          col.segs[spec.cols[c][s].key].style.height = Math.max(0, rows[i][spec.cols[c][s].key] * scale) + 'px';
+        }
+        if (spec.down && spec.down.col === c) col.segs[spec.down.key].style.height = Math.max(0, rows[i][spec.down.key] * scale) + 'px';
+      }
+      months[i].el.title = title(i);
+    }
+  }
+  var WINTER = [0, 1, 2, 9, 10, 11], SUMMER = [3, 4, 5, 6, 7, 8];
+  function agg(rows, idx, k) { var t = 0; for (var j = 0; j < idx.length; j++) t += rows[idx[j]][k]; return t; }
+
   // ---- Room power (kW first, BTU in brackets) ---------------------------
   var BTU = { 2.5: 9000, 3.5: 12000, 5: 18000, 7: 24000 };
   function initBtu(box) {
-    var form = box.querySelector('form');
-    var out = function (k) { return box.querySelector('[data-out="' + k + '"]'); };
-    var bar = box.querySelector('.calc-bar');
+    var form = box.querySelector('form'), out = outFn(box), bar = box.querySelector('.calc-bar');
     var used = once(function () { track('calculator_use', { calculator: 'putere' }); });
     var last = null;
-
     function update() {
       var o = {
         area: num(form, 'area', 20), height: num(form, 'height', 2.6), people: num(form, 'people', 2),
@@ -111,7 +209,7 @@
       out('detail').textContent = 'Necesar estimat la răcire: aproximativ ' + fmt(r.cooling, 1) + ' kW' +
         (o.heating ? '; la încălzire, pe ger: aproximativ ' + fmt(r.heating, 1) + ' kW.' : '.');
       if (r.size) {
-        out('kw').textContent = fmt(r.size, r.size % 1 ? 1 : 0);
+        out('kw').textContent = kw(r.size);
         out('btu').textContent = 'aproximativ ' + fmt(BTU[r.size]) + ' BTU';
         bar.style.width = Math.min(100, 12 + 88 * (E.SIZES.indexOf(r.size) / (E.SIZES.length - 1))) + '%';
         out('advice').textContent = r.size >= 5
@@ -128,10 +226,9 @@
     form.addEventListener('input', function () { update(); used(); });
     form.addEventListener('change', function () { update(); used(); });
     update();
-
     wireActions(box, 'putere', function () {
       var o = last.o, r = last.r;
-      var res = r.size ? fmt(r.size, r.size % 1 ? 1 : 0) + ' kW (~' + fmt(BTU[r.size]) + ' BTU)' : 'peste 7 kW';
+      var res = r.size ? kw(r.size) + ' kW (~' + fmt(BTU[r.size]) + ' BTU)' : 'peste 7 kW';
       return {
         subject: (box.getAttribute('data-subject') || 'Cerere ofertă') + ' (' + fmt(o.area) + ' mp)',
         text: 'Am folosit calculatorul de putere de pe caloric.ro: cameră de ' + fmt(o.area) + ' mp (' +
@@ -141,291 +238,205 @@
     });
   }
 
-  // ---- Heating cost + monthly balance ------------------------------------
-  // Link parameters: short names, so a shared link stays readable.
-  var PARAMS = { s: 'area', iz: 'insulation', q: 'demand', pv: 'kwp', b: 'base', em: 'emitter',
-    r: 'cooling', pe: 'pel', pg: 'pgas', pa: 'pact', ps: 'psur' };
-  var CODES = { insulation: { g: 'good', m: 'medium', p: 'poor' }, emitter: { f: 'floor', r: 'radiators' } };
-  function readParams(form) {
-    var q = window.location.search.replace(/^\?/, '').split('&'), any = false;
-    for (var i = 0; i < q.length; i++) {
-      var kv = q[i].split('='), name = PARAMS[kv[0]];
-      if (!name || !form.elements[name] || kv.length < 2) continue;
-      var v = decodeURIComponent(kv[1]);
-      var el = form.elements[name];
-      if (el.type === 'checkbox') el.checked = v === '1';
-      else if (CODES[name]) { if (CODES[name][v]) el.value = CODES[name][v]; }
-      else if (/^\d+([.,]\d+)?$/.test(v)) el.value = v.replace(',', '.');
-      any = true;
-    }
-    return any;
-  }
-  function buildLink(form) {
-    var parts = [];
-    for (var key in PARAMS) {
-      var el = form.elements[PARAMS[key]], v;
-      if (!el) continue;
-      if (el.type === 'checkbox') v = el.checked ? '1' : '0';
-      else if (CODES[PARAMS[key]]) { for (var c in CODES[PARAMS[key]]) if (CODES[PARAMS[key]][c] === el.value) v = c; }
-      else v = String(el.value).replace(',', '.');
-      if (v !== undefined && v !== '') parts.push(key + '=' + encodeURIComponent(v));
-    }
-    var url = window.location.href.split('#')[0].split('?')[0];
-    return url + '?' + parts.join('&') + '#calculator';
-  }
-
-  var SEGMENTS = {
-    source: [
-      { key: 'direct', label: 'Din panouri, direct', cls: 'bg-ember-300' },
-      { key: 'compensated', label: 'Compensat în aceeași lună', cls: 'bg-ice-300' },
-      { key: 'bought', label: 'Cumpărat din rețea', cls: 'bg-ice-800 dark:bg-ice-600' }
-    ],
-    use: [
-      { key: 'base', label: 'Casa (lumină, electrocasnice)', cls: 'bg-ice-200 dark:bg-ice-700' },
-      { key: 'heat', label: 'Încălzire', cls: 'bg-ember-400' },
-      { key: 'cool', label: 'Răcire', cls: 'bg-ice-500' }
-    ]
-  };
-  var SURPLUS = { key: 'surplus', label: 'Surplus trimis în rețea, plătit în bani', cls: 'bg-emerald-400' };
-  var CHART_PX = 220;
-
-  function buildChart(el) {
-    var cols = [];
-    el.innerHTML = '';
-    el.className += ' flex items-stretch gap-1 sm:gap-2';
-    for (var i = 0; i < 12; i++) {
-      var col = document.createElement('div');
-      col.className = 'flex-1 min-w-0 flex flex-col items-stretch';
-      var up = document.createElement('div');
-      up.className = 'flex flex-col-reverse justify-start overflow-hidden rounded-t-md';
-      var down = document.createElement('div');
-      down.className = 'flex flex-col overflow-hidden rounded-b-md border-t border-ice-900/30 dark:border-ice-100/30';
-      var label = document.createElement('div');
-      label.className = 'mt-1 text-center text-[10px] sm:text-xs text-ice-900/70 dark:text-ice-100/70';
-      label.textContent = E.MONTHS[i];
-      var segs = {};
-      var all = SEGMENTS.source.concat(SEGMENTS.use);
-      for (var s = 0; s < all.length; s++) {
-        var seg = document.createElement('div');
-        seg.className = 'calc-seg ' + all[s].cls;
-        seg.style.height = '0px';
-        up.appendChild(seg);
-        segs[all[s].key + (s < 3 ? '' : '_use')] = seg;
-      }
-      var sur = document.createElement('div');
-      sur.className = 'calc-seg ' + SURPLUS.cls;
-      sur.style.height = '0px';
-      down.appendChild(sur);
-      segs.surplus = sur;
-      col.appendChild(up); col.appendChild(down); col.appendChild(label);
-      el.appendChild(col);
-      cols.push({ el: col, up: up, down: down, segs: segs });
-    }
-    return cols;
-  }
-
+  // ---- Heating cost --------------------------------------------------------
+  var COST_PARAMS = { s: 'area', iz: 'insulation', q: 'demand', em: 'emitter', pe: 'pel', pg: 'pgas' };
+  var COST_CODES = { insulation: { g: 'good', m: 'medium', p: 'poor' }, emitter: { f: 'floor', r: 'radiators' } };
+  var COST_SPEC = { cols: [[{ key: 'kwh', cls: 'bg-ember-400' }]], down: null };
   function initCost(box) {
-    var form = box.querySelector('form');
+    var form = box.querySelector('form'), out = outFn(box);
     var cfg = JSON.parse(box.getAttribute('data-config') || '{}');
-    var out = function (k) { return box.querySelector('[data-out="' + k + '"]'); };
     var used = once(function () { track('calculator_use', { calculator: 'cost_incalzire' }); });
-    var defaults = { pel: cfg.pel, pgas: cfg.pgas, pact: cfg.active, psur: cfg.surplus, base: cfg.base };
-    for (var d in defaults) if (form.elements[d] && !form.elements[d].value) form.elements[d].value = defaults[d];
-    readParams(form);
-
-    var cols = buildChart(out('chart'));
-    var view = null, sys = 'aa', state = null;
-    var viewBtns = box.querySelectorAll('[data-view]'), sysBtns = box.querySelectorAll('[data-sys]');
-
-    function inputs() {
-      var area = num(form, 'area', 100);
-      var ins = form.elements.insulation.value;
-      return {
-        area: area, ins: ins,
-        demand: num(form, 'demand', 0) || area * cfg.demand[ins],
-        kwp: num(form, 'kwp', 0), base: num(form, 'base', cfg.base),
-        scopAw: form.elements.emitter.value === 'floor' ? cfg.scop.airWaterFloor : cfg.scop.airWaterRadiators,
-        cool: form.elements.cooling.checked ? area * cfg.coolPerM2 / cfg.seer : 0,
-        p: { el: num(form, 'pel', cfg.pel), active: num(form, 'pact', cfg.active), surplus: num(form, 'psur', cfg.surplus) },
-        pgas: num(form, 'pgas', cfg.pgas)
-      };
-    }
+    if (!form.elements.pel.value) form.elements.pel.value = cfg.pel;
+    if (!form.elements.pgas.value) form.elements.pgas.value = cfg.pgas;
+    readParams(form, COST_PARAMS, COST_CODES);
+    var months = buildChart(out('chart'), COST_SPEC);
+    var sysBtns = box.querySelectorAll('[data-sys]'), sys = 'aa', state = null;
 
     function update() {
-      var x = inputs();
-      var cool = E.spread(x.cool, E.COOL_SHARE);
-      var none = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-      var heats = {
-        aa: E.heatPumpMonthly(x.demand, cfg.scop.airAir),
-        aw: E.heatPumpMonthly(x.demand, x.scopAw),
-        el: E.spread(x.demand, E.HEAT_SHARE)
+      var area = num(form, 'area', 100), ins = form.elements.insulation.value;
+      var demand = num(form, 'demand', 0) || area * cfg.demand[ins];
+      var pel = num(form, 'pel', cfg.pel), pgas = num(form, 'pgas', cfg.pgas);
+      var scopAw = form.elements.emitter.value === 'floor' ? cfg.scop.airWaterFloor : cfg.scop.airWaterRadiators;
+      var monthly = {
+        aa: E.heatPumpMonthly(demand, cfg.scop.airAir),
+        aw: E.heatPumpMonthly(demand, scopAw),
+        el: E.scale(E.REF.heat, demand)
       };
-      var ref = E.bill(E.balance({ base: x.base, heat: none, cool: cool, kwp: x.kwp }), x.p);
-      var refNoPv = E.bill(E.balance({ base: x.base, heat: none, cool: cool, kwp: 0 }), x.p);
-      var rows = {}, costs = {}, costsNoPv = {};
-      for (var k in heats) {
-        rows[k] = E.balance({ base: x.base, heat: heats[k], cool: cool, kwp: x.kwp });
-        costs[k] = E.bill(rows[k], x.p) - ref;
-        costsNoPv[k] = E.bill(E.balance({ base: x.base, heat: heats[k], cool: cool, kwp: 0 }), x.p) - refNoPv;
-      }
-      costs.gas = (x.demand / cfg.gasEff) * x.pgas;
-      state = { x: x, rows: rows, costs: costs };
+      var costs = { aa: E.sum(monthly.aa) * pel, aw: E.sum(monthly.aw) * pel, gas: demand / cfg.gasEff * pgas, el: demand * pel };
+      state = { area: area, demand: demand, pel: pel, monthly: monthly, costs: costs };
 
-      // Yearly comparison
       var max = 0, min = Infinity, best = null, key;
       for (key in costs) {
         if (costs[key] > max) max = costs[key];
         if (costs[key] < min) { min = costs[key]; best = key; }
       }
-      out('demand').textContent = fmt(round(x.demand, 100));
+      out('demand').textContent = fmt(round(demand, 100));
       for (key in costs) {
         out(key).textContent = fmt(round(costs[key], 10)) + ' lei';
         box.querySelector('[data-row="' + key + '"] .calc-bar').style.width = (max ? Math.max(2, 100 * costs[key] / max) : 0) + '%';
       }
       var names = { aa: 'aerul condiționat inverter (aer-aer)', aw: 'pompa de căldură aer-apă', gas: 'centrala pe gaz', el: 'încălzirea electrică directă' };
       var saveVsGas = costs.gas - costs.aa;
-      var pvNote = x.kwp > 0
-        ? ' Cu panourile de ' + fmt(x.kwp, x.kwp % 1 ? 1 : 0) + ' kWp, încălzirea cu aer-aer scade de la ~' + fmt(round(costsNoPv.aa, 10)) +
-          ' la ~' + fmt(round(costs.aa, 10)) + ' lei: iarna panourile produc puțin, iar surplusul de vară se plătește separat, nu se mută în iarnă.'
-        : '';
       out('advice').textContent = 'Cel mai ieftin la aceste prețuri: ' + names[best] + '. ' +
         (saveVsGas > 0
           ? 'Față de centrala pe gaz, aer-aer economisește aproximativ ' + fmt(round(saveVsGas, 10)) + ' lei pe an.'
           : 'La prețul plafonat al gazului, centrala iese mai ieftin la consum; diferența se schimbă dacă prețul gazului crește.') +
-        pvNote + ' Investiția și întreținerea nu sunt incluse.';
-
-      if (!view) setView(x.kwp > 0 ? 'source' : 'use', true);
-      drawChart();
+        ' Investiția și întreținerea nu sunt incluse.';
+      draw();
     }
-
-    function drawChart() {
-      var r = state.rows[sys], x = state.x, i, s;
-      var segs = SEGMENTS[view];
-      var maxUp = 0, maxDown = 0;
-      for (i = 0; i < 12; i++) {
-        if (r[i].load > maxUp) maxUp = r[i].load;
-        if (view === 'source' && r[i].surplus > maxDown) maxDown = r[i].surplus;
-      }
-      var scale = CHART_PX / Math.max(1, maxUp + maxDown);
-      for (i = 0; i < 12; i++) {
-        var c = cols[i], m = r[i];
-        c.up.style.height = Math.round(maxUp * scale) + 'px';
-        c.down.style.height = Math.round(maxDown * scale) + 'px';
-        var all = SEGMENTS.source.concat(SEGMENTS.use);
-        for (s = 0; s < all.length; s++) {
-          var id = all[s].key + (s < 3 ? '' : '_use');
-          var on = (view === 'source') === (s < 3);
-          c.segs[id].style.height = on ? Math.max(0, m[all[s].key] * scale) + 'px' : '0px';
-        }
-        c.segs.surplus.style.height = view === 'source' ? Math.max(0, m.surplus * scale) + 'px' : '0px';
-        c.el.title = E.MONTHS[i] + ': consum ' + fmt(m.load) + ' kWh' +
-          (x.kwp > 0 ? '; panouri ' + fmt(m.pv) + ' kWh; direct ' + fmt(m.direct) + ', compensat ' + fmt(m.compensated) +
-            ', cumpărat ' + fmt(m.bought) + ', surplus ' + fmt(m.surplus) + ' kWh' : '; încălzire ' + fmt(m.heat) + ' kWh');
-      }
-      // Legend
-      var legend = out('legend'), items = segs.concat(view === 'source' ? [SURPLUS] : []), html = '';
-      for (s = 0; s < items.length; s++) {
-        html += '<li class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm ' + items[s].cls + '"></span>' + items[s].label + '</li>';
-      }
-      legend.innerHTML = html;
-      // Seasons
-      var W = [0, 1, 2, 9, 10, 11], S = [3, 4, 5, 6, 7, 8];
-      function agg(idx, k) { var t = 0; for (var j = 0; j < idx.length; j++) t += r[idx[j]][k]; return t; }
-      function season(idx) {
-        var load = agg(idx, 'load'), pvUsed = agg(idx, 'direct') + agg(idx, 'compensated');
-        if (x.kwp <= 0) {
-          var parts = [];
-          if (agg(idx, 'heat') >= 5) parts.push('încălzirea ~' + fmt(round(agg(idx, 'heat'), 10)) + ' kWh');
-          if (agg(idx, 'cool') >= 5) parts.push('răcirea ~' + fmt(round(agg(idx, 'cool'), 10)) + ' kWh');
-          return 'Consumi ~' + fmt(round(load, 10)) + ' kWh, tot din rețea' + (parts.length ? ', din care ' + parts.join(' și ') : '') + '.';
-        }
-        var txt = 'Consumi ~' + fmt(round(load, 10)) + ' kWh; panourile acoperă ~' + fmt(load ? Math.round(100 * pvUsed / load) : 0) +
-          '% (direct sau compensat în aceeași lună); cumperi din rețea ~' + fmt(round(agg(idx, 'bought'), 10)) + ' kWh.';
-        var sur = agg(idx, 'surplus');
-        if (sur > 1) txt += ' Surplus ~' + fmt(round(sur, 10)) + ' kWh, plătit cu ~' + fmt(round(sur * x.p.surplus, 10)) + ' lei.';
-        return txt;
-      }
-      out('winter').textContent = season(W);
-      out('summer').textContent = season(S);
-      out('chart').setAttribute('aria-label', 'Consum lunar de curent. Iarna: ' + season(W) + ' Vara: ' + season(S));
+    function draw() {
+      var m = state.monthly[sys], rows = [], i;
+      for (i = 0; i < 12; i++) rows.push({ kwh: m[i] });
+      drawChart(months, COST_SPEC, rows, function (j) {
+        return E.MONTHS[j] + ': ' + fmt(m[j]) + ' kWh, ~' + fmt(round(m[j] * state.pel, 10)) + ' lei';
+      });
+      var w = agg(rows, WINTER, 'kwh'), s = agg(rows, SUMMER, 'kwh');
+      out('winter').textContent = '~' + fmt(round(w, 10)) + ' kWh de curent pentru încălzire, ~' + fmt(round(w * state.pel, 10)) + ' lei. Cel mai mult în ianuarie.';
+      out('summer').textContent = s > 1 ? '~' + fmt(round(s, 10)) + ' kWh, doar în aprilie, la sfârșitul sezonului.' : 'Fără încălzire.';
+      out('chart').setAttribute('aria-label', 'Curent pentru încălzire pe luni: iarna ~' + fmt(round(w, 10)) + ' kWh, vara ~' + fmt(round(s, 10)) + ' kWh.');
     }
-
-    function setView(v, silent) {
-      view = v;
-      for (var i = 0; i < viewBtns.length; i++) viewBtns[i].setAttribute('aria-pressed', viewBtns[i].getAttribute('data-view') === v ? 'true' : 'false');
-      if (!silent) drawChart();
-    }
-    for (var i = 0; i < viewBtns.length; i++) viewBtns[i].addEventListener('click', function () { setView(this.getAttribute('data-view')); used(); });
     for (var j = 0; j < sysBtns.length; j++) sysBtns[j].addEventListener('click', function () {
       sys = this.getAttribute('data-sys');
       for (var k = 0; k < sysBtns.length; k++) sysBtns[k].setAttribute('aria-pressed', sysBtns[k] === this ? 'true' : 'false');
-      drawChart(); used();
+      draw(); used();
     });
-    var kwpBefore = num(form, 'kwp', 0);
     form.addEventListener('submit', function (e) { e.preventDefault(); });
-    function onInput() {
-      var kwp = num(form, 'kwp', 0);
-      if ((kwp > 0) !== (kwpBefore > 0)) view = null; // switch to the view that fits
-      kwpBefore = kwp;
-      update(); used();
-    }
-    form.addEventListener('input', onInput);
-    form.addEventListener('change', onInput);
+    form.addEventListener('input', function () { update(); used(); });
+    form.addEventListener('change', function () { update(); used(); });
     update();
-
     wireActions(box, 'cost_incalzire', function () {
-      var x = state.x, c = state.costs;
+      var c = state.costs;
       return {
-        link: buildLink(form),
-        subject: (box.getAttribute('data-subject') || 'Cerere ofertă') + ' (' + fmt(x.area) + ' mp)',
-        text: 'Am folosit calculatorul de costuri de pe caloric.ro.\nCasă: ' + fmt(x.area) + ' mp, izolație ' +
-          optionText(form.elements.insulation) + ', ~' + fmt(round(x.demand, 100)) + ' kWh de căldură pe an' +
-          (x.kwp > 0 ? ', panouri ' + fmt(x.kwp, x.kwp % 1 ? 1 : 0) + ' kWp' : '') + '.\nCost estimat al încălzirii pe an: aer-aer ~' +
-          fmt(round(c.aa, 10)) + ' lei, aer-apă ~' + fmt(round(c.aw, 10)) + ' lei, gaz ~' + fmt(round(c.gas, 10)) + ' lei.'
+        link: buildLink(form, COST_PARAMS, COST_CODES),
+        subject: (box.getAttribute('data-subject') || 'Cerere ofertă') + ' (' + fmt(state.area) + ' mp)',
+        text: 'Am folosit calculatorul de costuri de pe caloric.ro.\nCasă: ' + fmt(state.area) + ' mp, izolație ' +
+          optionText(form.elements.insulation) + ', ~' + fmt(round(state.demand, 100)) + ' kWh de căldură pe an.\n' +
+          'Cost estimat al încălzirii pe an: aer-aer ~' + fmt(round(c.aa, 10)) + ' lei, aer-apă ~' + fmt(round(c.aw, 10)) +
+          ' lei, gaz ~' + fmt(round(c.gas, 10)) + ' lei.'
+      };
+    });
+  }
+
+  // ---- Panels and consumption, month by month (kWh only) ----------------
+  var PV_PARAMS = { kw: 'kw', bat: 'bat', b: 'b', h: 'h', c: 'c' };
+  var PV_FIELDS = ['kw', 'bat', 'b', 'h', 'c'];
+  var PV_SPEC = {
+    cols: [
+      [{ key: 'pv', cls: 'bg-amber-400' }],
+      [{ key: 'direct', cls: 'bg-ember-300' }, { key: 'battery', cls: 'bg-amber-200' }, { key: 'imported', cls: 'bg-ice-800 dark:bg-ice-500' }]
+    ],
+    down: { key: 'exported', cls: 'bg-emerald-400', col: 0 }
+  };
+  function initPv(box) {
+    var form = box.querySelector('form'), out = outFn(box);
+    var used = once(function () { track('calculator_use', { calculator: 'panouri' }); });
+    var presets = box.querySelectorAll('[data-preset]');
+    readParams(form, PV_PARAMS);
+    var months = buildChart(out('chart'), PV_SPEC), state = null;
+
+    function markPreset() {
+      var now = [];
+      for (var i = 0; i < PV_FIELDS.length; i++) now.push(String(Number(form.elements[PV_FIELDS[i]].value)));
+      for (var p = 0; p < presets.length; p++) {
+        presets[p].setAttribute('aria-pressed', presets[p].getAttribute('data-preset') === now.join(',') ? 'true' : 'false');
+      }
+    }
+    function update() {
+      var o = { kwp: num(form, 'kw', 16), battery: num(form, 'bat', 0), base: num(form, 'b', 0), heat: num(form, 'h', 0), cool: num(form, 'c', 0) };
+      out('kw').textContent = kw(o.kwp); out('bat').textContent = fmt(o.battery);
+      out('b').textContent = fmt(o.base); out('h').textContent = fmt(o.heat); out('c').textContent = fmt(o.cool);
+      var rows = E.solar(o), t = E.totals(rows);
+      state = { o: o, rows: rows, t: t };
+      out('pv').textContent = fmt(round(t.pv, 10));
+      out('load').textContent = fmt(round(t.load, 10));
+      out('fromPanels').textContent = fmt(round(t.fromPanels, 10));
+      out('directPct').textContent = t.load ? fmt(Math.round(100 * t.fromPanels / t.load)) + '% din consum' +
+        (o.battery > 0 ? ', din care ~' + fmt(round(t.battery, 10)) + ' kWh prin baterie' : '') : '';
+      out('exported').textContent = fmt(round(t.exported, 10));
+      out('imported').textContent = fmt(round(t.imported, 10));
+      drawChart(months, PV_SPEC, rows, function (i) {
+        var r = rows[i];
+        return E.MONTHS[i] + ': produs ' + fmt(r.pv) + ' kWh, consumat ' + fmt(r.load) + ' kWh (direct din panouri ' + fmt(r.direct) +
+          ', din baterie ' + fmt(r.battery) + ', din rețea ' + fmt(r.imported) + '), trimis în rețea ' + fmt(r.exported) + ' kWh';
+      });
+      function season(idx) {
+        var load = agg(rows, idx, 'load'), fp = agg(rows, idx, 'fromPanels');
+        return 'Panourile produc ~' + fmt(round(agg(rows, idx, 'pv'), 10)) + ' kWh, casa consumă ~' + fmt(round(load, 10)) +
+          ' kWh. Din panouri (direct și prin baterie): ~' + fmt(round(fp, 10)) + ' kWh (' + fmt(load ? Math.round(100 * fp / load) : 0) +
+          '%); din rețea: ~' + fmt(round(agg(rows, idx, 'imported'), 10)) + ' kWh; în rețea: ~' + fmt(round(agg(rows, idx, 'exported'), 10)) + ' kWh.';
+      }
+      out('winter').textContent = season(WINTER);
+      out('summer').textContent = season(SUMMER);
+      out('chart').setAttribute('aria-label', 'Producție și consum pe luni. Iarna: ' + season(WINTER) + ' Vara: ' + season(SUMMER));
+      markPreset();
+    }
+    for (var p = 0; p < presets.length; p++) presets[p].addEventListener('click', function () {
+      var v = this.getAttribute('data-preset').split(',');
+      for (var i = 0; i < PV_FIELDS.length; i++) form.elements[PV_FIELDS[i]].value = v[i];
+      update(); used();
+    });
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    form.addEventListener('input', function () { update(); used(); });
+    update();
+    wireActions(box, 'panouri', function () {
+      var o = state.o, t = state.t;
+      return {
+        link: buildLink(form, PV_PARAMS),
+        subject: (box.getAttribute('data-subject') || 'Cerere ofertă') + ' (' + kw(o.kwp) + ' kW)',
+        text: 'Am folosit simulatorul de panouri de pe caloric.ro: ' + kw(o.kwp) + ' kW de panouri, baterie ' + fmt(o.battery) +
+          ' kWh, consumul casei ' + fmt(o.base) + ' kWh/an, încălzire ' + fmt(o.heat) + ' kWh/an, răcire ' + fmt(o.cool) + ' kWh/an.\n' +
+          'Rezultat orientativ pe an: produs ~' + fmt(round(t.pv, 100)) + ' kWh, din panouri ~' + fmt(round(t.fromPanels, 100)) +
+          ' kWh, din rețea ~' + fmt(round(t.imported, 100)) + ' kWh, în rețea ~' + fmt(round(t.exported, 100)) + ' kWh.'
       };
     });
   }
 
   // ---- Efficiency vs outdoor temperature (illustration) ------------------
-  // Certified points of one unit (partials/calc-cop.njk); straight lines
-  // between them, as on the chart.
+  // partials/calc-cop.njk: series of [°C, COP] points from the data sheets;
+  // straight lines between points, nothing outside them.
   function initCop(box) {
-    var pts = JSON.parse(box.getAttribute('data-points') || '[]');
-    var g = JSON.parse(box.getAttribute('data-geom') || '[640,260,48,16,16,36]');
-    var W = g[0], H = g[1], L = g[2], R = g[3], T = g[4], B = g[5];
-    var ui = box.querySelector('[data-interactive]');
-    var range = box.querySelector('input[name="temp"]');
+    var series = JSON.parse(box.getAttribute('data-series') || '[]');
+    var g = JSON.parse(box.getAttribute('data-geom') || '[]');
+    var W = g[0], H = g[1], L = g[2], R = g[3], T = g[4], B = g[5], TMIN = g[6], TMAX = g[7], CMAX = g[8];
+    var ui = box.querySelector('[data-interactive]'), range = box.querySelector('input[name="temp"]');
     var marker = box.querySelector('[data-marker]');
-    if (!ui || !range || !marker || pts.length < 2) return;
-    var mline = marker.querySelector('[data-mline]'), mdot = marker.querySelector('[data-mdot]');
-    var out = function (k) { return box.querySelector('[data-out="' + k + '"]'); };
-    var bar = box.querySelector('[data-bar="cop"]');
+    if (!ui || !range || !marker || !series.length) return;
+    var out = outFn(box), mline = marker.querySelector('[data-mline]');
     var used = once(function () { track('calculator_use', { calculator: 'eficienta_ger' }); });
     ui.className = ui.className.replace(/\bhidden\b/, '');
     marker.setAttribute('class', '');
-    function copAt(t) {
-      if (t <= pts[0][0]) return pts[0][1];
-      for (var i = 1; i < pts.length; i++) {
-        if (t <= pts[i][0]) {
-          var a = pts[i - 1], b = pts[i];
+    function at(points, t) {
+      if (points.length === 1) return Math.abs(points[0][0] - t) < 0.5 ? points[0][1] : null;
+      if (t < points[0][0] || t > points[points.length - 1][0]) return null;
+      for (var i = 1; i < points.length; i++) {
+        if (t <= points[i][0]) {
+          var a = points[i - 1], b = points[i];
           return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]);
         }
       }
-      return pts[pts.length - 1][1];
+      return null;
     }
+    function x(t) { return L + (t - TMIN) / (TMAX - TMIN) * (W - L - R); }
+    function y(c) { return T + (CMAX - c) / CMAX * (H - T - B); }
     function update() {
-      var t = parseInt(range.value, 10), cop = copAt(t);
-      var x = L + (t + 20) / 32 * (W - L - R), y = T + (8 - cop) / 8 * (H - T - B);
-      mline.setAttribute('x1', x); mline.setAttribute('x2', x);
-      mdot.setAttribute('cx', x); mdot.setAttribute('cy', y);
-      out('temp').textContent = fmt(t);
-      out('cop').textContent = fmt(cop, 1);
-      bar.style.width = Math.min(100, cop / 8 * 100) + '%';
-      out('note').textContent = 'La ' + fmt(t) + '°C, pentru 1 kWh de curent primești ~' + fmt(cop, 1) +
-        ' kWh de căldură, de ' + fmt(cop, 1) + ' ori mai mult decât de la un calorifer electric. ' +
-        (t <= -7 ? 'Pe ger aparatul merge aproape la maxim și eficiența scade, dar rămâne mult peste încălzirea electrică directă.'
-          : (t >= 7 ? 'În zilele blânde merge la putere mică, de aceea eficiența e atât de mare.'
-            : 'Asta e zona în care stă cea mai mare parte a iernii noastre.'));
+      var t = parseInt(range.value, 10), vals = {};
+      mline.setAttribute('x1', x(t)); mline.setAttribute('x2', x(t));
+      out('temp').textContent = (t > 0 ? '+' : '') + fmt(t);
+      for (var i = 0; i < series.length; i++) {
+        var s = series[i], v = at(s.points, t), dot = marker.querySelector('[data-dot="' + s.id + '"]');
+        vals[s.id] = v;
+        box.querySelector('[data-val="' + s.id + '"]').textContent = v === null ? '–' : fmt(v, 2);
+        box.querySelector('[data-bar="' + s.id + '"]').style.width = v === null ? '0' : Math.min(100, v / CMAX * 100) + '%';
+        if (v === null) dot.setAttribute('visibility', 'hidden');
+        else { dot.setAttribute('visibility', 'visible'); dot.setAttribute('cx', x(t)); dot.setAttribute('cy', y(v)); }
+      }
+      var note = 'La ' + (t > 0 ? '+' : '') + fmt(t) + '°C: ';
+      if (vals.aa !== null) note += 'aerul condiționat dă ~' + fmt(vals.aa, 1) + ' kWh de căldură pentru 1 kWh de curent, de ' + fmt(vals.aa, 1) + ' ori mai mult decât un calorifer electric. ';
+      if (vals.aw35 !== null) note += 'Pompa aer-apă cu pardoseală: ~' + fmt(vals.aw35, 1) + '. ';
+      note += t >= 5 ? 'Aproape de punctul nominal din fișe (+7°C), pompele de căldură sunt cele mai eficiente.'
+        : (t <= -7 ? 'Pe ger, eficiența scade, dar o pompă de căldură dă în continuare de 2-3 ori mai multă căldură decât un calorifer electric, pentru același curent.'
+          : 'Cea mai mare parte a iernii noastre e între -5 și +5°C.');
+      out('note').textContent = note;
     }
     range.addEventListener('input', function () { update(); used(); });
     update();
@@ -436,6 +447,7 @@
     var type = boxes[b].getAttribute('data-calc');
     if (type === 'btu' && E) initBtu(boxes[b]);
     else if (type === 'cost' && E) initCost(boxes[b]);
+    else if (type === 'pv' && E) initPv(boxes[b]);
     else if (type === 'cop') initCop(boxes[b]);
   }
 })();

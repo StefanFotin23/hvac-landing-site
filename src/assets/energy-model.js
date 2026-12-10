@@ -1,77 +1,95 @@
-/* Monthly energy balance for caloric.ro calculators — 2026-12-10.
+/* Energy maths for the caloric.ro calculators — 2026-12-10.
  * Pure functions, no DOM: used by assets/calc.js in the browser and by
- * tests/calc.test.js under Node. ES5. All profiles are orientative for
- * south-east Romania and documented in docs/GHIDURI.md. */
+ * tests/energy-model.test.js under Node. ES5.
+ *
+ * Panels: no tariffs, no prosumer rules, no market prices (they change; the
+ * owner asked for technical numbers only). Everything is scaled from one
+ * real installation: a house in Brăila, all electric (heat pump heating and
+ * cooling, no gas), 16 kW of panels facing roughly south. Monthly values
+ * from the inverter app for 2026: January and August exact (monthly
+ * screens), the other months read from the yearly chart and matched to its
+ * totals (produced 16.610 kWh, consumed 9.338, exported 9.479, imported
+ * 2.532 kWh, 1 Jan - 10 Dec); December completed by estimate. The house has
+ * a 12 kWh battery (January: 93,5 kWh discharged, August: 255 kWh). See
+ * docs/GHIDURI.md.
+ */
 (function (root) {
   'use strict';
   var MONTHS = ['ian', 'feb', 'mar', 'apr', 'mai', 'iun', 'iul', 'aug', 'sep', 'oct', 'noi', 'dec'];
-  // PV output per kWp (south-facing, ~30°), kWh per month: ~1.330 kWh/kWp/an.
-  var PV_PER_KWP = [45, 65, 105, 135, 160, 170, 180, 165, 125, 90, 52, 38];
-  // Share of the yearly heat demand in each month (heating degree days).
-  var HEAT_SHARE = [0.21, 0.18, 0.15, 0.08, 0.02, 0, 0, 0, 0, 0.06, 0.12, 0.18];
-  // Heat pump efficiency by month relative to its seasonal value (colder = lower).
-  var COP_FACTOR = [0.80, 0.85, 0.97, 1.15, 1.20, 1, 1, 1, 1, 1.15, 1.00, 0.85];
-  // Share of the yearly cooling demand.
-  var COOL_SHARE = [0, 0, 0, 0, 0, 0.20, 0.40, 0.32, 0.08, 0, 0, 0];
-  // Household base use (lights, appliances) by month, relative.
-  var BASE_WEIGHT = [1.10, 1.05, 1.00, 0.95, 0.92, 0.90, 0.95, 0.95, 0.92, 1.00, 1.08, 1.18];
-  // Part of each load that falls in daylight hours and can use PV directly.
-  var DAY_SHARE = { base: 0.35, heat: 0.35, cool: 0.75 };
-  // Hour-by-hour mismatch inside a month: not all of the overlap is usable.
-  var DIRECT_LIMIT = 0.9;
+
+  // The reference house, kWh per month.
+  var REF = {
+    kwp: 16,
+    battery: 12,
+    pv:       [391, 495, 1490, 1918, 2232, 2340, 2279, 2125, 1617, 892, 670, 330],
+    // Consumption split: base = lights, appliances, cooking, hot water (the
+    // level of the mild months); heating and cooling = what goes above it.
+    base:     [530, 530, 530, 530, 530, 530, 530, 530, 528, 510, 530, 530],
+    heat:     [724, 508, 217, 96, 0, 0, 0, 0, 0, 0, 199, 550],
+    cool:     [0, 0, 0, 0, 47, 289, 466, 483, 0, 0, 0, 0],
+    imported: [892, 640, 106, 31, 6, 6, 31, 24, 19, 112, 310, 770]
+  };
+  var DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  // Without a battery: the share of the overlap min(production, consumption)
+  // used straight from the panels. From the two months with exact data, with
+  // what the battery delivered taken out: January (production below
+  // consumption) and August (production above consumption).
+  var DIRECT_NO_BATTERY = {
+    pvBelowLoad: (1253.68 - 892.48 - 93.5) / 390.9,
+    pvAboveLoad: (1013.26 - 24.36 - 255.0) / 1013.26
+  };
+  // Battery: each day it stores part of the midday surplus and gives it back
+  // in the evening and at night, limited by its size, by the surplus and by
+  // what the house still needs. Round trip 90%. Not every day fills it
+  // (cloudy days, uneven surplus): USE is how much of that daily limit the
+  // reference battery (12 kWh) really delivered, matched on January (93,5 kWh)
+  // and August (255 kWh); spring and autumn, with changeable weather, lower.
+  var BATTERY = {
+    efficiency: 0.9,
+    use: [0.84, 0.84, 0.6, 0.6, 0.914, 0.914, 0.914, 0.914, 0.6, 0.6, 0.84, 0.84]
+  };
 
   function sum(a) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return s; }
-
-  // Monthly electricity of a heat pump with seasonal efficiency `scop`
-  // delivering `heat` kWh per year. Normalised so that the yearly total is
-  // exactly heat / scop.
-  function heatPumpMonthly(heat, scop) {
-    var norm = 0, i;
-    for (i = 0; i < 12; i++) if (HEAT_SHARE[i]) norm += HEAT_SHARE[i] / COP_FACTOR[i];
-    var out = [];
-    for (i = 0; i < 12; i++) out.push(HEAT_SHARE[i] ? heat * HEAT_SHARE[i] / (scop * COP_FACTOR[i]) * (1 / norm) : 0);
-    return out;
-  }
-  function spread(total, weights) {
-    var w = sum(weights), out = [];
-    for (var i = 0; i < 12; i++) out.push(w ? total * weights[i] / w : 0);
+  function scale(profile, total) {
+    var t = sum(profile), out = [];
+    for (var i = 0; i < 12; i++) out.push(t ? profile[i] * total / t : 0);
     return out;
   }
 
-  // Month by month: what the panels cover directly, what is netted against
-  // the grid in the same month (quantitative compensation, monthly since
-  // 26 July 2026, Law 160/2026 and ANRE Order 67/2026), what is bought and
-  // what surplus is left (valued in money, not carried to winter).
-  // opts: { base, heat (array), cool (array), kwp }
-  function balance(opts) {
-    var base = spread(opts.base || 0, BASE_WEIGHT);
-    var heat = opts.heat || [0,0,0,0,0,0,0,0,0,0,0,0];
-    var cool = opts.cool || [0,0,0,0,0,0,0,0,0,0,0,0];
-    var kwp = opts.kwp || 0;
-    var rows = [];
+  // Month by month for a house with `kwp` of panels, a battery of `battery`
+  // kWh (0 = none) and the given yearly consumption (kWh) of base use,
+  // heating and cooling, each following the reference house's monthly shape.
+  function solar(o) {
+    var base = scale(REF.base, o.base), heat = scale(REF.heat, o.heat), cool = scale(REF.cool, o.cool);
+    var cap = o.battery || 0, rows = [];
     for (var i = 0; i < 12; i++) {
+      var pv = REF.pv[i] * o.kwp / REF.kwp;
       var load = base[i] + heat[i] + cool[i];
-      var pv = kwp * PV_PER_KWP[i];
-      var dayLoad = DAY_SHARE.base * base[i] + DAY_SHARE.heat * heat[i] + DAY_SHARE.cool * cool[i];
-      var direct = Math.min(pv * DIRECT_LIMIT, dayLoad);
-      var imp = load - direct, exp = pv - direct;
-      var comp = Math.min(imp, exp);
-      rows.push({ month: MONTHS[i], load: load, base: base[i], heat: heat[i], cool: cool[i], pv: pv,
-        direct: direct, compensated: comp, bought: imp - comp, surplus: exp - comp });
+      var k = pv < load ? DIRECT_NO_BATTERY.pvBelowLoad : DIRECT_NO_BATTERY.pvAboveLoad;
+      var direct = k * Math.min(pv, load);
+      var perDay = Math.min(cap, BATTERY.efficiency * (pv - direct) / DAYS[i], (load - direct) / DAYS[i]);
+      var battery = cap > 0 ? Math.max(0, BATTERY.use[i] * DAYS[i] * perDay) : 0;
+      rows.push({ month: MONTHS[i], pv: pv, load: load, base: base[i], heat: heat[i], cool: cool[i],
+        direct: direct, battery: battery, fromPanels: direct + battery,
+        exported: pv - direct - battery / BATTERY.efficiency, imported: load - direct - battery });
     }
     return rows;
   }
   function totals(rows) {
-    var t = { load: 0, pv: 0, direct: 0, compensated: 0, bought: 0, surplus: 0 };
+    var t = { pv: 0, load: 0, base: 0, heat: 0, cool: 0, direct: 0, battery: 0, fromPanels: 0, exported: 0, imported: 0 };
     for (var i = 0; i < rows.length; i++) for (var k in t) t[k] += rows[i][k];
     return t;
   }
-  // Money, lei per year: bought kWh at the full price; netted kWh still pay
-  // grid tariffs and taxes, so they save only the active-energy part; the
-  // surplus is paid at the month's average day-ahead (PZU) price.
-  function bill(rows, p) {
-    var t = totals(rows);
-    return t.bought * p.el + t.compensated * Math.max(0, p.el - p.active) - t.surplus * p.surplus;
+
+  // Heat pump electricity by month for `heat` kWh of heat a year at seasonal
+  // efficiency `scop`, following the reference house's heating months.
+  // Colder months get a lower efficiency; the yearly total is heat / scop.
+  var COP_FACTOR = [0.80, 0.85, 0.97, 1.15, 1, 1, 1, 1, 1, 1.15, 1.00, 0.85];
+  function heatPumpMonthly(heat, scop) {
+    var share = scale(REF.heat, 1), norm = 0, i, out = [];
+    for (i = 0; i < 12; i++) if (share[i]) norm += share[i] / COP_FACTOR[i];
+    for (i = 0; i < 12; i++) out.push(share[i] ? heat * share[i] / (scop * COP_FACTOR[i] * norm) : 0);
+    return out;
   }
 
   // Room sizing for one indoor unit, kW.
@@ -92,9 +110,8 @@
     return { cooling: cooling, heating: heating, size: pick };
   }
 
-  var M = { MONTHS: MONTHS, PV_PER_KWP: PV_PER_KWP, HEAT_SHARE: HEAT_SHARE, COOL_SHARE: COOL_SHARE,
-    heatPumpMonthly: heatPumpMonthly, spread: spread, balance: balance, totals: totals, bill: bill,
-    roomPower: roomPower, SIZES: SIZES };
+  var M = { MONTHS: MONTHS, REF: REF, DAYS: DAYS, DIRECT_NO_BATTERY: DIRECT_NO_BATTERY, BATTERY: BATTERY, sum: sum, scale: scale, solar: solar, totals: totals,
+    heatPumpMonthly: heatPumpMonthly, roomPower: roomPower, SIZES: SIZES };
   if (typeof module === 'object' && module.exports) module.exports = M;
   else root.CaloricEnergy = M;
 })(this);

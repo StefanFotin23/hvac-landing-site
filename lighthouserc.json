@@ -35,7 +35,9 @@
         "http://localhost/ghiduri/miros-aer-conditionat/",
         "http://localhost/ghiduri/merita-ventilatia-cu-recuperare-de-caldura/",
         "http://localhost/dictionar/",
-        "http://localhost/zone-deservite/"
+        "http://localhost/zone-deservite/",
+        "http://localhost/simulatoare/",
+        "http://localhost/calculator-panouri-fotovoltaice/"
       ]
     },
     "assert": {

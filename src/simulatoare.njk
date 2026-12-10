@@ -1,0 +1,165 @@
+---
+layout: base.njk
+title: "Simulatoare: consum, panouri, eficiență, putere | Caloric"
+description: "Simulatoare gratuite Caloric: panouri și consum lună de lună pe date reale, costul încălzirii, eficiența pe ger din fișele Daikin și puterea pentru o cameră."
+ogTitle: "Laboratorul Caloric: simulatoare gratuite"
+ogKicker: "Simulatoare"
+permalink: "simulatoare/index.html"
+pageLabel: "Simulatoare"
+navActive: "simulatoare"
+isHome: false
+formSubject: "Cerere ofertă nouă - Caloric (pagina Simulatoare)"
+breadcrumb:
+  - name: "Acasă"
+    url: "/"
+  - name: "Simulatoare"
+    url: "/simulatoare/"
+---
+{#
+  "Laboratorul Caloric" (2026-12-10, cycle 3): the page behind the
+  "Simulatoare" button in the top menu. The owner wants the homepage kept as
+  it is and the extras here, with a more digital, eye-catching look that
+  still fits the site (same colours and fonts). Dark hero with a grid and a
+  drawn chart (CSS in input.css, "Simulatoare"), glass cards for the four
+  simulators, then the guides and the other pages. Static: no script here.
+#}
+<nav aria-label="Breadcrumb" class="bg-ice-950 pt-20 md:pt-24">
+  <ol class="max-w-7xl mx-auto px-5 sm:px-8 py-3 flex flex-wrap items-center gap-1.5 text-sm text-ice-100/70">
+    <li class="flex items-center gap-1.5"><a href="/" class="hover:text-white hover:underline transition-colors">Acasă</a><span aria-hidden="true" class="text-ice-100/40">›</span></li>
+    <li><span aria-current="page" class="text-white">Simulatoare</span></li>
+  </ol>
+</nav>
+
+<header class="sim-hero relative overflow-hidden bg-ice-950 text-white">
+  <div class="sim-glow sim-glow-a" aria-hidden="true"></div>
+  <div class="sim-glow sim-glow-b" aria-hidden="true"></div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-ice-300">
+        <span class="sim-pulse" aria-hidden="true"></span> Laboratorul Caloric
+      </p>
+      <h1 class="mt-5 text-4xl sm:text-6xl font-extrabold leading-[1.05] tracking-tight">
+        Simulează-ți casa <span class="sim-gradient-text">înainte să alegi.</span>
+      </h1>
+      <p class="mt-6 text-lg sm:text-xl text-ice-100/85 leading-relaxed max-w-xl">
+        Patru simulatoare pe date reale: cât produc panourile lună de lună, cât te costă încălzirea, ce randament are o pompă de căldură pe ger și ce putere îți trebuie. Rulează în browserul tău; nu trimit nimic.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#simulatoare" class="inline-flex items-center gap-2 bg-ember-500 hover:bg-ember-600 text-ice-950 font-semibold px-6 py-3 rounded-xl transition-colors">{% icon "bolt" %} Începe</a>
+        <a href="#ghiduri" class="inline-flex items-center gap-2 border border-white/25 hover:bg-white/10 font-semibold px-6 py-3 rounded-xl transition-colors">Ghiduri pe înțeles</a>
+      </div>
+    </div>
+    <div class="sim-panel rounded-3xl p-5 sm:p-6" aria-hidden="true">
+      <div class="flex items-center justify-between text-xs text-ice-300/80 font-semibold uppercase tracking-wider">
+        <span>Casă reală, Brăila · 16 kW</span><span class="flex items-center gap-1.5"><span class="sim-pulse"></span> 2026</span>
+      </div>
+      <svg viewBox="0 0 360 170" class="mt-4 w-full h-auto">
+        {%- set pv = [391, 495, 1490, 1918, 2232, 2340, 2279, 2125, 1617, 892, 670, 330] -%}
+        {%- set load = [1254, 1038, 747, 626, 577, 819, 996, 1013, 528, 510, 729, 1080] -%}
+        {%- for v in pv %}
+        <rect class="sim-bar" style="--i: {{ loop.index0 }}" x="{{ 8 + loop.index0 * 29 }}" y="{{ 150 - v / 2400 * 130 }}" width="12" height="{{ v / 2400 * 130 }}" rx="2" fill="#fbbf24"/>
+        {%- endfor %}
+        <polyline class="sim-line" fill="none" stroke="#93d3fd" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
+          points="{% for v in load %}{{ 20 + loop.index0 * 29 }},{{ 150 - v / 2400 * 130 }} {% endfor %}"/>
+        <line x1="0" x2="360" y1="150" y2="150" stroke="rgba(255,255,255,0.25)"/>
+        {%- for m in ["I","F","M","A","M","I","I","A","S","O","N","D"] %}
+        <text x="{{ 14 + loop.index0 * 29 }}" y="165" text-anchor="middle" fill="rgba(219,239,254,0.55)" font-size="9">{{ m }}</text>
+        {%- endfor %}
+      </svg>
+      <div class="mt-4 grid grid-cols-3 gap-3 text-center">
+        <div class="rounded-xl bg-white/5 border border-white/10 py-3"><p class="text-lg font-extrabold text-amber-300">16.610</p><p class="text-[11px] text-ice-100/70">kWh produși</p></div>
+        <div class="rounded-xl bg-white/5 border border-white/10 py-3"><p class="text-lg font-extrabold text-ice-200">9.338</p><p class="text-[11px] text-ice-100/70">kWh consumați</p></div>
+        <div class="rounded-xl bg-white/5 border border-white/10 py-3"><p class="text-lg font-extrabold text-emerald-300">4,04</p><p class="text-[11px] text-ice-100/70">COP la +7°C</p></div>
+      </div>
+      <p class="mt-3 text-xs text-ice-100/60"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-amber-400 align-middle"></span> produs de panouri &nbsp; <span class="inline-block w-4 h-0.5 bg-ice-300 align-middle"></span> consumul casei, pe luni</p>
+    </div>
+  </div>
+</header>
+
+<section id="simulatoare" class="sim-section relative bg-ice-950 text-white pb-20 sm:pb-28 scroll-mt-24" aria-labelledby="sim-title">
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+    <h2 id="sim-title" class="text-2xl sm:text-3xl font-extrabold">Simulatoare</h2>
+    <p class="mt-2 text-ice-100/70 max-w-2xl">Alege unul. Poți trimite rezultatul pe WhatsApp sau prin formular, ca să pornim oferta de la cifrele tale.</p>
+    <ul class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+      <li>
+        <a href="/calculator-panouri-fotovoltaice/" class="sim-card group block h-full rounded-3xl p-6 sm:p-7">
+          <svg viewBox="0 0 120 48" class="w-28 h-auto" aria-hidden="true">{% for h in [10, 16, 30, 38, 44, 46, 45, 42, 32, 18, 13, 7] %}<rect x="{{ loop.index0 * 10 }}" y="{{ 46 - h }}" width="6" height="{{ h }}" rx="1.5" fill="#fbbf24" opacity="{{ 0.55 + h / 100 }}"/>{% endfor %}</svg>
+          <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-amber-300">Pe date reale</p>
+          <h3 class="mt-1 text-xl font-bold">Panouri și consum, lună de lună</h3>
+          <p class="mt-2 text-sm text-ice-100/75 leading-relaxed">Slidere pentru puterea panourilor (4–28 kW), baterie și consum. Vezi cât produci, cât consumi, cât trimiți și cât iei din rețea, vara și iarna.</p>
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ember-400 group-hover:gap-3 transition-all">Deschide simulatorul {% icon "arrow-right", "text-xs" %}</span>
+        </a>
+      </li>
+      <li>
+        <a href="/ghiduri/scop-seer-cop-explicat/#eficienta-pe-ger" class="sim-card group block h-full rounded-3xl p-6 sm:p-7">
+          <svg viewBox="0 0 120 48" class="w-28 h-auto" aria-hidden="true"><polyline points="2,40 40,26 80,16 118,8" fill="none" stroke="#93d3fd" stroke-width="3" stroke-linecap="round"/><polyline points="40,32 80,22 118,6" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round"/><line x1="2" x2="118" y1="42" y2="42" stroke="#f87171" stroke-width="2" stroke-dasharray="4 3"/></svg>
+          <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-ice-300">Din fișele tehnice</p>
+          <h3 class="mt-1 text-xl font-bold">Eficiența pe ger, de la +7°C în jos</h3>
+          <p class="mt-2 text-sm text-ice-100/75 leading-relaxed">Mută temperatura de afară și compară aerul condiționat, pompa aer-apă, centrala pe gaz și caloriferul electric.</p>
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ember-400 group-hover:gap-3 transition-all">Deschide graficul {% icon "arrow-right", "text-xs" %}</span>
+        </a>
+      </li>
+      <li>
+        <a href="/calculator-cost-incalzire/" class="sim-card group block h-full rounded-3xl p-6 sm:p-7">
+          <svg viewBox="0 0 120 48" class="w-28 h-auto" aria-hidden="true"><rect x="0" y="4" width="46" height="7" rx="3.5" fill="#60b8f9"/><rect x="0" y="16" width="64" height="7" rx="3.5" fill="#93d3fd"/><rect x="0" y="28" width="70" height="7" rx="3.5" fill="#fd7c3f"/><rect x="0" y="40" width="118" height="7" rx="3.5" fill="#ef4444"/></svg>
+          <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-ember-400">Cu prețurile tale</p>
+          <h3 class="mt-1 text-xl font-bold">Cât te costă încălzirea pe an</h3>
+          <p class="mt-2 text-sm text-ice-100/75 leading-relaxed">Aer condiționat, pompă aer-apă, gaz sau calorifere electrice: aceeași căldură, patru prețuri. Trimite rezultatul ca link.</p>
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ember-400 group-hover:gap-3 transition-all">Compară {% icon "arrow-right", "text-xs" %}</span>
+        </a>
+      </li>
+      <li>
+        <a href="/calculator-btu/" class="sim-card group block h-full rounded-3xl p-6 sm:p-7">
+          <svg viewBox="0 0 120 48" class="w-28 h-auto" aria-hidden="true"><rect x="2" y="6" width="116" height="36" rx="8" fill="none" stroke="#93d3fd" stroke-width="2.5"/><rect x="8" y="14" width="58" height="20" rx="4" fill="#3a9df3" opacity="0.7"/><text x="92" y="30" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">kW</text></svg>
+          <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-ice-300">În 30 de secunde</p>
+          <h3 class="mt-1 text-xl font-bold">Ce putere îți trebuie pentru o cameră</h3>
+          <p class="mt-2 text-sm text-ice-100/75 leading-relaxed">În kW, cu echivalentul în BTU din magazine, după suprafață, izolație, soare și ce faci în cameră.</p>
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ember-400 group-hover:gap-3 transition-all">Calculează {% icon "arrow-right", "text-xs" %}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="ghiduri" class="py-20 sm:py-24 bg-white dark:bg-ice-950 scroll-mt-24" aria-labelledby="ghiduri-title">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wider text-ember-700 dark:text-ember-400">Pe înțeles</p>
+        <h2 id="ghiduri-title" class="mt-2 text-3xl font-extrabold text-ice-950 dark:text-ice-50">Ghiduri</h2>
+      </div>
+      <a href="/ghiduri/" class="text-sm font-semibold text-ice-700 dark:text-ice-300 hover:underline">Toate ghidurile →</a>
+    </div>
+    <ul class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {%- for g in collections.guideList %}
+      <li>
+        <a href="{{ g.url }}" class="group block h-full rounded-2xl border border-ice-100 dark:border-ice-800 bg-ice-50/60 dark:bg-ice-900 p-5 hover:border-ice-300 hover:shadow-md transition-all">
+          <span class="block font-bold text-ice-950 dark:text-ice-50 group-hover:text-ice-700 dark:group-hover:text-ice-300">{{ g.data.navTitle or g.data.title }}</span>
+          <span class="mt-1.5 block text-sm text-ice-900/70 dark:text-ice-100/70 leading-relaxed">{{ g.data.description }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="pb-20 sm:pb-24 bg-white dark:bg-ice-950" aria-labelledby="mai-mult-title">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <h2 id="mai-mult-title" class="text-2xl font-extrabold text-ice-950 dark:text-ice-50">Mai multe despre noi</h2>
+    <ul class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+      {%- for l in [
+        { t: "Servicii", u: "/servicii/", d: "Toate serviciile, pe categorii." },
+        { t: "Dicționar", u: "/dictionar/", d: "SCOP, kWp, inverter, R32…" },
+        { t: "Zone deservite", u: "/zone-deservite/", d: "Brăila, Galați și împrejurimi." },
+        { t: "Despre noi", u: "/despre-noi/", d: "Din 1995, în Brăila." },
+        { t: "Mărci", u: "/marci/", d: "Daikin, Value și altele." }
+      ] %}
+      <li><a href="{{ l.u }}" class="block h-full rounded-2xl border border-ice-100 dark:border-ice-800 p-5 hover:border-ice-300 transition-colors"><span class="block font-bold text-ice-950 dark:text-ice-50">{{ l.t }}</span><span class="mt-1 block text-sm text-ice-900/70 dark:text-ice-100/70">{{ l.d }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<script type="application/ld+json">{{ page | articleJsonLd("Simulatoare Caloric", description, false, false, "CollectionPage") | safe }}</script>
+
+{% include "partials/contact.njk" %}

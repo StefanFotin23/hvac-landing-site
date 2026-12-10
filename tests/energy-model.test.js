@@ -1,62 +1,61 @@
 // Tests for src/assets/energy-model.js — 2026-12-10.
-// Run: node --test tests/*.test.js   (Node 18+, no dependencies; CI runs it in the
-// "Build + browser compatibility" job). They pin down the maths behind the
-// calculators and the example in the PV guide, so a change to a profile or
-// a formula that moves those numbers fails here first.
+// Run: node --test tests/*.test.js   (Node 18+, no dependencies; CI runs it in
+// the "Build + browser compatibility" job). They pin the panel simulator to
+// the real data of the reference house (January and August 2026, exact
+// from the inverter app) and check the other formulas.
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const E = require('../src/assets/energy-model.js');
 
-const sum = (a) => a.reduce((s, x) => s + x, 0);
-const close = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} not within ${tol} of ${b}`);
-const zeros = Array(12).fill(0);
+const close = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a.toFixed(1)} not within ${tol} of ${b}`);
+const REF_USE = { kwp: 16, battery: 12, base: 6338, heat: 2294, cool: 1285 };
 
-test('monthly profiles add up', () => {
-  close(sum(E.HEAT_SHARE), 1, 1e-9, 'heating shares');
-  close(sum(E.COOL_SHARE), 1, 1e-9, 'cooling shares');
-  close(sum(E.PV_PER_KWP), 1330, 40, 'PV yield per kWp and year (south-east Romania)');
-  assert.ok(E.PV_PER_KWP[6] > E.PV_PER_KWP[0] * 3, 'July produces far more than January');
+test('reference house: January and August match the inverter app', () => {
+  const r = E.solar(REF_USE);
+  close(r[0].pv, 390.9, 2, 'January produced');
+  close(r[0].load, 1253.68, 5, 'January consumed');
+  close(r[0].imported, 892.48, 20, 'January from the grid');
+  close(r[0].battery, 93.5, 10, 'January from the battery');
+  close(r[7].pv, 2125.3, 2, 'August produced');
+  close(r[7].load, 1013.26, 5, 'August consumed');
+  close(r[7].imported, 24.36, 15, 'August from the grid');
+  close(r[7].exported, 1100.5, 30, 'August to the grid');
+  close(r[7].battery, 255, 15, 'August from the battery');
 });
 
-test('heat pump: the yearly total equals heat / SCOP, January is the least efficient month', () => {
-  const m = E.heatPumpMonthly(12000, 4.2);
-  close(sum(m), 12000 / 4.2, 1e-6, 'yearly electricity');
-  const copJan = (12000 * E.HEAT_SHARE[0]) / m[0], copApr = (12000 * E.HEAT_SHARE[3]) / m[3];
-  assert.ok(copJan < 4.2 && copApr > 4.2, `COP Jan ${copJan.toFixed(2)} < 4.2 < COP Apr ${copApr.toFixed(2)}`);
-  assert.deepEqual(m.slice(5, 9), [0, 0, 0, 0], 'no heating June-September');
+test('reference house: the year is close to the app totals', () => {
+  const t = E.totals(E.solar(REF_USE));
+  close(t.pv, 16779, 1, 'produced (full year, December estimated)');
+  close(t.load, 9917, 1, 'consumed (full year)');
+  // App, 1 Jan - 10 Dec: imported 2.532, exported 9.479 kWh.
+  assert.ok(t.imported > 2532 && t.imported < 3300, `imported ${t.imported}`);
+  assert.ok(t.exported > 8800 && t.exported < 9800, `exported ${t.exported}`);
 });
 
-test('without panels everything is bought and the bill is linear', () => {
-  const rows = E.balance({ base: 2400, heat: E.heatPumpMonthly(12000, 4.2), cool: zeros, kwp: 0 });
-  const t = E.totals(rows);
-  close(t.bought, t.load, 1e-6, 'bought = load');
-  assert.equal(t.surplus, 0);
-  close(E.bill(rows, { el: 1.3, active: 0.8, surplus: 0.4 }), t.load * 1.3, 1e-6, 'bill');
-});
-
-test('each month balances, and compensation never crosses months', () => {
-  const rows = E.balance({ base: 2400, heat: E.heatPumpMonthly(12000, 4.2), cool: E.spread(250, E.COOL_SHARE), kwp: 5 });
-  for (const r of rows) {
-    close(r.direct + r.compensated + r.bought, r.load, 1e-6, `${r.month} consumption`);
-    close(r.direct + r.compensated + r.surplus, r.pv, 1e-6, `${r.month} production`);
-    assert.ok(!(r.bought > 1e-9 && r.surplus > 1e-9), `${r.month}: bought and surplus in the same month`);
-    assert.ok(r.direct <= r.pv * 0.9 + 1e-9, `${r.month}: direct use above the hourly-mismatch limit`);
+test('each month balances and nothing goes negative', () => {
+  for (const o of [REF_USE, { ...REF_USE, battery: 0 }, { kwp: 4, battery: 20, base: 12000, heat: 12000, cool: 5000 }, { kwp: 28, battery: 0, base: 1500, heat: 0, cool: 0 }]) {
+    for (const r of E.solar(o)) {
+      close(r.direct + r.battery + r.imported, r.load, 1e-6, `${r.month} consumption`);
+      close(r.direct + r.battery / E.BATTERY.efficiency + r.exported, r.pv, 1e-6, `${r.month} production`);
+      for (const k of ['direct', 'battery', 'imported', 'exported']) assert.ok(r[k] >= -1e-9, `${r.month} ${k} = ${r[k]}`);
+    }
   }
 });
 
-test('the PV guide example (100 m2, 12.000 kWh, aer-aer, 5 kWp) still holds', () => {
-  const heat = E.heatPumpMonthly(12000, 4.2), cool = E.spread(250, E.COOL_SHARE);
-  const rows = E.balance({ base: 2400, heat, cool, kwp: 5 });
-  const idx = { winter: [0, 1, 2, 9, 10, 11], summer: [3, 4, 5, 6, 7, 8] };
-  const agg = (s, k) => idx[s].reduce((acc, i) => acc + rows[i][k], 0);
-  close(agg('winter', 'bought'), 2050, 100, 'winter bought (guide: ~2.050 kWh)');
-  close(agg('summer', 'surplus'), 3100, 150, 'summer surplus (guide: ~3.100 kWh)');
-  close(rows[0].bought + rows[1].bought + rows[11].bought, 1700, 100, 'Dec-Feb bought (guide: ~1.700 kWh)');
-  const p = { el: 1.3, active: 0.8, surplus: 0.4 };
-  const ref = E.bill(E.balance({ base: 2400, heat: zeros, cool, kwp: 5 }), p);
-  close(E.bill(rows, p) - ref, 3000, 100, 'heating cost with panels (guide: ~3.000 lei)');
-  close((12000 / 4.2) * 1.3, 3700, 50, 'heating cost without panels (guide: ~3.700 lei)');
+test('production scales with the installed power; a battery never hurts', () => {
+  const a = E.totals(E.solar({ ...REF_USE, kwp: 8 })), b = E.totals(E.solar({ ...REF_USE, kwp: 16 }));
+  close(b.pv, 2 * a.pv, 1e-6, 'double power, double production');
+  const none = E.totals(E.solar({ ...REF_USE, battery: 0 })), six = E.totals(E.solar({ ...REF_USE, battery: 6 }));
+  const twelve = E.totals(E.solar(REF_USE));
+  assert.ok(none.imported > six.imported && six.imported > twelve.imported, 'more battery, less from the grid');
+});
+
+test('heat pump by month: yearly total is heat / SCOP, January least efficient', () => {
+  const m = E.heatPumpMonthly(12000, 4.2), share = E.scale(E.REF.heat, 1);
+  close(E.sum(m), 12000 / 4.2, 1e-6, 'yearly electricity');
+  assert.ok(12000 * share[0] / m[0] < 4.2 && 12000 * share[3] / m[3] > 4.2, 'colder month, lower COP');
+  assert.deepEqual(m.slice(4, 10), [0, 0, 0, 0, 0, 0], 'no heating May-October in the reference house');
 });
 
 test('room power: kW steps and the winter reserve', () => {

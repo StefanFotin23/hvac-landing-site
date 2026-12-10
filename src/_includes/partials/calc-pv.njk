@@ -1,0 +1,95 @@
+{#
+  Panels: production and consumption, month by month (2026-12-10, cycle 3,
+  as the owner asked: technical numbers only, no tariffs or prosumer rules).
+  Everything is scaled from one real all-electric house in Brăila with 16 kW
+  of panels and a 12 kWh battery (src/assets/energy-model.js, REF): sliders
+  for the panels, the battery and the house's yearly consumption, plus a few
+  ready-made scenarios. Markup only; calc.js (initPv) draws the chart.
+  Shareable link: ?kw=10&bat=5&b=5000&h=3000&c=800.
+#}
+{%- set ref = { kw: 16, bat: 12, base: 6338, heat: 2294, cool: 1285 } -%}
+<div id="calculator" class="calc not-prose my-10 rounded-3xl border border-ice-100 dark:border-ice-800 bg-gradient-to-br from-ice-50 to-white dark:from-ice-900 dark:to-ice-950 p-6 sm:p-8 shadow-sm scroll-mt-28" data-calc="pv"
+     data-wa="{{ site.whatsappHref }}" data-subject="Cerere ofertă - Panouri și consum">
+  <h2 class="text-2xl font-extrabold text-ice-950 dark:text-ice-50 flex items-center gap-3">{% icon "bolt", "text-ember-500" %} Panouri și consum, lună de lună</h2>
+  <p class="mt-2 text-sm text-ice-900/70 dark:text-ice-100/70">Pornim de la o casă reală din Brăila, integral electrică (încălzire și răcire cu pompă de căldură, fără gaz), cu {{ ref.kw }} kW de panouri orientate aproximativ spre sud și o baterie de {{ ref.bat }} kWh. Mută sliderele și vezi cât produc panourile, cât consumă casa, cât trimiți în rețea și cât iei din rețea.</p>
+
+  <form class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6" novalidate>
+    <label class="block sm:col-span-2">
+      <span class="flex justify-between gap-3 text-sm font-semibold text-ice-900 dark:text-ice-200"><span>Puterea panourilor</span><span><span data-out="kw">{{ ref.kw }}</span> kW</span></span>
+      <input name="kw" type="range" min="4" max="28" step="0.5" value="{{ ref.kw }}" class="mt-2 w-full accent-ember-500">
+      <span class="mt-1 flex justify-between text-xs text-ice-900/60 dark:text-ice-100/60"><span>4 kW</span><span>16 kW (casa din exemplu)</span><span>28 kW</span></span>
+    </label>
+    <label class="block sm:col-span-2">
+      <span class="flex justify-between gap-3 text-sm font-semibold text-ice-900 dark:text-ice-200"><span>Baterie</span><span><span data-out="bat">{{ ref.bat }}</span> kWh</span></span>
+      <input name="bat" type="range" min="0" max="20" step="1" value="{{ ref.bat }}" class="mt-2 w-full accent-amber-500">
+      <span class="mt-1 flex justify-between text-xs text-ice-900/60 dark:text-ice-100/60"><span>fără baterie</span><span>20 kWh</span></span>
+    </label>
+    <label class="block">
+      <span class="flex justify-between gap-3 text-sm font-semibold text-ice-900 dark:text-ice-200"><span>Consumul casei, fără încălzire și răcire</span><span><span data-out="b">{{ ref.base }}</span> kWh/an</span></span>
+      <input name="b" type="range" min="1500" max="12000" step="100" value="{{ ref.base }}" class="mt-2 w-full accent-ice-600">
+      <span class="mt-1 block text-xs text-ice-900/60 dark:text-ice-100/60">Lumină, electrocasnice, gătit, apă caldă.</span>
+    </label>
+    <label class="block">
+      <span class="flex justify-between gap-3 text-sm font-semibold text-ice-900 dark:text-ice-200"><span>Curent pentru încălzire</span><span><span data-out="h">{{ ref.heat }}</span> kWh/an</span></span>
+      <input name="h" type="range" min="0" max="12000" step="100" value="{{ ref.heat }}" class="mt-2 w-full accent-ember-500">
+      <span class="mt-1 block text-xs text-ice-900/60 dark:text-ice-100/60">Pompă de căldură sau aer condiționat. Vezi <a href="/calculator-cost-incalzire/" class="underline">calculatorul de cost</a> pentru casa ta.</span>
+    </label>
+    <label class="block">
+      <span class="flex justify-between gap-3 text-sm font-semibold text-ice-900 dark:text-ice-200"><span>Curent pentru răcire</span><span><span data-out="c">{{ ref.cool }}</span> kWh/an</span></span>
+      <input name="c" type="range" min="0" max="5000" step="50" value="{{ ref.cool }}" class="mt-2 w-full accent-ice-500">
+    </label>
+  </form>
+
+  <div class="mt-6">
+    <p class="text-sm font-semibold text-ice-900 dark:text-ice-200">Sau alege un scenariu</p>
+    <div class="mt-2 flex flex-wrap gap-2" role="group" aria-label="Scenarii">
+      <button type="button" class="calc-toggle" data-preset="16,12,6338,2294,1285" aria-pressed="true">Casa din exemplu</button>
+      <button type="button" class="calc-toggle" data-preset="16,0,6338,2294,1285" aria-pressed="false">Aceeași casă, fără baterie</button>
+      <button type="button" class="calc-toggle" data-preset="6,0,3500,0,300" aria-pressed="false">Casă cu gaz, 6 kW</button>
+      <button type="button" class="calc-toggle" data-preset="10,5,4000,3500,600" aria-pressed="false">Pompă de căldură, 10 kW + 5 kWh</button>
+      <button type="button" class="calc-toggle" data-preset="5,0,2500,0,400" aria-pressed="false">Casă mică, 5 kW, fără baterie</button>
+    </div>
+  </div>
+
+  <div class="mt-8 grid grid-cols-2 lg:grid-cols-5 gap-3" aria-live="polite">
+    <div class="rounded-2xl bg-ember-50 dark:bg-ice-900 p-4"><p class="text-xs font-semibold uppercase tracking-wider text-ember-700 dark:text-ember-300">Produs</p><p class="mt-1 text-xl font-extrabold text-ice-950 dark:text-ice-50"><span data-out="pv">–</span> <span class="text-sm font-semibold">kWh</span></p></div>
+    <div class="rounded-2xl bg-ice-50 dark:bg-ice-900 p-4"><p class="text-xs font-semibold uppercase tracking-wider text-ice-700 dark:text-ice-300">Consumat</p><p class="mt-1 text-xl font-extrabold text-ice-950 dark:text-ice-50"><span data-out="load">–</span> <span class="text-sm font-semibold">kWh</span></p></div>
+    <div class="rounded-2xl bg-ember-50 dark:bg-ice-900 p-4"><p class="text-xs font-semibold uppercase tracking-wider text-ember-700 dark:text-ember-300">Din panouri (direct + baterie)</p><p class="mt-1 text-xl font-extrabold text-ice-950 dark:text-ice-50"><span data-out="fromPanels">–</span> <span class="text-sm font-semibold">kWh</span></p><p class="text-xs text-ice-900/70 dark:text-ice-100/70" data-out="directPct"></p></div>
+    <div class="rounded-2xl bg-emerald-50 dark:bg-ice-900 p-4"><p class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Trimis în rețea</p><p class="mt-1 text-xl font-extrabold text-ice-950 dark:text-ice-50"><span data-out="exported">–</span> <span class="text-sm font-semibold">kWh</span></p></div>
+    <div class="col-span-2 lg:col-span-1 rounded-2xl bg-ice-950 text-white p-4"><p class="text-xs font-semibold uppercase tracking-wider text-ice-300">Luat din rețea</p><p class="mt-1 text-xl font-extrabold"><span data-out="imported">–</span> <span class="text-sm font-semibold">kWh</span></p></div>
+  </div>
+
+  <div class="mt-6 rounded-2xl border border-ice-100 dark:border-ice-800 bg-white dark:bg-ice-950 p-5 sm:p-6">
+    <h3 class="text-lg font-bold text-ice-950 dark:text-ice-50">Lună de lună</h3>
+    <div class="calc-chart mt-5" data-out="chart" role="img" aria-label="Producție și consum pe luni"></div>
+    <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-ice-900/80 dark:text-ice-100/80">
+      <li class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm bg-amber-400"></span>Produs de panouri</li>
+      <li class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm bg-ember-300"></span>Consum acoperit direct din panouri</li>
+      <li class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm bg-amber-200"></span>Din baterie (energie de la panouri, folosită seara)</li>
+      <li class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm bg-ice-800 dark:bg-ice-500"></span>Consum luat din rețea</li>
+      <li class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm bg-emerald-400"></span>Trimis în rețea (sub axă)</li>
+    </ul>
+    <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="rounded-xl bg-ice-50 dark:bg-ice-900 p-4">
+        <p class="text-xs uppercase tracking-wider font-semibold text-ice-700 dark:text-ice-300">Iarna (oct–mar)</p>
+        <p class="mt-1 text-sm text-ice-950 dark:text-ice-50" data-out="winter"></p>
+      </div>
+      <div class="rounded-xl bg-ember-50 dark:bg-ice-900 p-4">
+        <p class="text-xs uppercase tracking-wider font-semibold text-ember-700 dark:text-ember-300">Vara (apr–sep)</p>
+        <p class="mt-1 text-sm text-ice-950 dark:text-ice-50" data-out="summer"></p>
+      </div>
+    </div>
+  </div>
+
+  {% set share = true %}{% include "partials/calc-actions.njk" %}
+
+  <details class="mt-4 text-xs text-ice-900/70 dark:text-ice-100/70">
+    <summary class="cursor-pointer font-semibold">De unde vin cifrele</summary>
+    <ul class="mt-2 list-disc pl-5 flex flex-col gap-1">
+      <li>Datele reale ale casei din exemplu, din aplicația invertorului, pentru 2026 (1 ianuarie – 10 decembrie): 16.610 kWh produși, 9.338 kWh consumați, 9.479 kWh trimiși în rețea, 2.532 kWh luați din rețea. Ianuarie și august sunt exacte, celelalte luni citite din graficul anual; restul lui decembrie e estimat.</li>
+      <li>Producția crește proporțional cu puterea panourilor. Consumul păstrează forma pe luni a casei din exemplu: încălzirea în lunile reci, răcirea vara.</li>
+      <li>Cât din consum e acoperit direct din panouri vine din cele două luni exacte, fără partea bateriei. Bateria se încarcă din surplusul de la prânz și dă energia înapoi seara și noaptea, cu pierderi de ~10%; iarna se umple rar (surplus mic), vara aproape zilnic. În ianuarie, bateria casei din exemplu a dat 93,5 kWh, în august 255 kWh.</li>
+      <li>Orientarea, umbra și anul (mai mult sau mai puțin soare) schimbă cifrele. Sunt orientative, pentru a vedea ordinul de mărime.</li>
+    </ul>
+  </details>
+</div>
