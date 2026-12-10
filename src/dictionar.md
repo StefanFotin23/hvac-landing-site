@@ -1,6 +1,6 @@
 ---
 layout: layouts/page.njk
-title: "Dicționar: termeni din aer condiționat și pompe de căldură | Caloric"
+title: "Dicționar: aer condiționat și pompe de căldură | Caloric"
 description: "BTU, kW, SCOP, SEER, COP, inverter, R32, GWP, F-Gas, vidare, prosumator, PZU: termenii din fișele tehnice și din oferte, explicați pe scurt."
 h1: "Dicționar de termeni"
 ogTitle: "Dicționar: aer condiționat și pompe de căldură"

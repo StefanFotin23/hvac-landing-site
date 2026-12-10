@@ -1,6 +1,6 @@
 ---
-title: "R32, R410A sau R290? Agentul frigorific și regulile din 2027 | Caloric"
-description: "Ce agent frigorific au aparatele de aer condiționat și pompele de căldură, ce interzice Regulamentul UE 2024/573 din 2025, 2027 și 2029 și ce înseamnă pentru aparatul tău."
+title: "R32, R410A sau R290? Ce se schimbă din 2027 | Caloric"
+description: "Ce agent frigorific au aparatele de aer condiționat și pompele de căldură, ce interzice Regulamentul UE 2024/573 și ce înseamnă pentru aparatul tău."
 navTitle: "R32, R410A sau R290?"
 h1: "R32, R410A sau R290: ce agent frigorific și ce se schimbă din 2027"
 ogTitle: "R32, R410A, R290: ce se schimbă din 2027"

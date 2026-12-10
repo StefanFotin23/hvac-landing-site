@@ -17,8 +17,7 @@
   <p class="mt-2 text-sm text-ice-900/70 dark:text-ice-100/70">Punctele certificate ale unui aparat real, Daikin Perfera de 3,5 kW, la încălzire. Mută temperatura și vezi câtă căldură dă pentru 1 kWh de curent.</p>
 
   <div class="mt-6 rounded-2xl bg-white dark:bg-ice-950 border border-ice-100 dark:border-ice-800 p-3 sm:p-4">
-    <svg viewBox="0 0 {{ W }} {{ H }}" class="w-full h-auto" role="img" aria-labelledby="cop-chart-title">
-      <title id="cop-chart-title">COP-ul unui Daikin Perfera de 3,5 kW între -20°C și +12°C: de la 2,5 la 7,7</title>
+    <svg viewBox="0 0 {{ W }} {{ H }}" class="w-full h-auto" role="img" aria-label="COP-ul unui Daikin Perfera de 3,5 kW între -20°C și +12°C: de la 2,5 la 7,7">
       {%- for c in [0, 2, 4, 6, 8] %}
       <line x1="{{ L }}" x2="{{ W - R }}" y1="{{ py(c) }}" y2="{{ py(c) }}" class="stroke-ice-100 dark:stroke-ice-800" stroke-width="1"/>
       <text x="{{ L - 8 }}" y="{{ py(c) | float + 4 }}" text-anchor="end" class="fill-ice-900/60 dark:fill-ice-100/60" font-size="12">{{ c }}</text>

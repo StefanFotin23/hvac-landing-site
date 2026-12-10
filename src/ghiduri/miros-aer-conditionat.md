@@ -1,5 +1,5 @@
 ---
-title: "Miros neplăcut din aerul condiționat: cauze și igienizare | Caloric"
+title: "Miros din aerul condiționat: cauze și igienizare | Caloric"
 description: "De ce miroase aerul condiționat a mucegai, a umezeală sau a ars, ce poți curăța singur și ce înseamnă o igienizare făcută corect, pas cu pas."
 navTitle: "Miros din aerul condiționat"
 h1: "Miros neplăcut din aerul condiționat: de unde vine și ce faci"

@@ -1,7 +1,7 @@
 ---
 layout: layouts/page.njk
 title: "Zone deservite: Brăila, Galați și județele din jur | Caloric"
-description: "Unde montăm și facem service pentru aer condiționat și pompe de căldură: Brăila și tot județul, Galați și zona apropiată, iar pentru proiecte mai mari, mai departe."
+description: "Unde montăm și facem service pentru aer condiționat și pompe de căldură: Brăila și tot județul, Galați și zona apropiată, iar la cerere mai departe."
 h1: "Unde lucrăm"
 ogTitle: "Caloric: Brăila, Galați și județele din jur"
 kicker: "Zone deservite"

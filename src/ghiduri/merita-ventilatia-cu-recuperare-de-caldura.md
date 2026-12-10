@@ -1,6 +1,6 @@
 ---
 title: "Merită ventilația cu recuperare de căldură? | Caloric"
-description: "Ce face ventilația cu recuperare de căldură, cât din căldură recuperează, când merită (case noi, condens, mucegai, zgomot) și diferența dintre unitățile de perete și cele centralizate."
+description: "Ce face ventilația cu recuperare de căldură, cât recuperează, când merită (case noi, condens, mucegai, zgomot) și unități de perete vs. sistem centralizat."
 navTitle: "Merită ventilația cu recuperare?"
 h1: "Merită ventilația cu recuperare de căldură?"
 ogTitle: "Merită ventilația cu recuperare de căldură?"
