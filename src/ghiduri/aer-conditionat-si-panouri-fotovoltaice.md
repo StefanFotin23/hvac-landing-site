@@ -1,6 +1,6 @@
 ---
 title: "Aer condiționat și panouri fotovoltaice | Caloric"
-description: "Panouri fotovoltaice și încălzire cu aer condiționat: ce acoperă panourile iarna și vara, compensarea lunară pentru prosumatori din 2026 și ce faci cu surplusul."
+description: "Panouri fotovoltaice și încălzire cu aer condiționat: ce acoperă panourile iarna și vara, compensarea lunară pentru prosumatori și ce faci cu surplusul."
 navTitle: "Aer condiționat + fotovoltaice"
 h1: "Aer condiționat și panouri fotovoltaice: ce acoperă panourile, vara și iarna"
 ogTitle: "Aer condiționat + panouri fotovoltaice"
