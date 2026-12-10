@@ -25,9 +25,9 @@ related:
   - title: "Mărci cu care lucrăm"
     url: "/marci/"
     text: "Daikin, Value și celelalte."
-  - title: "Ghiduri"
-    url: "/ghiduri/"
-    text: "Răspunsurile pe care le dăm zilnic, scrise pe înțeles."
+  - title: "Zone deservite"
+    url: "/zone-deservite/"
+    text: "Brăila, Galați și județele din jur."
 ---
 ## Cine suntem
 
