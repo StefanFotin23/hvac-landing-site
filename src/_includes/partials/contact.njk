@@ -39,7 +39,7 @@
           </div>
         </div>
 
-        <a href="{{ site.whatsappHref }}" target="_blank" rel="noopener"
+        <a href="{{ pageLabel | whatsappLink }}" target="_blank" rel="noopener"
            class="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1fbd5a] text-white font-semibold text-lg px-6 py-4 rounded-xl shadow-lg shadow-green-900/20 transition-all hover:-translate-y-0.5">
           {% icon "whatsapp", "text-2xl" %}
           Scrie-ne pe WhatsApp
@@ -109,7 +109,7 @@
 
           <div>
             <label for="phone" class="block text-sm font-semibold text-ice-900 dark:text-ice-200 mb-1.5">Număr de telefon</label>
-            <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="07xx xxx xxx"
+            <input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="07xx xxx xxx"
                    class="w-full px-4 py-3 rounded-lg border border-ice-200 dark:border-ice-700 focus:border-ice-500 dark:bg-ice-950/60 dark:text-ice-50 focus:ring-2 focus:ring-ice-200 dark:focus:ring-ice-700 outline-none transition-all">
           </div>
 

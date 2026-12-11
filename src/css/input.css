@@ -365,3 +365,9 @@ picture[data-auto] > source {
 [hidden]:where(:not([hidden="until-found"])) {
   display: none !important;
 }
+
+/* Contact form field the visitor must fix (site.js marks it aria-invalid). */
+#quote-form [aria-invalid="true"] {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 2px rgb(220 38 38 / 0.25);
+}

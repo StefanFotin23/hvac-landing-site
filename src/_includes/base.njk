@@ -47,14 +47,14 @@
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ site.baseUrl }}{{ page.url }}">
-<meta property="og:image" content="{{ site.baseUrl }}/{{ site.ogImage }}">
+<meta property="og:image" content="{{ site.baseUrl }}/{{ page.url | ogImageFor }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ title }}">
 <meta name="twitter:description" content="{{ description }}">
-<meta name="twitter:image" content="{{ site.baseUrl }}/{{ site.ogImage }}">
+<meta name="twitter:image" content="{{ site.baseUrl }}/{{ page.url | ogImageFor }}">
 
 <!-- JSON-LD LocalBusiness (HVACBusiness subtype) — name/address/phone/hours
      for local-search rich results. Deliberately NO aggregateRating here:
@@ -143,7 +143,7 @@
      IP goes to Google before consent (GDPR pass, 2026-08-30). -->
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
-<body class="bg-white text-ice-950 dark:text-ice-50 antialiased dark:bg-ice-950" data-page="{{ pageLabel }}" data-open-days="{{ site.hours.openDays | join(',') }}" data-open-start="{{ site.hours.openStart }}" data-open-end="{{ site.hours.openEnd }}">
+<body class="bg-white text-ice-950 dark:text-ice-50 antialiased dark:bg-ice-950" data-page="{{ pageLabel }}" data-phone="{{ site.phone }}" data-open-days="{{ site.hours.openDays | join(',') }}" data-open-start="{{ site.hours.openStart }}" data-open-end="{{ site.hours.openEnd }}">
 
 <a href="#main-content" class="skip-link">Sari la conținut</a>
 

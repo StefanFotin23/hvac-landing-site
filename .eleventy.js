@@ -39,6 +39,32 @@ module.exports = function (eleventyConfig) {
   // git isn't available.
   const { execFileSync } = require("child_process");
   const lastmodCache = new Map();
+  // whatsappLink(pageLabel) — 2026-12-10. WhatsApp link with a first
+  // message already typed, naming the page the visitor writes from, so the
+  // chat starts with context ("...de pe pagina Pompe de căldură").
+  eleventyConfig.addFilter("whatsappLink", function (pageLabel) {
+    const site = require("./src/_data/site.js");
+    const where = pageLabel && !/^acas/i.test(pageLabel) ? ` (pagina „${pageLabel}”)` : "";
+    return `${site.whatsappHref}?text=${encodeURIComponent(`Bună ziua! Vă scriu de pe caloric.ro${where}. `)}`;
+  });
+
+  // ogImageFor(url) — 2026-12-10. The page's own social preview card
+  // (src/assets/og/<slug>.jpg, made by scripts/make_og_images.py) when it
+  // exists, otherwise the site-wide image. Slug: "/servicii/x/" -> "servicii-x".
+  eleventyConfig.addFilter("ogImageFor", function (url) {
+    const slug = String(url || "/").replace(/^\/|\/$/g, "").replace(/\//g, "-");
+    const file = `assets/og/${slug}.jpg`;
+    if (slug) {
+      try {
+        fs.accessSync(path.join(__dirname, "src", file));
+        return file;
+      } catch (e) {
+        // no card for this page: fall back below
+      }
+    }
+    return require("./src/_data/site.js").ogImage;
+  });
+
   // isoDateInDays(days) — 2026-12-09, for security.txt's Expires field:
   // the build time plus that many days, as an RFC 3339 timestamp.
   eleventyConfig.addFilter("isoDateInDays", function (days) {

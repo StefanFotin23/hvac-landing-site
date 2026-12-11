@@ -110,9 +110,26 @@
     var area = a.closest('section[id], header, footer, nav');
     var where = a.getAttribute('data-loc') || (area && (area.id || area.tagName.toLowerCase())) || 'page';
     var params = { link_location: where, page_label: document.body.getAttribute('data-page') || '' };
+    // Outside links are classified by their host name (a.hostname), never by
+    // a substring of the whole URL: "evil.example/?facebook.com" must not count.
+    var host = (a.hostname || '').toLowerCase();
+    var onHost = function (domain) { return host === domain || host.slice(-(domain.length + 1)) === '.' + domain; };
     if (href.indexOf('tel:') === 0) track('click_call', params);
-    else if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1) track('click_whatsapp', params);
+    else if (onHost('wa.me') || onHost('api.whatsapp.com')) track('click_whatsapp', params);
     else if (href.indexOf('mailto:') === 0 || href.indexOf('/cdn-cgi/l/email-protection') !== -1) track('click_email', params);
+    // 2026-12-10: visits to our other profiles and route requests.
+    else if (onHost('facebook.com')) track('click_social', Object.assign({ network: 'facebook' }, params));
+    else if (onHost('maps.app.goo.gl') || /^maps\.google\.[a-z.]+$/.test(host) ||
+             (/^(www\.)?google\.[a-z.]+$/.test(host) && (a.pathname || '').indexOf('/maps') === 0)) track('click_directions', params);
+  });
+
+  // First interaction with a lead form (2026-12-10): with generate_lead it
+  // shows how many people start the form but do not send it.
+  document.addEventListener('focusin', function (e) {
+    var f = e.target && e.target.form;
+    if (!f || f.dataset.started || !f.querySelector('[name="access_key"]')) return;
+    f.dataset.started = '1';
+    track('form_start', { page_label: document.body.getAttribute('data-page') || '' });
   });
 
   // ---- Footer year -------------------------------------------------------
@@ -315,6 +332,7 @@
           + '</div>';
       }).join('');
       if (window.CaloricEngagement) window.CaloricEngagement.trackProduct(card.dataset.modalTitle || '');
+      track('select_content', { content_type: 'product', item_id: card.dataset.modalTitle || '' });
       modalLastFocused = document.activeElement;
       productModal.classList.remove('hidden'); productModal.classList.add('flex');
       productModal.setAttribute('aria-hidden', 'false');
@@ -627,6 +645,9 @@
     var formResult = document.getElementById('form-result');
     var submitBtn = quoteForm.querySelector('button[type="submit"]');
     var submitLabel = document.getElementById('submit-label');
+    var sentAt = 0;
+    var phoneField = quoteForm.querySelector('[name="phone"]');
+    if (phoneField) phoneField.addEventListener('input', function () { phoneField.removeAttribute('aria-invalid'); });
 
     quoteForm.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -640,6 +661,25 @@
         formResult.textContent = 'Te rugăm să confirmi căsuța de securitate (captcha) înainte de a trimite.';
         formResult.className = 'text-sm font-medium text-center text-red-600';
         return;
+      }
+
+      // Romanian phone number (2026-12-10): 10 digits starting with 07
+      // (mobile) or 02/03 (landline), written any common way: spaces, dots,
+      // dashes, +40 / 0040 prefix. A typo here meant a lead we could not
+      // call back; now the visitor sees it before sending.
+      var phoneInput = quoteForm.querySelector('[name="phone"]');
+      if (phoneInput) {
+        var digits = phoneInput.value.replace(/[\s.\-()\/]/g, '').replace(/^(\+40|0040)/, '0');
+        var phoneOk = /^0[237]\d{8}$/.test(digits);
+        phoneInput.setAttribute('aria-invalid', phoneOk ? 'false' : 'true');
+        if (!phoneOk) {
+          formResult.classList.remove('hidden');
+          formResult.textContent = 'Verifică numărul de telefon: 10 cifre, de exemplu 0744 123 456.';
+          formResult.className = 'text-sm font-medium text-center text-red-600';
+          phoneInput.focus();
+          return;
+        }
+        phoneInput.value = digits.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
       }
 
       var engagementField = quoteForm.querySelector('[name="context_navigare"]');
@@ -672,9 +712,12 @@
               county: payload.city || '',
               page_label: document.body.getAttribute('data-page') || '',
             });
-            formResult.textContent = 'Mulțumim! Cererea ta a fost trimisă. Te contactăm în curând.';
+            formResult.textContent = 'Mulțumim! Cererea ta a fost trimisă. Te contactăm în curând. Dacă e urgent, sună-ne la ' + (document.body.getAttribute('data-phone') || 'numărul de mai sus') + '.';
             formResult.className = 'text-sm font-medium text-center text-green-600';
             quoteForm.reset();
+            // A second click right after a successful send was a duplicate
+            // lead; the button stays "Trimis" for 30 s.
+            sentAt = Date.now();
           } else {
             formResult.textContent = 'A apărut o eroare. Te rugăm să încerci din nou sau să ne scrii pe WhatsApp.';
             formResult.className = 'text-sm font-medium text-center text-red-600';
@@ -686,8 +729,13 @@
           formResult.className = 'text-sm font-medium text-center text-red-600';
         })
         .finally(function () {
-          submitBtn.disabled = false;
-          submitLabel.textContent = 'Trimite Cererea';
+          if (sentAt && Date.now() - sentAt < 1000) {
+            submitLabel.textContent = 'Trimis ✓';
+            setTimeout(function () { submitBtn.disabled = false; submitLabel.textContent = 'Trimite Cererea'; }, 30000);
+          } else {
+            submitBtn.disabled = false;
+            submitLabel.textContent = 'Trimite Cererea';
+          }
         });
     });
   }

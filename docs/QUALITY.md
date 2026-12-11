@@ -50,7 +50,7 @@ Teste de producție (blochează):
 - Fiecare pagină din sitemap răspunde 200, e HTML și are canonical spre ea însăși.
 - 404 real (nu „soft 404”) pentru adrese inexistente.
 - Redirect-uri permanente: `http://`, `www.`, `/index.html`, `/daikin.html`, `/value.html`, `/privacy.html`, `/daikin` fără slash.
-- Headere: HSTS ≥ 6 luni, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`. CSP prezent (ca `<meta>` în pagină), cu `object-src 'none'` și fără `'unsafe-inline'` la scripturi.
+- Headere: HSTS ≥ 6 luni, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`. CSP prezent (ca `<meta>` în pagină), cu `object-src 'none'` și fără `'unsafe-inline'` la scripturi. Domeniul `.ro` înregistrat încă cel puțin 45 de zile (whois RoTLD; dacă whois nu răspunde, nu dă alarmă).
 - TLS 1.3 și 1.2 funcționează. Certificatul mai are cel puțin 14 zile.
 - HTML, CSS și JS servite comprimat (Brotli sau gzip). Se negociază HTTP/2.
 
@@ -68,6 +68,7 @@ Rulează pe build, fără dependențe (`python3 scripts/check_site.py _site`). V
 - JSON-LD valid, cu `@context` schema.org și `@type`. Breadcrumb-urile duc la pagini reale.
 - Fiecare `<img>` are `alt` și `width`/`height` (puse automat la build din fișierul imaginii, vezi `img-dimensions` în `.eleventy.js`). Dacă imaginea are variante AVIF/WebP (`scripts/optimize_images.py`), build-ul o pune într-un `<picture>` cu ele (`picture-sources`); JPG/PNG-ul rămâne rezerva pentru browserele vechi.
 - Nicio imagine cu **locație GPS** în metadate (o poză făcută la client i-ar publica adresa); pozele trec prin `scripts/prepare_photos.py`, care o șterge.
+- Fiecare pagină indexabilă (în afară de cea principală) are propriul card de previzualizare pentru WhatsApp/Facebook (`scripts/make_og_images.py`); altfel, avertisment.
 - `/.well-known/security.txt` există, cu `Contact` și un `Expires` în următorul an.
 - Paginile de redirecționare pentru coduri QR (`src/short-links.njk`) sunt `noindex` și duc la o destinație validă.
 - Căi doar absolute (`/assets/...`), inclusiv `url()` din CSS (o cale relativă a stricat odată imaginea hero). Linkuri interne fără `.html`. Nimic pe `http://` sau `www.`.
