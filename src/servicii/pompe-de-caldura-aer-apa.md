@@ -37,7 +37,7 @@ calculator: "consum"
 
 O **pompă de căldură aer-apă** ia căldură din aerul de afară și o transferă în apa din instalația de încălzire: calorifere, ventiloconvectoare sau încălzire în pardoseală. Aceeași pompă poate face și **apa caldă menajeră**, iar unele modele pot și **răci** vara. Folosește doar curent electric, fără gaz și fără ardere.
 
-Suntem **partener oficial Daikin** și montăm pompe de căldură **Daikin Altherma**: unități monobloc sau split, cu boiler separat sau integrat, pentru case noi și pentru renovări.
+Montăm pompe de căldură **Daikin Altherma**: unități monobloc sau split, cu boiler separat sau integrat, pentru case noi și pentru renovări.
 
 ## Când e alegerea potrivită
 

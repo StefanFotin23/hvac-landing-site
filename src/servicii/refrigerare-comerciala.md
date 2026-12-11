@@ -26,8 +26,8 @@ faq:
     a: "Da: camere frigorifice și de congelare pentru magazine, restaurante și depozite, cu agregatul potrivit pentru volum și pentru cât de des se deschide ușa."
   - q: "Ce se întâmplă dacă se strică instalația în plin sezon?"
     a: "Ne sunați, iar noi venim cât mai repede, pentru că știm că marfa nu poate aștepta. Cu o revizie periodică, mare parte din defectele de vârf de sezon se pot preveni."
-  - q: "Lucrați cu Value?"
-    a: "Da, suntem distribuitor Value pentru Brăila și Galați, inclusiv pentru vitrine frigorifice."
+  - q: "Ce mărci de vitrine folosiți?"
+    a: "Alegem vitrina după produs, spațiu și buget, de la mai mulți producători. Vă spunem modelul și eticheta lui înainte de ofertă."
 ---
 
 În comerț, **frigul înseamnă marfă vândută sau marfă aruncată**. O vitrină potrivită păstrează produsele la temperatura și umiditatea corecte, le arată bine clienților și consumă cât trebuie. Una aleasă greșit înseamnă flori ofilite, băuturi calde, condens pe sticlă și facturi mari.
@@ -43,6 +43,6 @@ faq:
 
 Florile, băuturile, carnea și prăjiturile au nevoie de **temperaturi și umidități diferite**. Pornim de la ce vindeți, de cât de des se deschide ușa și de locul în care stă vitrina (soare, căldură din magazin), apoi alegem echipamentul și îl reglăm. Am montat, de exemplu, vitrine personalizate pentru florării, unde umiditatea contează la fel de mult ca temperatura.
 
-## Partener Value
+## Scule pentru instalatori
 
-Suntem **distribuitor Value pentru Brăila și Galați**: avem acces rapid la stoc și la piese, deci și service-ul merge repede. Lucrăm și cu alte mărci, după cerințele proiectului. Detalii pe [pagina Value](/value/).
+Distribuim în Brăila **scule Value** pentru climatizare și refrigerare (pompe de vid, manometre, furtune), prin importatorul Value din România. Detalii pe [pagina Value](/value/).

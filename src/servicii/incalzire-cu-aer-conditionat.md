@@ -69,4 +69,4 @@ Pe scurt: **aer-aer** câștigă la investiție, deranj și viteza de încălzir
 
 ## Ce montăm
 
-Recomandăm aparate inverter gândite și pentru încălzire, cum sunt modelele **Daikin Perfera** (de perete sau consolă de pardoseală), la care suntem **partener oficial**. La vizită calculăm puterea necesară pentru iarnă, alegem locul unităților și vă spunem sincer dacă aer-aer vă poate acoperi toată încălzirea sau doar o parte.
+Recomandăm aparate inverter gândite și pentru încălzire, cum sunt modelele **Daikin Perfera** (de perete sau consolă de pardoseală), pe care le montăm des. La vizită calculăm puterea necesară pentru iarnă, alegem locul unităților și vă spunem sincer dacă aer-aer vă poate acoperi toată încălzirea sau doar o parte.

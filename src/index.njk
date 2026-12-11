@@ -47,7 +47,7 @@ formSubject: "Cerere ofertă nouă - Caloric"
         Soluții Profesionale de <span class="text-ice-300">Climatizare</span> și <span class="text-ember-400">Încălzire</span> în Brăila
       </h1>
       <p class="mt-6 text-lg sm:text-xl text-ice-100/90 max-w-xl">
-        Aer condiționat, pompe de căldură, ventilație și vitrine frigorifice — montaj, mentenanță și reparații pentru locuințe și spații comerciale, cu intervenție rapidă și lucru garantat.
+        Aer condiționat, pompe de căldură, ventilație și vitrine frigorifice — montaj, mentenanță și reparații pentru locuințe și spații comerciale, cu intervenție rapidă și montaj făcut după instrucțiunile producătorului.
       </p>
       <div class="mt-9 flex flex-col sm:flex-row gap-4">
         <a href="#contact" class="scroll-link inline-flex items-center justify-center gap-2 bg-ember-500 hover:bg-ember-600 text-ice-950 font-semibold text-lg px-8 py-4 rounded-xl shadow-lg shadow-ember-900/30 transition-all hover:-translate-y-0.5">
@@ -61,8 +61,8 @@ formSubject: "Cerere ofertă nouă - Caloric"
 
       <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-ice-100/90 text-sm font-medium">
         <span class="flex items-center gap-2">{% icon "medal", "text-ice-300" %} Peste 30 de ani de experiență</span>
-        <span class="flex items-center gap-2">{% icon "certificate", "text-ember-400" %} Partener Oficial Daikin</span>
-        <span id="google-rating-badge" class="flex items-center gap-2">{% icon "star", "text-ember-400" %} {{ site.googleRating.value }}/5 pe Google ({{ site.googleRating.count }} recenzii)</span>
+        <span class="flex items-center gap-2">{% icon "snowflake", "text-ember-400" %} Montaj și service Daikin</span>
+        <span id="google-rating-badge" class="flex items-center gap-2">{% icon "star", "text-ember-400" %} {{ site.googleRating.value }}/5 pe Google ({{ site.googleRating.count }} recenzii, {{ site.googleRating.asOf }})</span>
       </div>
     </div>
   </div>
@@ -172,10 +172,10 @@ formSubject: "Cerere ofertă nouă - Caloric"
 <section id="parteneri" class="py-20 sm:py-28 bg-ice-50/60 dark:bg-ice-950 scroll-mt-32">
   <div class="max-w-7xl mx-auto px-5 sm:px-8">
     <div class="max-w-2xl mx-auto text-center reveal">
-      <span class="text-ember-700 font-semibold uppercase tracking-wider text-sm">Parteneri</span>
-      <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-ice-950 dark:text-ice-50">Parteneriate care Contează</h2>
+      <span class="text-ember-700 font-semibold uppercase tracking-wider text-sm">Mărci</span>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-ice-950 dark:text-ice-50">Mărcile cu care lucrăm</h2>
       <p class="mt-4 text-ice-900/70 dark:text-ice-100/70 text-lg">
-        Lucrăm direct cu producători și distribuitori de top, ca să livrăm echipamente originale și service garantat.
+        Montăm și facem service la echipamente originale de la producători cunoscuți, după instrucțiunile lor.
       </p>
     </div>
 
@@ -184,12 +184,12 @@ formSubject: "Cerere ofertă nouă - Caloric"
       <!-- Daikin card -->
       <a href="/daikin/" class="reveal group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-ice-100 dark:bg-ice-900 dark:border-ice-800">
         <div class="h-40 bg-ice-50 border-b-4 border-ice-600 flex items-center justify-center px-8">
-          <img src="/assets/logo-daikin.png" alt="Sigla Daikin Business Partner" loading="lazy" decoding="async" class="max-h-20 max-w-full w-auto object-contain">
+          <span class="text-4xl font-extrabold tracking-tight text-ice-700 dark:text-ice-700">Daikin</span>
         </div>
         <div class="p-7">
-          <h3 class="text-xl font-bold text-ice-950 dark:text-ice-50">Partener Oficial Daikin</h3>
+          <h3 class="text-xl font-bold text-ice-950 dark:text-ice-50">Montaj și service Daikin</h3>
           <p class="mt-2 text-ice-900/70 dark:text-ice-100/70 leading-relaxed">
-            Instalăm și service-uim echipamente Daikin originale — climatizare, pompe de căldură și sisteme VRV, cu garanție de producător.
+            Instalăm și facem service la echipamente Daikin originale: climatizare, pompe de căldură și sisteme VRV.
           </p>
           <span class="mt-4 inline-flex items-center gap-2 text-ice-600 dark:text-ice-300 font-semibold group-hover:gap-3 transition-all">
             Vezi pagina Daikin {% icon "arrow-right", "text-sm" %}
@@ -203,9 +203,9 @@ formSubject: "Cerere ofertă nouă - Caloric"
           <img src="/assets/logo-value.png" alt="Sigla Value" loading="lazy" decoding="async" class="max-h-16 max-w-full w-auto object-contain">
         </div>
         <div class="p-7">
-          <h3 class="text-xl font-bold text-ice-950 dark:text-ice-50">Distribuitor Unic Value</h3>
+          <h3 class="text-xl font-bold text-ice-950 dark:text-ice-50">Scule Value pentru instalatori</h3>
           <p class="mt-2 text-ice-900/70 dark:text-ice-100/70 leading-relaxed">
-            Distribuitor unic Value pentru Brăila și Galați — acces direct la stoc și prețuri competitive pentru clienții noștri.
+            Distribuim în Brăila scule și accesorii Value pentru climatizare și refrigerare, prin importatorul Value din România.
           </p>
           <span class="mt-4 inline-flex items-center gap-2 text-ember-600 font-semibold group-hover:gap-3 transition-all">
             Vezi pagina Value {% icon "arrow-right", "text-sm" %}
@@ -215,20 +215,22 @@ formSubject: "Cerere ofertă nouă - Caloric"
 
     </div>
 
-    <!-- Secondary partners — understated, continuously-scrolling logo strip -->
+    <!-- Other brands — understated, continuously-scrolling strip of names.
+         Plain text, not logos (2026-12-11, legal audit): it only says which
+         brands we install and repair, without suggesting a partnership. -->
     <div class="reveal mt-14 pt-10 border-t border-ice-200/70 dark:border-ice-800 text-center">
-      <p class="text-sm font-semibold uppercase tracking-wider text-ice-900/50 dark:text-ice-300/50">Lucrăm și cu</p>
-      <!-- TODO: add Platinium's logo here (both loop passes below) once we have a proper high-res version -->
+      <p class="text-sm font-semibold uppercase tracking-wider text-ice-900/50 dark:text-ice-300/50">Montăm și facem service și pentru</p>
       <div class="logo-marquee mt-6">
         <div class="logo-marquee-track">
           {% for logo in partners.secondaryLogos %}
-          <img src="{{ logo.file }}" alt="{{ logo.alt }}" loading="lazy" decoding="async" class="h-8 sm:h-10 w-auto object-contain mx-8 sm:mx-12 opacity-70 hover:opacity-100 transition-opacity dark:bg-white dark:p-1.5 dark:rounded-md">
+          <span class="mx-8 sm:mx-12 whitespace-nowrap text-lg sm:text-xl font-bold text-ice-900/60 dark:text-ice-100/60">{{ logo.alt }}</span>
           {% endfor %}
           {% for logo in partners.secondaryLogos %}
-          <img src="{{ logo.file }}" alt="" aria-hidden="true" loading="lazy" decoding="async" class="h-8 sm:h-10 w-auto object-contain mx-8 sm:mx-12 opacity-70 hover:opacity-100 transition-opacity dark:bg-white dark:p-1.5 dark:rounded-md">
+          <span class="mx-8 sm:mx-12 whitespace-nowrap text-lg sm:text-xl font-bold text-ice-900/60 dark:text-ice-100/60" aria-hidden="true">{{ logo.alt }}</span>
           {% endfor %}
         </div>
       </div>
+      <p class="mt-5 text-xs text-ice-900/60 dark:text-ice-100/60">Mărcile aparțin proprietarilor lor; le numim doar ca să arătăm ce aparate montăm și reparăm.</p>
     </div>
   </div>
 </section>

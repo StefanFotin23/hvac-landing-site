@@ -61,4 +61,4 @@ Depistăm și reparăm defectele obișnuite: **scurgeri de agent frigorific** (c
 
 ## Toate mărcile, în Brăila și împrejurimi
 
-Facem service la **Daikin** (suntem partener oficial), **Value** (suntem distribuitor) și la aparatele altor mărci. Sediul e în Brăila, pe Bd. Dorobanților 466, iar în zona apropiată ne deplasăm la client.
+Facem service la aparate **Daikin** și la aparatele altor mărci. Sediul e în Brăila, pe Bd. Dorobanților 466, iar în zona apropiată ne deplasăm la client.
