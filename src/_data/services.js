@@ -127,9 +127,9 @@ const raw = {
         {
           id: "card-pompa-aer-apa",
           title: "Pompe de Căldură Aer-Apă",
-          shortText: "Încălzire, răcire și apă caldă dintr-un singur sistem — fără gaz, fără poluare, consum redus.",
+          shortText: "Încălzire, răcire și apă caldă dintr-un singur sistem — fără gaz și fără ardere în casă.",
           modalText:
-            "Încălzire, răcire și apă caldă menajeră dintr-un singur sistem, conectat la caloriferele sau încălzirea în pardoseală pe care le ai deja. Consumă exclusiv energie electrică — fără gaz, fără poluare, consum redus.",
+            "Încălzire, răcire și apă caldă menajeră dintr-un singur sistem, conectat la caloriferele sau încălzirea în pardoseală pe care le ai deja. Consumă exclusiv energie electrică — fără gaz și fără ardere în casă.",
           image: "/assets/stock-pompa-caldura-exterior.jpg",
           imageAlt: "Unitate exterioară de pompă de căldură lângă o casă",
           modalImages: [
