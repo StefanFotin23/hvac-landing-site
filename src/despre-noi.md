@@ -1,7 +1,7 @@
 ---
 layout: layouts/page.njk
 title: "Despre Caloric: instalații HVAC în Brăila din 1995 | Caloric"
-description: "Caloric Serv SRL, Brăila, din 1995: aer condiționat, pompe de căldură, ventilație și refrigerare. Montaj și service Daikin și pentru alte mărci cunoscute."
+description: "Caloric Serv SRL, Brăila, din 1995: aer condiționat, pompe de căldură, ventilație și refrigerare, cu personal certificat F-gaz (AGFR)."
 h1: "Despre Caloric"
 ogTitle: "Caloric: instalații HVAC în Brăila din 1995"
 ogKicker: "Din 1995"
@@ -46,6 +46,7 @@ Venim din zona de **inginerie mecanică și termodinamică**. De aceea recomand�
 
 - **Peste 30 de ani** în același oraș, cu aceeași adresă: {{ site.addressFull }}.
 - **Montaj și service [Daikin](/daikin/)** și pentru celelalte mărci importante; distribuim în Brăila [scule Value](/value/) pentru instalatori.
+- **Personal certificat F-gaz (AGFR)**, conform Regulamentului (UE) 2024/573: inginerul care conduce firma și un tehnician de montaj.
 - **Vizită și ofertă în scris** înainte de orice lucrare, cu echipamentul, lucrările incluse și prețul final.
 - **Service și mentenanță după montaj**, cu aceeași echipă care a făcut lucrarea.
 
