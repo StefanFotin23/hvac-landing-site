@@ -215,22 +215,25 @@ formSubject: "Cerere ofertă nouă - Caloric"
 
     </div>
 
-    <!-- Other brands — understated, continuously-scrolling strip of names.
-         Plain text, not logos (2026-12-11, legal audit): it only says which
-         brands we install and repair, without suggesting a partnership. -->
+    <!-- Other brands — understated, continuously-scrolling logo strip.
+         Legal audit 2026-12-11: logos of brands whose genuine products we
+         sell and install (bought from their distributors in Romania) are
+         informative use (CJEU C-63/97 BMW v Deenik, C-337/95 Dior v Evora),
+         as long as nothing suggests a partnership: so a neutral heading, no
+         "Parteneri", the official logo files unaltered, and the note below. -->
     <div class="reveal mt-14 pt-10 border-t border-ice-200/70 dark:border-ice-800 text-center">
-      <p class="text-sm font-semibold uppercase tracking-wider text-ice-900/50 dark:text-ice-300/50">Montăm și facem service și pentru</p>
+      <p class="text-sm font-semibold uppercase tracking-wider text-ice-900/50 dark:text-ice-300/50">Alte mărci pe care le vindem și le montăm</p>
       <div class="logo-marquee mt-6">
         <div class="logo-marquee-track">
           {% for logo in partners.secondaryLogos %}
-          <span class="mx-8 sm:mx-12 whitespace-nowrap text-lg sm:text-xl font-bold text-ice-900/60 dark:text-ice-100/60">{{ logo.alt }}</span>
+          <img src="{{ logo.file }}" alt="{{ logo.alt }}" loading="lazy" decoding="async" class="h-8 sm:h-10 w-auto object-contain mx-8 sm:mx-12 opacity-70 hover:opacity-100 transition-opacity dark:bg-white dark:p-1.5 dark:rounded-md">
           {% endfor %}
           {% for logo in partners.secondaryLogos %}
-          <span class="mx-8 sm:mx-12 whitespace-nowrap text-lg sm:text-xl font-bold text-ice-900/60 dark:text-ice-100/60" aria-hidden="true">{{ logo.alt }}</span>
+          <img src="{{ logo.file }}" alt="" aria-hidden="true" loading="lazy" decoding="async" class="h-8 sm:h-10 w-auto object-contain mx-8 sm:mx-12 opacity-70 hover:opacity-100 transition-opacity dark:bg-white dark:p-1.5 dark:rounded-md">
           {% endfor %}
         </div>
       </div>
-      <p class="mt-5 text-xs text-ice-900/60 dark:text-ice-100/60">Mărcile aparțin proprietarilor lor; le numim doar ca să arătăm ce aparate montăm și reparăm.</p>
+      <p class="mt-5 text-xs text-ice-900/60 dark:text-ice-100/60">Mărcile și siglele aparțin proprietarilor lor. Le arătăm doar ca să știi ce aparate vindem, montăm și reparăm; nu înseamnă un parteneriat cu producătorii.</p>
     </div>
   </div>
 </section>

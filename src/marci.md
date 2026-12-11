@@ -38,7 +38,7 @@ related:
 
 ## Lucrăm și cu
 
-Pentru montaj, service și igienizare lucrăm și cu: {% for logo in partners.secondaryLogos %}**{{ logo.alt }}**{% if not loop.last %}, {% endif %}{% endfor %}. Mărcile aparțin proprietarilor lor; le numim doar ca să arătăm ce aparate montăm și reparăm.
+Vindem, montăm, facem service și igienizare și pentru: {% for logo in partners.secondaryLogos %}**{{ logo.alt }}**{% if not loop.last %}, {% endif %}{% endfor %}. Mărcile aparțin proprietarilor lor; le numim doar ca să arătăm ce aparate vindem, montăm și reparăm, nu ca parteneriat.
 
 ## Ce contează mai mult decât marca
 
