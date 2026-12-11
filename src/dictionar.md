@@ -1,7 +1,7 @@
 ---
 layout: layouts/page.njk
 title: "Dicționar: aer condiționat și pompe de căldură | Caloric"
-description: "BTU, kW, SCOP, SEER, COP, inverter, R32, GWP, F-Gas, vidare, prosumator, PZU: termenii din fișele tehnice și din oferte, explicați pe scurt."
+description: "BTU, kW, SCOP, SEER, COP, inverter, R32, GWP, F-Gas, vidare, prosumator: termenii din fișele tehnice și din oferte, explicați pe scurt."
 h1: "Dicționar de termeni"
 ogTitle: "Dicționar: aer condiționat și pompe de căldură"
 kicker: "Ghid Caloric"
@@ -31,7 +31,7 @@ related:
     text: "Consum, comparații, panouri, revizie, mituri."
 ---
 
-Sări direct la: [ACM](#acm) · [Aer-aer](#aer-aer) · [Aer-apă](#aer-apa) · [Agent frigorific](#agent-frigorific) · [AGFR](#agfr) · [BTU](#btu) · [Compensare cantitativă](#compensare) · [Consolă](#consola) · [COP](#cop) · [Dezghețare](#dezghetare) · [EER](#eer) · [F-Gas](#f-gas) · [GWP](#gwp) · [Hidrobox](#hidrobox) · [Inverter](#inverter) · [ISCIR](#iscir) · [kW](#kw) · [kWh](#kwh) · [kWp](#kwp) · [Multisplit](#multisplit) · [Pdh](#pdh) · [Prosumator](#prosumator) · [PZU](#pzu) · [Recuperator de căldură](#recuperator) · [SCOP](#scop) · [SEER](#seer) · [Split](#split) · [Test de etanșeitate](#etanseitate) · [Vidare](#vidare)
+Sări direct la: [ACM](#acm) · [Aer-aer](#aer-aer) · [Aer-apă](#aer-apa) · [Agent frigorific](#agent-frigorific) · [AGFR](#agfr) · [BTU](#btu) · [Consolă](#consola) · [COP](#cop) · [Dezghețare](#dezghetare) · [EER](#eer) · [F-Gas](#f-gas) · [GWP](#gwp) · [Hidrobox](#hidrobox) · [Inverter](#inverter) · [ISCIR](#iscir) · [kW](#kw) · [kWh](#kwh) · [kWp](#kwp) · [Multisplit](#multisplit) · [Pdh](#pdh) · [Prosumator](#prosumator) · [Recuperator de căldură](#recuperator) · [SCOP](#scop) · [SEER](#seer) · [Split](#split) · [Test de etanșeitate](#etanseitate) · [Vidare](#vidare)
 
 ## A
 <div id="acm" class="scroll-mt-28"></div>
@@ -56,9 +56,6 @@ Sări direct la: [ACM](#acm) · [Aer-aer](#aer-aer) · [Aer-apă](#aer-apa) · [
 **BTU**. Unitate de măsură americană pentru putere termică, folosită în numele comerciale ale aparatelor. 9.000 / 12.000 / 18.000 / 24.000 BTU corespund aproximativ aparatelor de 2,5 / 3,5 / 5 / 7 kW. [Mai mult](/calculator-btu/)
 
 ## C
-<div id="compensare" class="scroll-mt-28"></div>
-
-**Compensare cantitativă**. Pentru prosumatori: din curentul luat din rețea într-o lună se scade cel mult cât ai trimis în rețea în aceeași lună. Din 26 iulie 2026 se face lunar. [Mai mult](/ghiduri/aer-conditionat-si-panouri-fotovoltaice/)
 <div id="consola" class="scroll-mt-28"></div>
 
 **Consolă (unitate de pardoseală)**. Unitate interioară montată jos pe perete, ca un calorifer. Încălzește uniform, de la nivelul podelei. [Mai mult](/servicii/incalzire-cu-aer-conditionat/)
@@ -105,10 +102,10 @@ Sări direct la: [ACM](#acm) · [Aer-aer](#aer-aer) · [Aer-apă](#aer-apa) · [
 **kW**. Putere: cât de repede produce un aparat căldură sau răcoare (sau cât curent consumă în acel moment). [Mai mult](/calculator-btu/)
 <div id="kwh" class="scroll-mt-28"></div>
 
-**kWh**. Energie: puterea înmulțită cu timpul. 1 kW timp de o oră = 1 kWh. Pe factură plătești kWh. [Mai mult](/calculator-cost-incalzire/)
+**kWh**. Energie: puterea înmulțită cu timpul. 1 kW timp de o oră = 1 kWh. Pe factură plătești kWh. [Mai mult](/calculator-consum-incalzire/)
 <div id="kwp" class="scroll-mt-28"></div>
 
-**kWp (kilowatt-peak)**. Puterea nominală a unor panouri fotovoltaice. În sudul României, 1 kWp produce orientativ ~1.300 kWh pe an. [Mai mult](/calculator-cost-incalzire/)
+**kWp (kilowatt-peak)**. Puterea nominală a unor panouri fotovoltaice. În sudul României, 1 kWp produce orientativ ~1.300 kWh pe an. [Mai mult](/calculator-panouri-fotovoltaice/)
 
 ## M
 <div id="multisplit" class="scroll-mt-28"></div>
@@ -122,10 +119,6 @@ Sări direct la: [ACM](#acm) · [Aer-aer](#aer-aer) · [Aer-apă](#aer-apa) · [
 <div id="prosumator" class="scroll-mt-28"></div>
 
 **Prosumator**. Cineva care consumă curent și îl și produce, de obicei cu panouri fotovoltaice, și trimite surplusul în rețea. [Mai mult](/ghiduri/aer-conditionat-si-panouri-fotovoltaice/)
-<div id="pzu" class="scroll-mt-28"></div>
-
-**PZU**. Piața pentru Ziua Următoare, administrată de OPCOM. Prețul mediu lunar PZU e folosit la plata surplusului prosumatorilor. [Mai mult](/ghiduri/aer-conditionat-si-panouri-fotovoltaice/)
-
 ## R
 <div id="recuperator" class="scroll-mt-28"></div>
 

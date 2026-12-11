@@ -86,5 +86,6 @@ module.exports = {
   googleRating: {
     value: "4.8",
     count: 11,
+    asOf: "decembrie 2026", // month the two numbers above were copied
   },
 };

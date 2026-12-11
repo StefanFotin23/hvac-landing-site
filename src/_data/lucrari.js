@@ -30,7 +30,7 @@ module.exports = [
   {
     titlu: "Pompe de Căldură",
     descriere:
-      "Alternativa modernă la centrala clasică: fără gaze, fără poluare, consum redus. Merge cu calorifere sau încălzire în pardoseală, asigură apă caldă menajeră și poate face și răcire pe timp de vară.",
+      "Alternativa modernă la centrala clasică: fără gaze și fără ardere în casă, cu un consum mic de energie. Merge cu calorifere sau încălzire în pardoseală, asigură apă caldă menajeră și poate face și răcire pe timp de vară.",
     poza: "/assets/portfolio-pompa-caldura.jpg",
     alt: "Instalație pompă de căldură cu boiler pentru apă caldă menajeră, montată de Caloric",
   },

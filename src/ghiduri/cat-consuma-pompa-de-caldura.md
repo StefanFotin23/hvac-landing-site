@@ -8,9 +8,9 @@ lead: "„Pompa de căldură consumă mult curent” e una dintre cele mai frecv
 updated: "2026-12-10"
 order: 2
 related:
-  - title: "Calculator cost încălzire"
-    url: "/calculator-cost-incalzire/"
-    text: "Calculul de mai jos, cu prețurile tale."
+  - title: "Calculator consum încălzire"
+    url: "/calculator-consum-incalzire/"
+    text: "Calculul de mai jos, pentru casa ta."
   - title: "SCOP, SEER, COP pe înțeles"
     url: "/ghiduri/scop-seer-cop-explicat/"
     text: "De unde vin cifrele de eficiență."
@@ -21,7 +21,7 @@ faq:
   - q: "Cât consumă o pompă de căldură pe lună, iarna?"
     a: "Depinde de casă și de lună. Pentru o casă de 100 mp cu izolație medie (aproximativ 12.000 kWh de căldură pe an), un aer condiționat cu SCOP 4,2 consumă în jur de 2.900 kWh pe tot sezonul; într-o lună de vârf, cum e ianuarie, asta înseamnă în jur de 600-700 kWh."
   - q: "Consumă mai mult decât centrala pe gaz?"
-    a: "Nu se compară direct: centrala consumă gaz, pompa consumă curent. Pentru aceeași căldură, pompa folosește de 3-5 ori mai puțini kWh, dar kWh-ul de curent e mai scump. Costul în lei îl vezi în calculatorul de cost al încălzirii."
+    a: "Nu se compară direct: centrala consumă gaz, pompa consumă curent. Pentru aceeași căldură, pompa folosește de 3-5 ori mai puțini kWh, dar un kWh de curent costă de regulă mai mult decât unul de gaz. Ce plătești depinde de prețurile furnizorului tău; consumul în kWh pentru casa ta îl vezi în calculatorul de consum al încălzirii."
   - q: "E mai bine să o opresc când plec de acasă?"
     a: "Pentru câteva ore, nu: e mai eficient să scazi temperatura cu 2-3 grade decât să o oprești și să reîncălzești casa rece. Pentru câteva zile, da, cu protecția la îngheț activă la pompele aer-apă."
   - q: "De ce consumă mai mult în ianuarie?"
@@ -57,7 +57,7 @@ Căldura necesară: aproximativ **12.000 kWh pe an**.
 | Pompă aer-apă, calorifere | SCOP ~3,0 | ~4.000 kWh |
 | Calorifere electrice / aeroterme | 1,0 | 12.000 kWh |
 
-La **1,30 lei/kWh**, diferența dintre primul și ultimul rând înseamnă aproximativ **11.800 lei pe an**. Am folosit valori SCOP puțin sub cele de catalog, ca estimarea să fie prudentă. Pentru casa ta, cu prețurile tale, folosește [calculatorul de cost](/calculator-cost-incalzire/).
+Diferența dintre primul și ultimul rând e de aproape **9.000 kWh pe an**. Ca exemplu, la 1,30 lei/kWh înseamnă aproximativ 11.800 lei; prețul diferă însă de la furnizor la furnizor. Am folosit valori SCOP puțin sub cele de catalog, ca estimarea să fie prudentă. Pentru casa ta, folosește [calculatorul de consum](/calculator-consum-incalzire/).
 
 ## Unde se duce consumul în timpul iernii
 

@@ -203,30 +203,14 @@ body {
 
 /* Value page hero background */
 .value-hero {
-  /* Shown while the photo loads, or if it never does (2026-12-08): the
-     white text stays readable on navy instead of on white. */
+  /* No photo since 2026-12-11 (legal audit: the old warehouse picture had no
+     known licence and suggested a large Value stock): navy with two soft
+     brand-coloured glows. */
   background-color: #0f1a2e;
-  --hero-gradient: linear-gradient(
-    180deg,
-    rgba(15, 26, 46, 0.82) 0%,
-    rgba(124, 42, 10, 0.55) 45%,
-    rgba(15, 26, 46, 0.88) 100%
-  );
-  background-image: var(--hero-gradient), url("/assets/hero-value.jpg");
-  background-image: var(--hero-gradient),
-    -webkit-image-set(
-      url("/assets/hero-value.avif") type("image/avif") 1x,
-      url("/assets/hero-value.webp") type("image/webp") 1x,
-      url("/assets/hero-value.jpg") type("image/jpeg") 1x
-    );
-  background-image: var(--hero-gradient),
-    image-set(
-      url("/assets/hero-value.avif") type("image/avif") 1x,
-      url("/assets/hero-value.webp") type("image/webp") 1x,
-      url("/assets/hero-value.jpg") type("image/jpeg") 1x
-    );
-  background-size: cover;
-  background-position: center;
+  background-image:
+    radial-gradient(60% 80% at 85% 20%, rgba(245, 158, 11, 0.18), transparent 70%),
+    radial-gradient(70% 90% at 10% 90%, rgba(58, 157, 243, 0.22), transparent 70%),
+    linear-gradient(180deg, #0f1a2e 0%, #13284a 100%);
 }
 
 /* Phones (2026-12-09): a 760x1080 portrait crop of the centre of each hero
@@ -265,21 +249,6 @@ body {
         url("/assets/hero-daikin-mobile.avif") type("image/avif") 1x,
         url("/assets/hero-daikin-mobile.webp") type("image/webp") 1x,
         url("/assets/hero-daikin-mobile.jpg") type("image/jpeg") 1x
-      );
-  }
-  .value-hero {
-    background-image: var(--hero-gradient), url("/assets/hero-value-mobile.jpg");
-    background-image: var(--hero-gradient),
-      -webkit-image-set(
-        url("/assets/hero-value-mobile.avif") type("image/avif") 1x,
-        url("/assets/hero-value-mobile.webp") type("image/webp") 1x,
-        url("/assets/hero-value-mobile.jpg") type("image/jpeg") 1x
-      );
-    background-image: var(--hero-gradient),
-      image-set(
-        url("/assets/hero-value-mobile.avif") type("image/avif") 1x,
-        url("/assets/hero-value-mobile.webp") type("image/webp") 1x,
-        url("/assets/hero-value-mobile.jpg") type("image/jpeg") 1x
       );
   }
 }
@@ -399,7 +368,7 @@ picture[data-auto] > source {
   .calc-input { background: rgb(15 26 46 / 0.6); border-color: #1e2f4d; color: #eff8ff; }
 }
 .calc-bar { transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-/* Monthly chart (calc-cost.njk): bars grow to their new height. */
+/* Monthly chart (calc-consum.njk): bars grow to their new height. */
 .calc-seg { transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1); flex-shrink: 0; }
 .calc-toggle {
   border: 1px solid #bfe4fe; border-radius: 9999px; padding: 0.35rem 0.85rem;
@@ -495,4 +464,18 @@ picture[data-auto] > source {
   .sim-pulse, .sim-bar, .sim-line, .nav-sim::after { animation: none; }
   .sim-line { stroke-dashoffset: 0; }
   .sim-card { transition: none; }
+}
+
+/* "Imagine ilustrativă" on stock photos (/assets/stock-*, see isStock in
+   .eleventy.js). Opaque enough that white text keeps 7:1 contrast on any
+   photo underneath. */
+.illustrative-badge {
+  pointer-events: none;
+  background: rgba(7, 26, 46, 0.85);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 9999px;
 }

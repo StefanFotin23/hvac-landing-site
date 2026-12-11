@@ -1,11 +1,11 @@
 ---
 layout: layouts/page.njk
 title: "Mărci de aer condiționat și pompe de căldură | Caloric Brăila"
-description: "Mărcile cu care lucrează Caloric în Brăila: partener oficial Daikin, distribuitor Value pentru Brăila și Galați, plus Mitsubishi Electric, Gree, Midea."
+description: "Mărcile cu care lucrează Caloric în Brăila: montaj și service Daikin, scule Value pentru instalatori, plus Mitsubishi Electric, Gree, Midea și altele."
 h1: "Mărci cu care lucrăm"
 ogTitle: "Mărci cu care lucrează Caloric"
 kicker: "Echipamente"
-lead: "Montăm echipamente originale, cu garanție de producător. Avem două parteneriate directe, Daikin și Value, și lucrăm și cu celelalte mărci importante de pe piață."
+lead: "Montăm echipamente originale, cel mai des Daikin, și lucrăm și cu celelalte mărci importante de pe piață. Value este marca de scule pentru instalatori pe care o distribuim în Brăila."
 permalink: "marci/index.html"
 pageLabel: "Mărci"
 navActive: "parteneri"
@@ -28,17 +28,17 @@ related:
     url: "/ghiduri/mituri-aer-conditionat/"
     text: "Ce contează mai mult decât marca."
 ---
-## Partener oficial Daikin
+## Daikin
 
-**Daikin** este unul dintre cei mai mari producători de echipamente de climatizare din lume. Instalăm și facem service pentru echipamente Daikin originale: aer condiționat (inclusiv **Perfera**, foarte potrivit pentru încălzire), pompe de căldură **Altherma** și sisteme **VRV**, cu garanție de producător. [Vezi pagina Daikin](/daikin/).
+**Daikin** este unul dintre cei mai mari producători de echipamente de climatizare din lume. Instalăm și facem service pentru echipamente Daikin originale: aer condiționat (inclusiv **Perfera**, foarte potrivit pentru încălzire), pompe de căldură **Altherma** și sisteme **VRV**. [Vezi pagina Daikin](/daikin/).
 
-## Distribuitor Value pentru Brăila și Galați
+## Value: scule pentru instalatori
 
-Suntem distribuitor **Value** pentru Brăila și Galați, cu acces direct la stoc: echipamente disponibile rapid și prețuri competitive. [Vezi pagina Value](/value/).
+**Value** produce scule pentru climatizare și refrigerare: pompe de vid, manometre, furtune, scule pentru țeava de cupru. Le distribuim în Brăila, prin importatorul Value din România. [Vezi pagina Value](/value/).
 
 ## Lucrăm și cu
 
-Pentru montaj, service și igienizare lucrăm și cu: {% for logo in partners.secondaryLogos %}**{{ logo.alt }}**{% if not loop.last %}, {% endif %}{% endfor %}.
+Vindem, montăm, facem service și igienizare și pentru: {% for logo in partners.secondaryLogos %}**{{ logo.alt }}**{% if not loop.last %}, {% endif %}{% endfor %}. Mărcile aparțin proprietarilor lor; le numim doar ca să arătăm ce aparate vindem, montăm și reparăm, nu ca parteneriat.
 
 ## Ce contează mai mult decât marca
 

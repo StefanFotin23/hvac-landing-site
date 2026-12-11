@@ -2,8 +2,9 @@
 """Dates on the site that go stale — 2026-12-10.
 
 Checks:
-  * src/_data/energyPrices.js `validUntil`: the default prices in the
-    calculators (the gas price cap ends on that date). Due 30 days before.
+  * src/_data/energyPrices.js `asOf`: the example prices in the
+    consumption calculator's "example cost" box. Due after 12 months (they
+    are only an example; the result itself is in kWh).
   * `updated:` in the front matter of every Markdown page (guides,
     calculators, service pages): content older than 12 months is due for a
     read-through.
@@ -19,7 +20,6 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PRICE_NOTICE_DAYS = 30
 CONTENT_MAX_DAYS = 365
 
 
@@ -31,22 +31,19 @@ def main() -> int:
 
     rows, due = [], 0
     prices = (ROOT / "src/_data/energyPrices.js").read_text(encoding="utf-8")
-    m = re.search(r'validUntil:\s*"(\d{4}-\d{2}-\d{2})"', prices)
+    m = re.search(r'asOf:\s*"(\d{4}-\d{2}-\d{2})"', prices)
     if not m:
-        rows.append(("src/_data/energyPrices.js", "-", "**lipsește validUntil**"))
+        rows.append(("src/_data/energyPrices.js", "-", "**lipsește asOf**"))
         due += 1
     else:
-        until = dt.date.fromisoformat(m.group(1))
-        left = (until - today).days
-        if left < 0:
-            state = f"**expirat de {-left} zile**: verifică prețurile curent/gaz"
-            due += 1
-        elif left <= PRICE_NOTICE_DAYS:
-            state = f"**expiră în {left} zile**: verifică prețurile curent/gaz"
+        since = dt.date.fromisoformat(m.group(1))
+        age = (today - since).days
+        if age > CONTENT_MAX_DAYS:
+            state = f"**{age} zile**: uită-te la prețurile din exemplu (curent/gaz)"
             due += 1
         else:
-            state = f"OK ({left} zile)"
-        rows.append(("Prețuri implicite în calculatoare (energyPrices.js)", until.isoformat(), state))
+            state = f"OK ({age} zile)"
+        rows.append(("Prețuri din exemplul de cost (energyPrices.js)", since.isoformat(), state))
 
     for path in sorted((ROOT / "src").rglob("*.md")):
         text = path.read_text(encoding="utf-8")

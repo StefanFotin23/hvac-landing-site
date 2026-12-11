@@ -31,12 +31,12 @@ faq:
   - q: "Se face mizerie la montaj?"
     a: "Pentru un aparat de perete se face, de obicei, o singură gaură în perete, pentru traseu. Lucrăm cu protecții și facem curat după noi. Nu se sparg pereți pentru țevi îngropate, decât dacă asta vă doriți."
   - q: "Ce mărci montați?"
-    a: "Suntem partener oficial Daikin și distribuitor Value, iar pe lângă acestea montăm și alte mărci cunoscute. Vă recomandăm aparatul potrivit pentru spațiu și buget, nu pe cel mai scump."
+    a: "Montăm cel mai des Daikin, dar și alte mărci cunoscute. Vă recomandăm aparatul potrivit pentru spațiu și buget, nu pe cel mai scump."
   - q: "Aparatul poate să și încălzească?"
     a: "Da. Aparatele inverter moderne sunt pompe de căldură aer-aer: iarna încălzesc cu o eficiență mult peste cea a unui calorifer electric. Detalii pe pagina despre încălzirea cu aer condiționat."
 ---
 
-Caloric montează aer condiționat în **Brăila și în împrejurimi din 1995**. Facem tot drumul: vizita la fața locului, alegerea aparatului potrivit, montajul, punerea în funcțiune și, după aceea, service-ul și revizia periodică. Suntem **partener oficial Daikin** și **distribuitor Value**, deci lucrăm cu echipamente originale, cu garanția producătorului.
+Caloric montează aer condiționat în **Brăila și în împrejurimi din 1995**. Facem tot drumul: vizita la fața locului, alegerea aparatului potrivit, montajul, punerea în funcțiune și, după aceea, service-ul și revizia periodică. Montăm echipamente originale, cel mai des **Daikin**.
 
 ## Ce montăm
 

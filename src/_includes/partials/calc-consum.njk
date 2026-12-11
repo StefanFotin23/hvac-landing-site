@@ -1,0 +1,114 @@
+{#
+  Heating consumption comparator (2026-12-11; was the cost comparator).
+  The owner wants quantities, not prices: the result is the energy bought
+  in a year (kWh) for the same heat, from four systems, plus the heat
+  pump's electricity month by month. A cost appears only in the closed
+  "example" box, with prices the visitor sets (they differ by provider).
+  Markup only; maths in src/assets/energy-model.js and src/assets/calc.js.
+  Defaults: src/_data/energyPrices.js. Shareable link:
+  ?s=100&iz=m&em=r (+ &pe=1.3&pg=0.31 for the example; see calc.js).
+#}
+<div id="calculator" class="calc not-prose my-10 rounded-3xl border border-ice-100 dark:border-ice-800 bg-gradient-to-br from-ice-50 to-white dark:from-ice-900 dark:to-ice-950 p-6 sm:p-8 shadow-sm scroll-mt-28" data-calc="consum"
+     data-wa="{{ site.whatsappHref }}" data-subject="Cerere ofertă - Calculator consum încălzire"
+     data-config="{{ { demand: energyPrices.demandPerM2, pel: energyPrices.electricity, pgas: energyPrices.gas, scop: energyPrices.scop, gasEff: energyPrices.gasBoilerEfficiency } | dump }}">
+  <h2 class="text-2xl font-extrabold text-ice-950 dark:text-ice-50 flex items-center gap-3">{% icon "fire", "text-ember-500" %} Câtă energie consumă încălzirea pe an</h2>
+  <p class="mt-2 text-sm text-ice-900/70 dark:text-ice-100/70">Aceeași căldură, produsă în patru feluri, și curentul pompei de căldură lună de lună, în kWh. Schimbă orice valoare: rezultatul se actualizează pe loc și nu e trimis nicăieri.</p>
+
+  <form class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5" novalidate>
+    <label class="block">
+      <span class="text-sm font-semibold text-ice-900 dark:text-ice-200">Suprafața încălzită (mp)</span>
+      <input name="area" type="number" inputmode="decimal" min="10" max="1000" step="1" value="100" class="calc-input mt-1.5">
+    </label>
+    <label class="block">
+      <span class="text-sm font-semibold text-ice-900 dark:text-ice-200">Izolația casei</span>
+      <select name="insulation" class="calc-input mt-1.5">
+        <option value="good">Bună (casă nouă sau anvelopată)</option>
+        <option value="medium" selected>Medie</option>
+        <option value="poor">Slabă (casă veche, neizolată)</option>
+      </select>
+    </label>
+    <label class="block sm:col-span-2">
+      <span class="text-sm font-semibold text-ice-900 dark:text-ice-200">Căldură necesară pe an (kWh)</span>
+      <input name="demand" type="number" inputmode="numeric" min="500" max="200000" step="100" class="calc-input mt-1.5" placeholder="calculat din suprafață și izolație">
+      <span class="mt-1 block text-xs text-ice-900/70 dark:text-ice-100/70">Dacă știi consumul de gaz de iarna trecută (în kWh, de pe factură), scrie-l aici: e cea mai bună estimare.</span>
+    </label>
+    <label class="block sm:col-span-2">
+      <span class="text-sm font-semibold text-ice-900 dark:text-ice-200">Pompa aer-apă alimentează</span>
+      <select name="emitter" class="calc-input mt-1.5">
+        <option value="floor">Încălzire în pardoseală</option>
+        <option value="radiators" selected>Calorifere</option>
+      </select>
+    </label>
+
+    <div class="calc-result sm:col-span-2 rounded-2xl bg-ice-950 text-white p-6" aria-live="polite">
+      <p class="text-sm uppercase tracking-wider text-ice-300 font-semibold">Energie cumpărată pe an, pentru <span data-out="demand">12.000</span> kWh de căldură</p>
+      <ul class="mt-5 flex flex-col gap-4">
+        <li data-row="aa">
+          <div class="flex justify-between gap-3 text-sm"><span class="font-semibold">Aer condiționat inverter (aer-aer)</span><span class="font-bold whitespace-nowrap" data-out="aa">–</span></div>
+          <div class="mt-1.5 h-3 rounded-full bg-white/10 overflow-hidden"><div class="calc-bar h-full rounded-full bg-ice-400" style="width:0"></div></div>
+        </li>
+        <li data-row="aw">
+          <div class="flex justify-between gap-3 text-sm"><span class="font-semibold">Pompă de căldură aer-apă</span><span class="font-bold whitespace-nowrap" data-out="aw">–</span></div>
+          <div class="mt-1.5 h-3 rounded-full bg-white/10 overflow-hidden"><div class="calc-bar h-full rounded-full bg-ice-300" style="width:0"></div></div>
+        </li>
+        <li data-row="gas">
+          <div class="flex justify-between gap-3 text-sm"><span class="font-semibold">Centrală pe gaz (condensare)</span><span class="font-bold whitespace-nowrap" data-out="gas">–</span></div>
+          <div class="mt-1.5 h-3 rounded-full bg-white/10 overflow-hidden"><div class="calc-bar h-full rounded-full bg-ember-400" style="width:0"></div></div>
+        </li>
+        <li data-row="el">
+          <div class="flex justify-between gap-3 text-sm"><span class="font-semibold">Calorifere / aeroterme electrice</span><span class="font-bold whitespace-nowrap" data-out="el">–</span></div>
+          <div class="mt-1.5 h-3 rounded-full bg-white/10 overflow-hidden"><div class="calc-bar h-full rounded-full bg-red-500" style="width:0"></div></div>
+        </li>
+      </ul>
+      <p class="mt-5 text-sm text-ice-100/80" data-out="advice"></p>
+    </div>
+
+    <details class="calc-example sm:col-span-2 rounded-2xl border border-ice-100 dark:border-ice-800 bg-white dark:bg-ice-950 p-5">
+      <summary class="cursor-pointer font-semibold text-ice-950 dark:text-ice-50">Vrei și un exemplu de cost?</summary>
+      <p class="mt-3 text-sm text-ice-900/70 dark:text-ice-100/70">Prețul curentului și al gazului diferă de la un furnizor la altul și de la o ofertă la alta. Valorile de mai jos sunt doar un punct de pornire: pune-le pe cele de pe factura ta.</p>
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <label class="block">
+          <span class="text-sm font-semibold text-ice-900 dark:text-ice-200">Preț curent (lei/kWh)</span>
+          <input name="pel" type="number" inputmode="decimal" min="0.1" max="5" step="0.01" class="calc-input mt-1.5">
+        </label>
+        <label class="block">
+          <span class="text-sm font-semibold text-ice-900 dark:text-ice-200">Preț gaz (lei/kWh)</span>
+          <input name="pgas" type="number" inputmode="decimal" min="0.05" max="3" step="0.01" class="calc-input mt-1.5">
+        </label>
+      </div>
+      <p class="mt-4 text-sm text-ice-950 dark:text-ice-50" data-out="example" aria-live="polite"></p>
+    </details>
+  </form>
+
+  <div class="mt-8 rounded-2xl border border-ice-100 dark:border-ice-800 bg-white dark:bg-ice-950 p-5 sm:p-6">
+    <h3 class="text-lg font-bold text-ice-950 dark:text-ice-50">Curentul pentru încălzire, lună de lună</h3>
+    <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Sistemul de încălzire din grafic">
+      <button type="button" class="calc-toggle" data-sys="aa" aria-pressed="true">Aer-aer</button>
+      <button type="button" class="calc-toggle" data-sys="aw" aria-pressed="false">Aer-apă</button>
+      <button type="button" class="calc-toggle" data-sys="el" aria-pressed="false">Electric direct</button>
+    </div>
+    <div class="calc-chart mt-5" data-out="chart" role="img" aria-label="Curentul pentru încălzire pe luni"></div>
+    <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="rounded-xl bg-ice-50 dark:bg-ice-900 p-4">
+        <p class="text-xs uppercase tracking-wider font-semibold text-ice-700 dark:text-ice-300">Iarna (oct–mar)</p>
+        <p class="mt-1 text-sm text-ice-950 dark:text-ice-50" data-out="winter"></p>
+      </div>
+      <div class="rounded-xl bg-ember-50 dark:bg-ice-900 p-4">
+        <p class="text-xs uppercase tracking-wider font-semibold text-ember-700 dark:text-ember-300">Vara (apr–sep)</p>
+        <p class="mt-1 text-sm text-ice-950 dark:text-ice-50" data-out="summer"></p>
+      </div>
+    </div>
+  </div>
+
+  {% set share = true %}{% include "partials/calc-actions.njk" %}
+
+  <details class="mt-4 text-xs text-ice-900/70 dark:text-ice-100/70">
+    <summary class="cursor-pointer font-semibold">Ce presupune calculul</summary>
+    <ul class="mt-2 list-disc pl-5 flex flex-col gap-1">
+      <li>Necesar de căldură estimat: {{ energyPrices.demandPerM2.good }} / {{ energyPrices.demandPerM2.medium }} / {{ energyPrices.demandPerM2.poor }} kWh pe mp pe an, pentru izolație bună / medie / slabă. Pe luni, după forma încălzirii unei case reale din Brăila (ianuarie cel mai mult).</li>
+      <li>Eficiență medie pe sezon: aer-aer {{ energyPrices.scop.airAir }}; aer-apă {{ energyPrices.scop.airWaterFloor }} în pardoseală și {{ energyPrices.scop.airWaterRadiators }} cu calorifere; mai mică în lunile reci. Centrală pe gaz cu randament {{ energyPrices.gasBoilerEfficiency * 100 }}%; încălzire electrică directă 100%.</li>
+      <li>„Energie cumpărată” înseamnă kWh de curent pentru aer-aer, aer-apă și calorifere electrice, și kWh de gaz pentru centrală. Pentru panouri fotovoltaice vezi <a href="/calculator-panouri-fotovoltaice/" class="underline">panouri și consum, lună de lună</a>.</li>
+      <li>Nu include investiția, revizia centralei (ISCIR) sau întreținerea. Toate valorile sunt orientative; la vizită facem calculul pentru casa ta.</li>
+    </ul>
+  </details>
+</div>

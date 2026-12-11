@@ -2,7 +2,7 @@
  *
  * Loaded only on pages whose front matter sets `calculator` (base.njk), after
  * assets/energy-model.js, which holds the maths (checked by tests/). Markup:
- * partials/calc-btu.njk (room power, kW), calc-cost.njk (heating cost),
+ * partials/calc-btu.njk (room power, kW), calc-consum.njk (heating consumption),
  * calc-pv.njk (panels and consumption, month by month), calc-cop.njk
  * (efficiency vs outdoor temperature) and calc-actions.njk (send buttons).
  * Nothing is sent anywhere unless the visitor presses WhatsApp or the form.
@@ -241,19 +241,26 @@
     });
   }
 
-  // ---- Heating cost --------------------------------------------------------
+  // ---- Heating consumption (kWh; cost only as an example) ----------------
+  // The result is the energy bought in a year for the same heat: kWh of
+  // electricity (air-air, air-water, electric heaters) or of gas (boiler).
+  // Prices differ by provider, so a cost is shown only in the "example"
+  // box, from the prices the visitor types there.
   var COST_PARAMS = { s: 'area', iz: 'insulation', q: 'demand', em: 'emitter', pe: 'pel', pg: 'pgas' };
   var COST_CODES = { insulation: { g: 'good', m: 'medium', p: 'poor' }, emitter: { f: 'floor', r: 'radiators' } };
   var COST_SPEC = { cols: [[{ key: 'kwh', cls: 'bg-ember-400' }]], down: null };
-  function initCost(box) {
+  function initConsum(box) {
     var form = box.querySelector('form'), out = outFn(box);
     var cfg = JSON.parse(box.getAttribute('data-config') || '{}');
-    var used = once(function () { track('calculator_use', { calculator: 'cost_incalzire' }); });
+    var used = once(function () { track('calculator_use', { calculator: 'consum_incalzire' }); });
     if (!form.elements.pel.value) form.elements.pel.value = cfg.pel;
     if (!form.elements.pgas.value) form.elements.pgas.value = cfg.pgas;
     readParams(form, COST_PARAMS, COST_CODES);
+    // A shared link with prices opens the example already expanded.
+    if (/[?&]p[eg]=/.test(location.search)) box.querySelector('.calc-example').open = true;
     var months = buildChart(out('chart'), COST_SPEC);
     var sysBtns = box.querySelectorAll('[data-sys]'), sys = 'aa', state = null;
+    var unit = { aa: ' kWh curent', aw: ' kWh curent', gas: ' kWh gaz', el: ' kWh curent' };
 
     function update() {
       var area = num(form, 'area', 100), ins = form.elements.insulation.value;
@@ -265,36 +272,30 @@
         aw: E.heatPumpMonthly(demand, scopAw),
         el: E.scale(E.REF.heat, demand)
       };
-      var costs = { aa: E.sum(monthly.aa) * pel, aw: E.sum(monthly.aw) * pel, gas: demand / cfg.gasEff * pgas, el: demand * pel };
-      state = { area: area, demand: demand, pel: pel, monthly: monthly, costs: costs };
+      var kwh = { aa: E.sum(monthly.aa), aw: E.sum(monthly.aw), gas: demand / cfg.gasEff, el: demand };
+      state = { area: area, demand: demand, monthly: monthly, kwh: kwh };
 
-      var max = 0, min = Infinity, best = null, key;
-      for (key in costs) {
-        if (costs[key] > max) max = costs[key];
-        if (costs[key] < min) { min = costs[key]; best = key; }
-      }
+      var max = 0, key;
+      for (key in kwh) if (kwh[key] > max) max = kwh[key];
       out('demand').textContent = fmt(round(demand, 100));
-      for (key in costs) {
-        out(key).textContent = fmt(round(costs[key], 10)) + ' lei';
-        box.querySelector('[data-row="' + key + '"] .calc-bar').style.width = (max ? Math.max(2, 100 * costs[key] / max) : 0) + '%';
+      for (key in kwh) {
+        out(key).textContent = fmt(round(kwh[key], 10)) + unit[key];
+        box.querySelector('[data-row="' + key + '"] .calc-bar').style.width = (max ? Math.max(2, 100 * kwh[key] / max) : 0) + '%';
       }
-      var names = { aa: 'aerul condiționat inverter (aer-aer)', aw: 'pompa de căldură aer-apă', gas: 'centrala pe gaz', el: 'încălzirea electrică directă' };
-      var saveVsGas = costs.gas - costs.aa;
-      out('advice').textContent = 'Cel mai ieftin la aceste prețuri: ' + names[best] + '. ' +
-        (saveVsGas > 0
-          ? 'Față de centrala pe gaz, aer-aer economisește aproximativ ' + fmt(round(saveVsGas, 10)) + ' lei pe an.'
-          : 'La prețul plafonat al gazului, centrala iese mai ieftin la consum; diferența se schimbă dacă prețul gazului crește.') +
-        ' Investiția și întreținerea nu sunt incluse.';
+      out('advice').textContent = 'Pentru aceeași căldură, aerul condiționat inverter folosește de ~' +
+        fmt(kwh.el / kwh.aa, 1) + ' ori mai puțină energie decât caloriferele electrice și de ~' +
+        fmt(kwh.gas / kwh.aa, 1) + ' ori mai puțină decât centrala pe gaz. Ce plătești depinde de prețurile furnizorului tău.';
+      out('example').textContent = 'Exemplu, la prețurile de mai sus: aer-aer ~' + fmt(round(kwh.aa * pel, 10)) +
+        ' lei, aer-apă ~' + fmt(round(kwh.aw * pel, 10)) + ' lei, gaz ~' + fmt(round(kwh.gas * pgas, 10)) +
+        ' lei, calorifere electrice ~' + fmt(round(kwh.el * pel, 10)) + ' lei pe an.';
       draw();
     }
     function draw() {
       var m = state.monthly[sys], rows = [], i;
       for (i = 0; i < 12; i++) rows.push({ kwh: m[i] });
-      drawChart(months, COST_SPEC, rows, function (j) {
-        return E.MONTHS[j] + ': ' + fmt(m[j]) + ' kWh, ~' + fmt(round(m[j] * state.pel, 10)) + ' lei';
-      });
+      drawChart(months, COST_SPEC, rows, function (j) { return E.MONTHS[j] + ': ' + fmt(m[j]) + ' kWh'; });
       var w = agg(rows, WINTER, 'kwh'), s = agg(rows, SUMMER, 'kwh');
-      out('winter').textContent = '~' + fmt(round(w, 10)) + ' kWh de curent pentru încălzire, ~' + fmt(round(w * state.pel, 10)) + ' lei. Cel mai mult în ianuarie.';
+      out('winter').textContent = '~' + fmt(round(w, 10)) + ' kWh de curent pentru încălzire. Cel mai mult în ianuarie.';
       out('summer').textContent = s > 1 ? '~' + fmt(round(s, 10)) + ' kWh, doar în aprilie, la sfârșitul sezonului.' : 'Fără încălzire.';
       out('chart').setAttribute('aria-label', 'Curent pentru încălzire pe luni: iarna ~' + fmt(round(w, 10)) + ' kWh, vara ~' + fmt(round(s, 10)) + ' kWh.');
     }
@@ -307,15 +308,15 @@
     form.addEventListener('input', function () { update(); used(); });
     form.addEventListener('change', function () { update(); used(); });
     update();
-    wireActions(box, 'cost_incalzire', function () {
-      var c = state.costs;
+    wireActions(box, 'consum_incalzire', function () {
+      var k = state.kwh;
       return {
         link: buildLink(form, COST_PARAMS, COST_CODES),
         subject: (box.getAttribute('data-subject') || 'Cerere ofertă') + ' (' + fmt(state.area) + ' mp)',
-        text: 'Am folosit calculatorul de costuri de pe caloric.ro.\nCasă: ' + fmt(state.area) + ' mp, izolație ' +
+        text: 'Am folosit calculatorul de consum de pe caloric.ro.\nCasă: ' + fmt(state.area) + ' mp, izolație ' +
           optionText(form.elements.insulation) + ', ~' + fmt(round(state.demand, 100)) + ' kWh de căldură pe an.\n' +
-          'Cost estimat al încălzirii pe an: aer-aer ~' + fmt(round(c.aa, 10)) + ' lei, aer-apă ~' + fmt(round(c.aw, 10)) +
-          ' lei, gaz ~' + fmt(round(c.gas, 10)) + ' lei.'
+          'Energie pe an: aer-aer ~' + fmt(round(k.aa, 10)) + ' kWh curent, aer-apă ~' + fmt(round(k.aw, 10)) +
+          ' kWh curent, gaz ~' + fmt(round(k.gas, 10)) + ' kWh gaz.'
       };
     });
   }
@@ -449,7 +450,7 @@
   for (var b = 0; b < boxes.length; b++) {
     var type = boxes[b].getAttribute('data-calc');
     if (type === 'btu' && E) initBtu(boxes[b]);
-    else if (type === 'cost' && E) initCost(boxes[b]);
+    else if (type === 'consum' && E) initConsum(boxes[b]);
     else if (type === 'pv' && E) initPv(boxes[b]);
     else if (type === 'cop') initCop(boxes[b]);
   }

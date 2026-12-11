@@ -7,7 +7,7 @@ ogTitle: "Aer-aer, aer-apă sau centrală pe gaz?"
 lead: "Nu există un sistem „cel mai bun” pentru toată lumea. Există sistemul potrivit pentru casa ta, pentru buget și pentru cât deranj accepți. Iată comparația sinceră, așa cum o facem și la vizită."
 updated: "2026-12-10"
 order: 3
-calculator: "cost"
+calculator: "consum"
 related:
   - title: "Încălzire cu aer condiționat, fără deranj"
     url: "/servicii/incalzire-cu-aer-conditionat/"
@@ -15,12 +15,12 @@ related:
   - title: "Pompe de căldură aer-apă"
     url: "/servicii/pompe-de-caldura-aer-apa/"
     text: "Varianta aer-apă, pe larg."
-  - title: "Calculator cost încălzire"
-    url: "/calculator-cost-incalzire/"
+  - title: "Calculator consum încălzire"
+    url: "/calculator-consum-incalzire/"
     text: "Costul anual al fiecărei variante, pentru casa ta."
 faq:
   - q: "Care e cea mai ieftină încălzire?"
-    a: "La consum, cu prețul actual al gazului plafonat la 0,31 lei/kWh, o centrală în condensare și o pompă de căldură eficientă ajung la costuri apropiate pe an. Cu panouri fotovoltaice, pompa de căldură iese de regulă mai ieftin. La investiție, varianta aer-aer e de obicei cea mai mică."
+    a: "Depinde de prețurile de la furnizorul tău, așa că nu există un răspuns valabil pentru toată lumea. În energie, pompa de căldură folosește de 3-5 ori mai puțini kWh decât centrala pe gaz pentru aceeași căldură, dar un kWh de curent costă de regulă mai mult decât unul de gaz. Cu panouri fotovoltaice, o parte din curent îl produci singur. La investiție, varianta aer-aer e de obicei cea mai mică."
   - q: "Pot combina centrala cu aer condiționatul?"
     a: "Da, și e o soluție foarte bună: aerul condiționat încălzește în toamnă, primăvară și în zilele blânde de iarnă, când e foarte eficient, iar centrala preia doar zilele foarte reci sau apa caldă. Așa scade consumul de gaz fără lucrări mari."
   - q: "Ce aleg pentru o casă nouă?"
@@ -33,7 +33,7 @@ faq:
 
 - **Aer-aer** (aer condiționat inverter folosit pentru încălzire): **investiție mică, fără deranj, căldură rapidă și răcire vara**. Încălzește aerul, cameră cu cameră.
 - **Aer-apă** (pompă de căldură cu calorifere sau pardoseală): **toată casa și apa caldă dintr-un singur sistem**, căldură uniformă. Investiție și lucrări mai mari.
-- **Centrală pe gaz**: **cost pe kWh mic cât timp gazul e plafonat**, apă caldă instant. Arde gaz, cere coș de fum și revizii ISCIR și nu răcește vara.
+- **Centrală pe gaz**: **aproximativ 1,1 kWh de gaz pentru 1 kWh de căldură**, apă caldă instant. Arde gaz, cere coș de fum și revizii ISCIR și nu răcește vara.
 
 ## Comparația, punct cu punct
 
@@ -42,7 +42,7 @@ faq:
 | Investiție | mică | mare | medie (mai mare fără racord la gaz) |
 | Lucrări | o gaură în perete pentru fiecare unitate | unitate exterioară, hidrobox, boiler, legătură la instalație; pardoseală = șapă nouă | racord la gaz, coș de fum, instalație |
 | Deranj în casă | minim | de la mediu la mare | mediu |
-| Cost energie pe an | mic (SCOP ~4-5) | mic în pardoseală, mediu la calorifere | mic cât timp gazul e plafonat |
+| Energie cumpărată pe an | mică: ~1 kWh curent la 4-5 kWh căldură | mică în pardoseală, medie la calorifere | ~1,1 kWh gaz la 1 kWh căldură |
 | Răcire vara | da, același aparat | doar unele modele | nu |
 | Apă caldă menajeră | nu | da | da |
 | Cum se simte căldura | aer cald, rapid | căldură uniformă, radiantă | căldură radiantă (calorifere) |
@@ -50,9 +50,9 @@ faq:
 | Depinde de gaz | nu | nu | da |
 | Merge cu fotovoltaice | foarte bine | foarte bine | nu |
 
-## Cât costă pe an, pentru casa ta
+## Câtă energie consumă pe an, pentru casa ta
 
-Pune suprafața, izolația și prețurile de pe facturi. Calculul rulează doar în browserul tău.
+Pune suprafața și izolația; dacă vrei, și un exemplu de cost cu prețurile tale. Calculul rulează doar în browserul tău.
 
 <!--calc-->
 

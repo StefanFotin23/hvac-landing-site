@@ -11,9 +11,9 @@ related:
   - title: "Cât consumă o pompă de căldură?"
     url: "/ghiduri/cat-consuma-pompa-de-caldura/"
     text: "De la SCOP la kWh pe factură."
-  - title: "Calculator cost încălzire"
-    url: "/calculator-cost-incalzire/"
-    text: "Pune cifrele în lei, pentru casa ta."
+  - title: "Calculator consum încălzire"
+    url: "/calculator-consum-incalzire/"
+    text: "Consumul în kWh, pentru casa ta."
   - title: "Încălzire cu aer condiționat"
     url: "/servicii/incalzire-cu-aer-conditionat/"
     text: "Aparatele cu SCOP 5 la noi în Brăila."
@@ -87,4 +87,4 @@ Valorile pentru aparatele obișnuite și pentru aer-apă sunt orientative: depin
 1. Uită-te la **SCOP pentru climatul mediu**, nu doar la COP-ul nominal.
 2. La pompele aer-apă, citește SCOP-ul pentru **temperatura apei pe care o vei folosi** (35°C sau 55°C).
 3. Verifică **Pdh la -10°C** dacă aparatul va fi încălzirea principală.
-4. Transformă totul în lei cu [calculatorul de cost al încălzirii](/calculator-cost-incalzire/).
+4. Vezi consumul pe an, în kWh, cu [calculatorul de consum al încălzirii](/calculator-consum-incalzire/).

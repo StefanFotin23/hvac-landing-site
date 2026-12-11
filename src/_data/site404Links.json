@@ -1,8 +1,8 @@
 [
   {"name": "Calculator putere (kW)", "url": "/calculator-btu/"},
-  {"name": "Calculator cost încălzire", "url": "/calculator-cost-incalzire/"},
+  {"name": "Calculator consum încălzire", "url": "/calculator-consum-incalzire/"},
   {"name": "Ghiduri", "url": "/ghiduri/"},
-  {"name": "Partener oficial Daikin", "url": "/daikin/"},
-  {"name": "Distribuitor Value", "url": "/value/"},
+  {"name": "Montaj și service Daikin", "url": "/daikin/"},
+  {"name": "Scule Value pentru instalatori", "url": "/value/"},
   {"name": "Cere o ofertă gratuită", "url": "/#contact"}
 ]
