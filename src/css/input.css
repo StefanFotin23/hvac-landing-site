@@ -479,3 +479,25 @@ picture[data-auto] > source {
   padding: 3px 8px;
   border-radius: 9999px;
 }
+
+/* Mobile menu (2026-12-11): every row gets the same icon tile, so the
+   simulators link stands out by its gradient tile only, not by a different
+   shape. */
+.menu-ico {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 2.25rem; height: 2.25rem; border-radius: 0.625rem;
+  background: #eff8ff; color: #1f68d4; font-size: 0.95rem;
+}
+.menu-ico-sim {
+  position: relative; overflow: hidden; color: #fff;
+  background: linear-gradient(135deg, #1f68d4, #3a9df3 55%, #fd570f);
+  box-shadow: 0 6px 14px -8px rgba(31, 104, 212, 0.9);
+}
+.menu-ico-sim::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.5) 50%, transparent 80%);
+  animation: nav-sheen 4.5s ease-in-out 1.5s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-ico-sim::after { animation: none; }
+}
