@@ -38,6 +38,7 @@ layout: base.njk
   {% if hero %}
   <img src="{{ hero.src }}" alt="{{ hero.alt }}" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover bg-ice-900">
   <div class="absolute inset-0 bg-gradient-to-b from-ice-950/80 via-ice-950/60 to-ice-950/90" aria-hidden="true"></div>
+  {% if hero.src | isStock %}<span class="illustrative-badge absolute bottom-2 right-2 z-10">Imagine ilustrativă</span>{% endif %}
   {% endif %}
   <div class="relative max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
     <div class="max-w-3xl">

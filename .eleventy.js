@@ -419,10 +419,20 @@ module.exports = function (eleventyConfig) {
   // each local image's AVIF/WebP siblings (when they exist, see
   // imageSiblings), so site.js no longer keeps its own hand-maintained list
   // of which images have lighter formats.
+  // Stock photos (Unsplash, files named /assets/stock-*) show generic
+  // equipment, not Caloric's work or a specific brand's product. Every
+  // place that shows one marks it "Imagine ilustrativă" (2026-12-11, legal
+  // audit: a picture should not suggest work or products it doesn't show,
+  // Legea 363/2007 on misleading practices). The file-name prefix is the
+  // single source of truth, so a new stock-* image is labelled by itself.
+  const isStockImage = (src) => /^\/assets\/stock-/.test(String(src || ""));
+  eleventyConfig.addFilter("isStock", isStockImage);
+
   eleventyConfig.addFilter("modalImagesJson", function (images) {
     const list = (images || []).map((img) => {
       const sib = imageSiblings(img.src);
       return Object.assign({}, img, {
+        illustrative: isStockImage(img.src),
         src: assetUrl(img.src),
         avif: sib.avif ? assetUrl(sib.avif) : null,
         webp: sib.webp ? assetUrl(sib.webp) : null,

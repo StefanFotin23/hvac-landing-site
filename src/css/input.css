@@ -496,3 +496,17 @@ picture[data-auto] > source {
   .sim-line { stroke-dashoffset: 0; }
   .sim-card { transition: none; }
 }
+
+/* "Imagine ilustrativă" on stock photos (/assets/stock-*, see isStock in
+   .eleventy.js). Opaque enough that white text keeps 7:1 contrast on any
+   photo underneath. */
+.illustrative-badge {
+  pointer-events: none;
+  background: rgba(7, 26, 46, 0.85);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 9999px;
+}

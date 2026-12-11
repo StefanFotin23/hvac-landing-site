@@ -32,30 +32,28 @@
           <a href="mailto:{{ site.email }}" class="hover:text-white transition-colors">{{ site.email }}</a>
         </li>
       </ul>
-      <p class="mt-4 text-xs text-ice-200/70 leading-relaxed">{{ site.legalName }} &middot; CUI {{ site.cui }} &middot; Reg. Com. {{ site.regCom }}</p>
-      <p class="mt-1.5 text-xs text-ice-200/70 leading-relaxed">Personal tehnic atestat F-Gas, conform Regulamentului (UE) nr. 517/2014, autorizat AGFR.</p>
+      <p class="mt-4 text-xs text-ice-200/70 leading-relaxed">{{ site.legalName }} &middot; CUI {{ site.cui }} &middot; Reg. Com. {{ site.regCom }}{% if site.capitalSocial %} &middot; Capital social {{ site.capitalSocial }}{% endif %}</p>
+      <p class="mt-1.5 text-xs text-ice-200/70 leading-relaxed">Personal certificat F-gaz, conform Regulamentului (UE) 2024/573 (certificare AGFR).</p>
 
       {#
-        SAL/SOL — informare obligatorie a consumatorilor (2026-09-03, la
-        cererea lui Stefan). Bază legală: OG 38/2015 (SAL — Soluționarea
-        Alternativă a Litigiilor, ANPC) + Regulamentul (UE) nr. 524/2013
-        (SOL/ODR — Soluționarea Online a Litigiilor, platforma Comisiei
-        Europene). Bannerele grafice sunt aceleași folosite de
-        elmedclinic.ro (sal-c.png / sol-c.png), capturate direct din
-        browser la rezoluție bună și recomprimate (paletă redusă, ~3.5x
-        mai mic) fără pierdere vizibilă — varianta text de mai devreme nu
-        arăta suficient de profesionist. Link-urile țintă sunt cele
-        oficiale curente (verificate 2026-09-03): anpc.ro/ce-este-sal/ și
-        ec.europa.eu/consumers/odr.
+        Informarea consumatorilor (actualizat 2026-12-11, audit legal):
+        - SAL: Ordinul ANPC 449/2022, modificat prin Ordinul ANPC 270/2026
+          (mai 2026): după desființarea platformei europene SOL (Reg. (UE)
+          2024/3228, 20 iulie 2025), pictograma SAL trimite la platforma
+          ANPC reclamatiisal.anpc.ro; trimiterea la SOL/ODR s-a eliminat.
+          Pictograma oficială nouă (250 x 50 px) se descarcă de pe anpc.ro;
+          până atunci rămâne cea veche, cu linkul nou.
+        - ANPC: Ordinul ANPC 505/2026 (în vigoare din 4 septembrie 2026):
+          site-urile care fac publicitate la servicii afișează pe prima
+          pagină un link vizibil către ANPC, cu Telefonul Consumatorilor
+          și comisariatul județean.
       #}
       <div class="mt-4 flex flex-wrap items-center gap-3">
-        <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener nofollow">
+        <a href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener nofollow">
           <img src="/assets/anpc-sal.png" width="350" height="88" loading="lazy" decoding="async" alt="Soluționarea Alternativă a Litigiilor (SAL) — ANPC" class="h-11 w-auto rounded-md">
         </a>
-        <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener nofollow">
-          <img src="/assets/anpc-sol.png" width="350" height="88" loading="lazy" decoding="async" alt="Soluționarea Online a Litigiilor (SOL)" class="h-11 w-auto rounded-md">
-        </a>
       </div>
+      <p class="mt-3 text-xs text-ice-200/70 leading-relaxed">Protecția consumatorilor: <a href="https://anpc.ro/" target="_blank" rel="noopener nofollow" class="underline hover:text-white">ANPC</a> &middot; Telefonul Consumatorilor <a href="tel:0219551" class="underline hover:text-white">021 9551</a> &middot; CJPC Brăila, str. 1 Decembrie 1918 nr. 121, <a href="mailto:secretariat.braila@anpc.ro" class="underline hover:text-white">secretariat.braila@anpc.ro</a></p>
     </div>
 
     <!-- Quick links -->

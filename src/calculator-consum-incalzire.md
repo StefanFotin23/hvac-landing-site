@@ -1,6 +1,6 @@
 ---
 layout: layouts/page.njk
-title: "Calculator consum încălzire: aer condiționat, pompă, gaz | Caloric"
+title: "Calculator consum încălzire: pompă de căldură, gaz | Caloric"
 description: "Câtă energie consumă pe an încălzirea casei: aer condiționat inverter, pompă de căldură aer-apă, centrală pe gaz sau calorifere electrice, în kWh."
 h1: "Câtă energie consumă încălzirea pe an?"
 ogTitle: "Calculator: câtă energie consumă încălzirea?"

@@ -46,7 +46,7 @@ Venim din zona de **inginerie mecanică și termodinamică**. De aceea recomand�
 
 - **Peste 30 de ani** în același oraș, cu aceeași adresă: {{ site.addressFull }}.
 - **Partener oficial [Daikin](/daikin/)** și **distribuitor [Value](/value/)** pentru Brăila și Galați.
-- **Personal tehnic atestat F-Gas**, conform Regulamentului (UE) nr. 517/2014, și firmă **autorizată AGFR**.
+- **Personal certificat F-gaz**, conform Regulamentului (UE) 2024/573 privind gazele fluorurate (certificare AGFR).
 - **Vizită și ofertă în scris** înainte de orice lucrare, cu echipamentul, lucrările incluse și prețul final.
 - **Service și mentenanță după montaj**, cu aceeași echipă care a făcut lucrarea.
 

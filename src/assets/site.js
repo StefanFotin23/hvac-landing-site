@@ -337,6 +337,7 @@
         return '<div class="relative rounded-xl overflow-hidden border border-ice-100 dark:bg-ice-900 dark:border-ice-800 cursor-zoom-in modal-zoom-trigger" role="button" tabindex="0" aria-label="Mărește imaginea" data-full="' + img.src + '" data-alt="' + img.alt + '">'
           + pictureTag
           + (img.tag ? '<span class="absolute top-2 left-2 bg-ember-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full shadow">' + img.tag + '</span>' : '')
+          + (img.illustrative ? '<span class="illustrative-badge absolute bottom-2 right-2">Imagine ilustrativă</span>' : '')
           + '</div>';
       }).join('');
       if (window.CaloricEngagement) window.CaloricEngagement.trackProduct(card.dataset.modalTitle || '');
@@ -605,20 +606,18 @@
     if (!consentState && banner.getAttribute('data-autoshow') !== 'false') show(false);
   })();
 
-  // ---- hCaptcha lazy-load (GDPR pass, part 3 — 2026-09-02) -----------------
-  // The Web3Forms client script (which renders the hCaptcha widget into
-  // contact.njk's .h-captcha div) used to be a static <script> tag in
-  // base.njk, loading unconditionally on every single page view — even for
-  // visitors who never scroll anywhere near the contact form. It's genuinely
-  // necessary for that form to work (spam protection), but "necessary" only
-  // applies once the visitor is actually using the feature it protects.
-  // So: inject it the moment #contact enters the viewport, same lazy
-  // philosophy as the Maps/Facebook embed-gates above, just without a
-  // banner/button — there's nothing to ask consent for here, hCaptcha isn't
-  // optional the way an embed is, it just doesn't need to load before it's
-  // relevant. See privacy.njk §8 for the visitor-facing explanation.
-  var contactSection = document.getElementById('contact');
-  if (contactSection) {
+  // ---- hCaptcha: loaded when the visitor starts using the form -------------
+  // The Web3Forms client script renders the hCaptcha widget into
+  // contact.njk's .h-captcha div; hCaptcha (Intuition Machines, US) reads
+  // device signals to tell people from bots. It is necessary for the form,
+  // but only for a visitor who actually uses the form, so it loads on the
+  // first interaction with it (focus, tap, typing), not when the section
+  // scrolls into view (2026-12-11, legal audit: under art. 4(5) of Legea
+  // 506/2004 the "strictly necessary" exemption covers a service the
+  // visitor asked for). The calculators' "send by form" focuses a field,
+  // which counts as using it. privacy.njk §8 says the same to visitors.
+  var quoteFormForCaptcha = document.getElementById('quote-form');
+  if (quoteFormForCaptcha) {
     var loadCaptchaScript = function () {
       if (document.querySelector('script[data-lazy="hcaptcha"]')) return;
       var s = document.createElement('script');
@@ -628,22 +627,9 @@
       s.dataset.lazy = 'hcaptcha';
       document.body.appendChild(s);
     };
-
-    if ('IntersectionObserver' in window) {
-      var captchaObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            loadCaptchaScript();
-            captchaObserver.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: '200px 0px' });
-      captchaObserver.observe(contactSection);
-    } else {
-      // No IntersectionObserver support — fall back to loading it upfront
-      // rather than risk the form never getting its spam protection.
-      loadCaptchaScript();
-    }
+    ['focusin', 'pointerdown', 'touchstart', 'keydown'].forEach(function (type) {
+      quoteFormForCaptcha.addEventListener(type, loadCaptchaScript, { once: true, passive: true });
+    });
   }
 
   // ---- Lead form: submit via fetch to Web3Forms ----------------------------

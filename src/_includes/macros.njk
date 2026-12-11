@@ -24,6 +24,7 @@
 {% set interactive = card.modalText | default(false) %}
 {% set webp = card.image | webpSrc %}
 <div class="reveal group bg-white border border-ice-100 dark:bg-ice-900 dark:border-ice-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300{% if interactive %} product-card relative cursor-pointer{% endif %}"{% if delay %} style="transition-delay: {{ delay }}ms;"{% endif %}{% if interactive %} data-modal-title="{{ card.title }}" data-modal-text="{{ card.modalText }}" data-modal-images="{{ card.modalImages | modalImagesJson }}"{% endif %}>
+  {%- if card.image | isStock %}<div class="relative">{% endif %}
   {%- if webp %}
   <picture>
     <source srcset="{{ webp }}" type="image/webp">
@@ -31,6 +32,9 @@
   </picture>
   {%- else %}
   <img src="{{ card.image }}" alt="{{ card.imageAlt }}" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-ice-100 dark:bg-ice-800">
+  {%- endif %}
+  {%- if card.image | isStock %}
+  <span class="illustrative-badge absolute bottom-2 right-2">Imagine ilustrativă</span></div>
   {%- endif %}
   <div class="p-5">
     <h{{ level }} class="font-bold text-ice-950 dark:text-ice-50">{{ card.title }}</h{{ level }}>
