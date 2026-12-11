@@ -14,9 +14,9 @@ related:
   - title: "Daikin Perfera 9000 sau 12000 BTU?"
     url: "/ghiduri/daikin-perfera-9000-sau-12000-btu/"
     text: "Cum alegi puterea pentru fiecare cameră."
-  - title: "Calculator cost încălzire"
-    url: "/calculator-cost-incalzire/"
-    text: "Cât te costă pe an, pentru casa ta."
+  - title: "Calculator consum încălzire"
+    url: "/calculator-consum-incalzire/"
+    text: "Câtă energie consumă pe an, pentru casa ta."
 faq:
   - q: "Multisplit-ul consumă mai mult?"
     a: "De regulă da, puțin. Pentru aceleași unități interioare Daikin Perfera de 3,5 kW, varianta cu o unitate exterioară proprie are SEER 8,65 și SCOP 5,10, iar o combinație multisplit cu unitate exterioară 4MXM are SEER 6,97 și SCOP 4,00, conform certificărilor Eurovent. Diferența de consum pe un an depinde de cât folosești aparatele."

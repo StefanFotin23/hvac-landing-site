@@ -25,7 +25,7 @@ faq:
   - q: "Am nevoie de curent trifazat?"
     a: "Nu întotdeauna. Multe pompe de până la aproximativ 8-10 kW există și în variantă monofazată. Peste această putere, sau dacă branșamentul casei e mic, varianta trifazată e de obicei mai potrivită. Verificăm puterea aprobată pe branșament."
   - q: "Cât consumă pe an?"
-    a: "Pentru o casă de 120 mp cu izolație medie (în jur de 14.400 kWh de căldură pe an), o pompă aer-apă consumă orientativ 3.600 kWh pe an în pardoseală și 4.800 kWh cu calorifere. Calculatorul de cost îți arată suma în lei, cu prețurile tale."
+    a: "Pentru o casă de 120 mp cu izolație medie (în jur de 14.400 kWh de căldură pe an), o pompă aer-apă consumă orientativ 3.600 kWh pe an în pardoseală și 4.800 kWh cu calorifere. Calculatorul de consum îți arată cifrele pentru casa ta, lună de lună."
 ---
 
 ## Ordinul de mărime pentru 120 mp
@@ -38,7 +38,7 @@ Puterea necesară în cea mai rece zi depinde mai ales de izolație. Ca primă e
 | Medie | ~75 W/mp | ~9 kW |
 | Slabă (casă veche, neizolată) | ~110 W/mp | ~13 kW |
 
-Sunt valori orientative, aceleași pe care le folosește [calculatorul de cost](/calculator-cost-incalzire/). O casă cu pod neizolat, ferestre vechi sau mulți pereți spre exterior poate ieși peste ele; una cu izolație de 10 cm și ferestre triple, sub ele.
+Sunt valori orientative, aceleași pe care le folosește [calculatorul de consum](/calculator-consum-incalzire/). O casă cu pod neizolat, ferestre vechi sau mulți pereți spre exterior poate ieși peste ele; una cu izolație de 10 cm și ferestre triple, sub ele.
 
 ## Ce mai contează la alegere
 
@@ -71,7 +71,7 @@ Pentru 120 mp cu izolație medie, casa are nevoie de aproximativ **14.400 kWh de
 | Pompă aer-apă, pardoseală | ~4,0 | ~3.600 kWh |
 | Pompă aer-apă, calorifere | ~3,0 | ~4.800 kWh |
 
-Pune cifrele tale (suprafața, izolația, prețurile de pe facturi) în [calculatorul de cost al încălzirii](/calculator-cost-incalzire/).
+Pune cifrele tale (suprafața, izolația) în [calculatorul de consum al încălzirii](/calculator-consum-incalzire/).
 
 ## Ce facem la vizită
 

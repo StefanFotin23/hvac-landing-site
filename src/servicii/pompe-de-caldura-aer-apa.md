@@ -32,7 +32,7 @@ faq:
     a: "Da. Pompele aer-apă moderne funcționează și la temperaturi mult sub zero. Eficiența scade când e foarte frig, iar puterea se dimensionează pentru zilele reci ale zonei, nu pentru media iernii."
   - q: "Ce lucrări presupune?"
     a: "Unitatea exterioară, unitatea interioară sau hidrobox, legătura la instalația de încălzire și, de obicei, un boiler pentru apă caldă. Dacă se face încălzire în pardoseală nouă, se adaugă țevile și șapa. E o lucrare mai mare decât un aer condiționat, de aceea o planificăm împreună."
-calculator: "cost"
+calculator: "consum"
 ---
 
 O **pompă de căldură aer-apă** ia căldură din aerul de afară și o transferă în apa din instalația de încălzire: calorifere, ventiloconvectoare sau încălzire în pardoseală. Aceeași pompă poate face și **apa caldă menajeră**, iar unele modele pot și **răci** vara. Folosește doar curent electric, fără gaz și fără ardere.

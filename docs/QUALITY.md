@@ -94,4 +94,4 @@ Rulează pe build, fără dependențe (`python3 scripts/check_site.py _site`). V
 ## Teste pentru calculatoare și date de actualizat (10 dec 2026)
 
 - `node --test tests/*.test.js` (jobul „Build + browser compatibility”): formulele din `src/assets/energy-model.js` și exemplul din ghidul despre panouri.
-- `scripts/check_freshness.py` (monitorizarea zilnică): prețurile implicite din `energyPrices.js` (`validUntil`, cu 30 de zile înainte) și paginile cu `updated` mai vechi de 12 luni. Când e ceva de actualizat, monitorizarea deschide issue-ul obișnuit, cu un rând în plus.
+- `scripts/check_freshness.py` (monitorizarea zilnică): prețurile din exemplul de cost (`energyPrices.js`, `asOf` mai vechi de 12 luni) și paginile cu `updated` mai vechi de 12 luni. Când e ceva de actualizat, monitorizarea deschide issue-ul obișnuit, cu un rând în plus.

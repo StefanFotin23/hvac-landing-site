@@ -13,8 +13,8 @@ hero:
   src: "/assets/daikin-perfera-f-console.jpg"
   alt: "Unitate interioară de tip consolă Daikin Perfera, montată jos pe perete, pentru încălzire"
 related:
-  - title: "Calculator cost încălzire"
-    url: "/calculator-cost-incalzire/"
+  - title: "Calculator consum încălzire"
+    url: "/calculator-consum-incalzire/"
     text: "Compară costul anual: aer condiționat, pompă aer-apă, gaz, curent direct."
   - title: "Aer-aer, aer-apă sau centrală pe gaz?"
     url: "/ghiduri/aer-aer-vs-aer-apa-vs-centrala/"
@@ -26,16 +26,16 @@ faq:
   - q: "Chiar poate un aer condiționat să încălzească o casă iarna?"
     a: "Da, dacă e un aparat inverter de calitate, dimensionat corect. Aparatele moderne încălzesc și la temperaturi negative. De exemplu, la modelele Daikin Perfera de 2,5 și 3,5 kW, fișa tehnică indică puțin peste 2,2 kW căldură livrată la -10°C afară. Pentru o casă întreagă contează câte încăperi trebuie încălzite și cât de bine e izolată."
   - q: "Cât consumă iarna?"
-    a: "Mult mai puțin decât un radiator electric: un aparat cu SCOP 5 dă, în medie pe sezon, aproximativ 5 kWh de căldură pentru fiecare kWh de curent. Pe zilele foarte reci eficiența scade, dar rămâne peste încălzirea electrică directă. Poți face o estimare pentru casa ta cu calculatorul de cost."
+    a: "Mult mai puțin decât un radiator electric: un aparat cu SCOP 5 dă, în medie pe sezon, aproximativ 5 kWh de căldură pentru fiecare kWh de curent. Pe zilele foarte reci eficiența scade, dar rămâne peste încălzirea electrică directă. Poți face o estimare pentru casa ta cu calculatorul de consum."
   - q: "Ce înseamnă „fără deranj”?"
     a: "Pentru un aparat de perete sau o consolă se face, de obicei, o singură gaură în perete, pentru traseul către unitatea exterioară. Nu se trag țevi prin casă, nu se montează calorifere și nu se toarnă șapă, cum e nevoie la încălzirea în pardoseală."
   - q: "E mai bună o unitate de perete sau o consolă?"
     a: "Pentru încălzire, consola (montată jos, ca un calorifer) are avantajul că suflă aerul cald de jos, unde stați. Unitatea de perete e mai bună când accentul cade pe răcirea de vară. Vă recomandăm la vizită, după cameră."
   - q: "Merge cu panourile fotovoltaice?"
-    a: "Da, pentru că folosește doar curent. Vara, panourile acoperă răcirea; toamna și primăvara, o bună parte din încălzire. Iarna, cea mai mare parte a curentului vine din rețea, iar din 2026 surplusul de vară nu se mai mută în iarnă: se plătește în bani. Detalii și un exemplu în ghidul despre aer condiționat și panouri fotovoltaice."
+    a: "Da, pentru că folosește doar curent. Vara, panourile acoperă răcirea; toamna și primăvara, o bună parte din încălzire. Iarna, cea mai mare parte a curentului vine din rețea. Detalii și un exemplu lună de lună în ghidul despre aer condiționat și panouri fotovoltaice."
   - q: "Pot renunța complet la centrala pe gaz?"
     a: "Depinde de casă. Într-un apartament sau o casă mică, bine izolată, unul sau două aparate pot acoperi tot. Într-o casă mare, cu multe camere, aer-aer poate prelua mare parte din încălzire, iar centrala rămâne pentru apa caldă sau pentru zilele foarte reci. Vă spunem sincer la vizită ce se potrivește."
-calculator: "cost"
+calculator: "consum"
 ---
 
 Mulți oameni caută o **pompă de căldură** și se gândesc doar la cea **aer-apă**, cu calorifere sau încălzire în pardoseală. Există însă o variantă mai simplă, pe care o aveți poate deja pe perete: **aerul condiționat inverter este o pompă de căldură aer-aer**. Ia căldură din aerul de afară, chiar iarna, și o duce în casă, direct în aer.
@@ -57,7 +57,7 @@ Vă spunem și partea mai puțin plăcută, ca să alegeți corect:
 - **Pe frig mare, puterea scade.** Un aparat dimensionat la limită poate să nu mai facă față singur în cele mai reci zile. De aceea dimensionăm cu rezervă pentru iarnă, nu doar pentru vară.
 - **Fiecare unitate încălzește în primul rând camera ei.** Pentru o casă cu multe încăperi se folosesc mai multe unități sau un sistem multi-split.
 
-## Cât costă pe an și cât acoperă panourile
+## Câtă energie consumă pe an
 
 Calculul rulează doar în browserul tău. Poți trimite rezultatul pe WhatsApp sau prin formular, ca să pornim oferta de la cifrele tale.
 
@@ -65,7 +65,7 @@ Calculul rulează doar în browserul tău. Poți trimite rezultatul pe WhatsApp 
 
 ## Aer-aer, aer-apă sau centrală pe gaz?
 
-Pe scurt: **aer-aer** câștigă la investiție, deranj și viteza de încălzire; **aer-apă** câștigă când vreți căldură în pardoseală, apă caldă din același sistem și o casă întreagă pe un singur aparat; **centrala pe gaz** are încă un cost pe kWh mic cât timp prețul gazului e plafonat, dar arde gaz, cere coș de fum, revizii ISCIR și nu răcește vara. Comparația completă, cu cifre, e în [ghidul aer-aer vs aer-apă vs centrală](/ghiduri/aer-aer-vs-aer-apa-vs-centrala/), iar costul anual pentru casa voastră îl puteți estima cu [calculatorul de cost al încălzirii](/calculator-cost-incalzire/).
+Pe scurt: **aer-aer** câștigă la investiție, deranj și viteza de încălzire; **aer-apă** câștigă când vreți căldură în pardoseală, apă caldă din același sistem și o casă întreagă pe un singur aparat; **centrala pe gaz** arde gaz, cere coș de fum, revizii ISCIR și nu răcește vara. Comparația completă, cu cifre, e în [ghidul aer-aer vs aer-apă vs centrală](/ghiduri/aer-aer-vs-aer-apa-vs-centrala/), iar consumul anual pentru casa voastră îl puteți estima cu [calculatorul de consum al încălzirii](/calculator-consum-incalzire/).
 
 ## Ce montăm
 

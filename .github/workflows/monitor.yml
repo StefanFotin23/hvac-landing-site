@@ -5,7 +5,7 @@
 # is already open; when everything passes again it closes that issue. So a
 # broken site or form is noticed the same day, not when calls stop coming.
 #
-# Checks: dates to update (scripts/check_freshness.py: calculator prices,
+# Checks: dates to update (scripts/check_freshness.py: example prices,
 # guides older than a year); the production smoke tests (scripts/smoke_prod.py: pages, redirects,
 # HTTPS/TLS, headers, CSP, security.txt) and that the two services the
 # contact form needs answer: the Web3Forms API and its client script (which
@@ -76,8 +76,8 @@ jobs:
           exit $fail
 
       # Calculator prices and content dates (scripts/check_freshness.py):
-      # due 30 days before energyPrices.validUntil (end of the gas price
-      # cap) and for pages whose `updated` is older than 12 months.
+      # the calculator's example prices (energyPrices.asOf) and pages whose
+      # `updated` is older than 12 months.
       - name: Dates to update
         id: fresh
         continue-on-error: true

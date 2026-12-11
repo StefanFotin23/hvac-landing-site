@@ -14,9 +14,9 @@ related:
   - title: "Gheață pe unitatea exterioară"
     url: "/ghiduri/gheata-pe-unitatea-exterioara-iarna/"
     text: "Ce e normal iarna și ce nu."
-  - title: "Calculator cost încălzire"
-    url: "/calculator-cost-incalzire/"
-    text: "Cât te costă pe an, lună de lună."
+  - title: "Calculator consum încălzire"
+    url: "/calculator-consum-incalzire/"
+    text: "Câtă energie consumă, lună de lună."
 faq:
   - q: "La câte grade setez aerul condiționat iarna?"
     a: "Între 20 și 22°C e confortabil pentru cei mai mulți. Fiecare grad în plus crește consumul cu câteva procente. Dacă simți rece la picioare, schimbă direcția aerului în jos înainte să crești temperatura."
