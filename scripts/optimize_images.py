@@ -41,7 +41,7 @@ from pathlib import Path
 from PIL import Image
 
 ASSETS = Path(__file__).resolve().parent.parent / "src" / "assets"
-SKIP_PREFIXES = ("hero-", "icon-", "favicon", "apple-touch-icon", "og-image")
+SKIP_PREFIXES = ("hero-", "icon-", "favicon", "apple-touch-icon", "og-image", "anpc-")  # anpc-: official ANPC files, served unaltered
 MAX_WIDTH = 1200          # cards show at most ~400 CSS px; 3x screens need ~1200
 AVIF_QUALITY = 50         # visually identical to the JPG at card and modal sizes
 MIN_SAVING = 0.10
