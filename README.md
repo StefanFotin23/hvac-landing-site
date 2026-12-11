@@ -1,6 +1,6 @@
 # Metrici caloric.ro (producție)
 
-Actualizat automat: **2026-12-09 21:19 UTC** · [rularea](https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48407027108) · commit `3914c43`
+Actualizat automat: **2026-12-11 13:20 UTC** · [rularea](https://github.com/StefanFotin23/hvac-landing-site/actions/runs/48787377937) · commit `40d9e7c`
 
 Fișier generat de workflow-ul *Production audit* după fiecare deploy și o dată pe săptămână. Nu-l edita de mână. Istoricul complet e în [`history.csv`](history.csv); pragurile și explicațiile sunt în [`docs/QUALITY.md`](https://github.com/StefanFotin23/hvac-landing-site/blob/main/docs/QUALITY.md) pe `main`.
 
@@ -12,21 +12,81 @@ Niciuna.
 
 | Pagină | Performanță | Accesibilitate | Bune practici | SEO | LCP | FCP | TBT | CLS | Greutate |
 |---|---|---|---|---|---|---|---|---|---|
-| `/` | 100 | 100 | 100 | 100 | 1.37 s | 917 ms | 0 ms | 0.000 | 341 KB |
-| `/daikin/` | 99 (-1) | 100 | 100 | 100 | 1.49 s (-59 ms) | 940 ms | 101 ms (+70 ms) | 0.000 | 344 KB |
-| `/value/` | 100 | 100 | 100 | 100 | 1.46 s (-189 ms) | 910 ms | 0 ms | 0.000 | 388 KB |
+| `/` | 100 | 100 | 100 | 100 | 1.36 s | 977 ms (+60 ms) | 20 ms | 0.000 | 237 KB |
+| `/calculator-btu/` | 100 | 100 | 100 | 100 | 980 ms | 980 ms | 8 ms | 0.000 | 121 KB |
+| `/calculator-consum-incalzire/` | 100 | 100 | 100 | 100 | 968 ms | 968 ms | 0 ms | 0.000 | 121 KB |
+| `/calculator-panouri-fotovoltaice/` | 100 | 100 | 100 | 100 | 913 ms | 913 ms | 6 ms | 0.000 | 120 KB |
+| `/daikin/` | 100 (+1) | 100 | 100 | 100 | 1.39 s (-93 ms) | 916 ms | 4 ms (-97 ms) | 0.000 | 186 KB |
+| `/despre-noi/` | 100 | 100 | 100 | 100 | 917 ms | 917 ms | 0 ms | 0.000 | 108 KB |
+| `/dictionar/` | 100 | 100 | 100 | 100 | 917 ms | 917 ms | 2 ms | 0.000 | 110 KB |
+| `/ghiduri/` | 100 | 100 | 100 | 100 | 917 ms | 917 ms | 0 ms | 0.000 | 109 KB |
+| `/ghiduri/aer-aer-vs-aer-apa-vs-centrala/` | 100 | 100 | 100 | 100 | 914 ms | 914 ms | 24 ms | 0.000 | 122 KB |
+| `/ghiduri/aer-conditionat-si-panouri-fotovoltaice/` | 100 | 100 | 100 | 100 | 922 ms | 922 ms | 13 ms | 0.000 | 121 KB |
+| `/ghiduri/cat-consuma-pompa-de-caldura/` | 100 | 100 | 100 | 100 | 918 ms | 918 ms | 52 ms | 0.000 | 109 KB |
+| `/ghiduri/daikin-perfera-9000-sau-12000-btu/` | 100 | 100 | 100 | 100 | 921 ms | 921 ms | 2 ms | 0.000 | 109 KB |
+| `/ghiduri/gheata-pe-unitatea-exterioara-iarna/` | 100 | 100 | 100 | 100 | 963 ms | 963 ms | 0 ms | 0.000 | 109 KB |
+| `/ghiduri/merita-ventilatia-cu-recuperare-de-caldura/` | 100 | 100 | 100 | 100 | 917 ms | 917 ms | 0 ms | 0.000 | 109 KB |
+| `/ghiduri/miros-aer-conditionat/` | 100 | 100 | 100 | 100 | 915 ms | 915 ms | 15 ms | 0.000 | 109 KB |
+| `/ghiduri/mituri-aer-conditionat/` | 100 | 100 | 100 | 100 | 920 ms | 920 ms | 4 ms | 0.000 | 110 KB |
+| `/ghiduri/multisplit-sau-aparate-separate/` | 100 | 100 | 100 | 100 | 916 ms | 916 ms | 0 ms | 0.000 | 109 KB |
+| `/ghiduri/pompa-de-caldura-aer-apa-casa-120-mp/` | 100 | 100 | 100 | 100 | 914 ms | 914 ms | 2 ms | 0.000 | 109 KB |
+| `/ghiduri/r32-r410a-r290-agent-frigorific/` | 100 | 100 | 100 | 100 | 917 ms | 917 ms | 7 ms | 0.000 | 109 KB |
+| `/ghiduri/revizie-aer-conditionat/` | 100 | 100 | 100 | 100 | 968 ms | 968 ms | 0 ms | 0.000 | 109 KB |
+| `/ghiduri/scop-seer-cop-explicat/` | 100 | 100 | 100 | 100 | 916 ms | 916 ms | 34 ms | 0.000 | 123 KB |
+| `/ghiduri/setari-aer-conditionat-incalzire/` | 100 | 100 | 100 | 100 | 915 ms | 915 ms | 4 ms | 0.000 | 109 KB |
+| `/marci/` | 100 | 100 | 100 | 100 | 914 ms | 914 ms | 0 ms | 0.000 | 108 KB |
+| `/servicii/` | 100 | 100 | 100 | 100 | 912 ms | 912 ms | 0 ms | 0.000 | 109 KB |
+| `/servicii/incalzire-cu-aer-conditionat/` | 100 | 100 | 100 | 100 | 1.39 s | 926 ms | 13 ms | 0.000 | 145 KB |
+| `/servicii/montaj-aer-conditionat/` | 100 | 100 | 100 | 100 | 1.24 s | 913 ms | 19 ms | 0.000 | 118 KB |
+| `/servicii/pompe-de-caldura-aer-apa/` | 100 | 100 | 100 | 100 | 1.55 s | 928 ms | 38 ms | 0.000 | 179 KB |
+| `/servicii/refrigerare-comerciala/` | 100 | 100 | 100 | 100 | 1.38 s | 915 ms | 0 ms | 0.000 | 171 KB |
+| `/servicii/service-igienizare-aer-conditionat/` | 100 | 100 | 100 | 100 | 1.24 s | 915 ms | 0 ms | 0.000 | 118 KB |
+| `/servicii/ventilatie-cu-recuperare-de-caldura/` | 100 | 100 | 100 | 100 | 1.39 s | 915 ms | 0 ms | 0.000 | 133 KB |
+| `/simulatoare/` | 100 | 100 | 100 | 100 | 966 ms | 966 ms | 4 ms | 0.000 | 110 KB |
+| `/value/` | 100 | 100 | 100 | 100 | 922 ms (-535 ms) | 922 ms | 0 ms | 0.000 | 151 KB |
+| `/zone-deservite/` | 100 | 100 | 100 | 100 | 916 ms | 916 ms | 0 ms | 0.000 | 134 KB |
 
 ## Lighthouse Desktop (mediana a 3 rulări)
 
 | Pagină | Performanță | Accesibilitate | Bune practici | SEO | LCP | FCP | TBT | CLS | Greutate |
 |---|---|---|---|---|---|---|---|---|---|
-| `/` | 100 | 100 | 100 | 100 | 381 ms | 266 ms | 0 ms | 0.000 | 605 KB |
-| `/daikin/` | 100 | 100 | 100 | 100 | 423 ms | 309 ms | 0 ms | 0.000 | 385 KB |
-| `/value/` | 100 | 100 | 100 | 100 | 454 ms | 250 ms | 0 ms | 0.000 | 454 KB |
+| `/` | 100 | 100 | 100 | 100 | 386 ms | 272 ms | 0 ms | 0.000 | 555 KB |
+| `/calculator-btu/` | 100 | 100 | 100 | 100 | 277 ms | 277 ms | 0 ms | 0.000 | 121 KB |
+| `/calculator-consum-incalzire/` | 100 | 100 | 100 | 100 | 262 ms | 262 ms | 0 ms | 0.000 | 121 KB |
+| `/calculator-panouri-fotovoltaice/` | 100 | 100 | 100 | 100 | 319 ms | 319 ms | 0 ms | 0.000 | 120 KB |
+| `/daikin/` | 100 | 100 | 100 | 100 | 394 ms | 279 ms | 0 ms | 0.000 | 287 KB |
+| `/despre-noi/` | 100 | 100 | 100 | 100 | 267 ms | 267 ms | 0 ms | 0.000 | 108 KB |
+| `/dictionar/` | 100 | 100 | 100 | 100 | 271 ms | 271 ms | 0 ms | 0.000 | 110 KB |
+| `/ghiduri/` | 100 | 100 | 100 | 100 | 264 ms | 264 ms | 0 ms | 0.000 | 109 KB |
+| `/ghiduri/aer-aer-vs-aer-apa-vs-centrala/` | 100 | 100 | 100 | 100 | 268 ms | 268 ms | 0 ms | 0.000 | 122 KB |
+| `/ghiduri/aer-conditionat-si-panouri-fotovoltaice/` | 100 | 100 | 100 | 100 | 271 ms | 271 ms | 0 ms | 0.000 | 121 KB |
+| `/ghiduri/cat-consuma-pompa-de-caldura/` | 100 | 100 | 100 | 100 | 268 ms | 268 ms | 0 ms | 0.000 | 109 KB |
+| `/ghiduri/daikin-perfera-9000-sau-12000-btu/` | 100 | 100 | 100 | 100 | 269 ms | 269 ms | 0 ms | 0.000 | 110 KB |
+| `/ghiduri/gheata-pe-unitatea-exterioara-iarna/` | 100 | 100 | 100 | 100 | 276 ms | 276 ms | 0 ms | 0.000 | 109 KB |
+| `/ghiduri/merita-ventilatia-cu-recuperare-de-caldura/` | 100 | 100 | 100 | 100 | 280 ms | 280 ms | 0 ms | 0.000 | 109 KB |
+| `/ghiduri/miros-aer-conditionat/` | 100 | 100 | 100 | 100 | 270 ms | 270 ms | 0 ms | 0.000 | 109 KB |
+| `/ghiduri/mituri-aer-conditionat/` | 100 | 100 | 100 | 100 | 262 ms | 262 ms | 0 ms | 0.000 | 110 KB |
+| `/ghiduri/multisplit-sau-aparate-separate/` | 100 | 100 | 100 | 100 | 267 ms | 267 ms | 0 ms | 0.000 | 109 KB |
+| `/ghiduri/pompa-de-caldura-aer-apa-casa-120-mp/` | 100 | 100 | 100 | 100 | 270 ms | 270 ms | 0 ms | 0.000 | 109 KB |
+| `/ghiduri/r32-r410a-r290-agent-frigorific/` | 100 | 100 | 100 | 100 | 274 ms | 274 ms | 0 ms | 0.000 | 109 KB |
+| `/ghiduri/revizie-aer-conditionat/` | 100 | 100 | 100 | 100 | 267 ms | 267 ms | 0 ms | 0.000 | 109 KB |
+| `/ghiduri/scop-seer-cop-explicat/` | 100 | 100 | 100 | 100 | 274 ms | 274 ms | 0 ms | 0.000 | 123 KB |
+| `/ghiduri/setari-aer-conditionat-incalzire/` | 100 | 100 | 100 | 100 | 271 ms | 271 ms | 0 ms | 0.000 | 109 KB |
+| `/marci/` | 100 | 100 | 100 | 100 | 263 ms | 263 ms | 0 ms | 0.000 | 114 KB |
+| `/servicii/` | 100 | 100 | 100 | 100 | 264 ms | 264 ms | 0 ms | 0.000 | 109 KB |
+| `/servicii/incalzire-cu-aer-conditionat/` | 100 | 100 | 100 | 100 | 367 ms | 269 ms | 0 ms | 0.000 | 164 KB |
+| `/servicii/montaj-aer-conditionat/` | 100 | 100 | 100 | 100 | 339 ms | 264 ms | 0 ms | 0.000 | 123 KB |
+| `/servicii/pompe-de-caldura-aer-apa/` | 100 | 100 | 100 | 100 | 418 ms | 272 ms | 0 ms | 0.000 | 237 KB |
+| `/servicii/refrigerare-comerciala/` | 100 | 100 | 100 | 100 | 382 ms | 268 ms | 0 ms | 0.000 | 220 KB |
+| `/servicii/service-igienizare-aer-conditionat/` | 100 | 100 | 100 | 100 | 341 ms | 263 ms | 0 ms | 0.000 | 118 KB |
+| `/servicii/ventilatie-cu-recuperare-de-caldura/` | 100 | 100 | 100 | 100 | 379 ms | 262 ms | 0 ms | 0.000 | 169 KB |
+| `/simulatoare/` | 100 | 100 | 100 | 100 | 264 ms | 264 ms | 0 ms | 0.000 | 110 KB |
+| `/value/` | 100 | 100 | 100 | 100 | 266 ms (-188 ms) | 266 ms | 0 ms | 0.000 | 158 KB |
+| `/zone-deservite/` | 100 | 100 | 100 | 100 | 268 ms | 268 ms | 0 ms | 0.000 | 140 KB |
 
 ## Teste de producție (redirect-uri, headere, TLS, compresie)
 
-34 din 34 trecute.
+65 din 65 trecute.
 
 ## Praguri în producție
 
@@ -45,6 +105,7 @@ Niciuna.
 
 | Data | Commit | Perf | A11y | BP | SEO | LCP | CLS |
 |---|---|---|---|---|---|---|---|
+| 2026-12-11 13:20 | `40d9e7c` | 100 | 100 | 100 | 100 | 1.36 s | 0 |
 | 2026-12-09 21:19 | `3914c43` | 100 | 100 | 100 | 100 | 1.37 s | 0 |
 | 2026-12-09 21:13 | `51ab53d` | 100 | 100 | 100 | 100 | 1.42 s | 0 |
 | 2026-12-09 14:41 | `cb29c18` | 100 | 100 | 100 | 100 | 1.43 s | 0 |
