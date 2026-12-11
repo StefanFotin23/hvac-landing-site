@@ -1,0 +1,19 @@
+name: One-off fetch of the ANPC SAL pictogram
+on:
+  push:
+    branches: [tmp/fetch-sal]
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir out
+          curl -fsSL -o out/SAL-PICTOGRAMA.png https://www.anpc.ro/download/sal/SAL-PICTOGRAMA.png
+          curl -fsSL -o out/pictogramaSAL.tif https://www.anpc.ro/download/sal/pictogramaSAL.tif
+          ls -la out; file out/*; sha256sum out/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anpc-sal
+          path: out/
