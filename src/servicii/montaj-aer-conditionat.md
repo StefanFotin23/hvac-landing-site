@@ -12,7 +12,7 @@ hero:
   src: "/assets/daikin-perfera-w.jpg"
   alt: "Aparat de aer condiționat Daikin Perfera montat pe peretele unei camere de zi"
 related:
-  - title: "Calculator BTU"
+  - title: "Calculator putere (kW și BTU)"
     url: "/calculator-btu/"
     text: "Află ce putere îți trebuie pentru camera ta, în 30 de secunde."
   - title: "Încălzire cu aer condiționat"

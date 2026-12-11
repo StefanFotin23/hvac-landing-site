@@ -8,7 +8,7 @@ lead: "Cele două modele au aceeași eficiență pe hârtie. Diferența dintre e
 updated: "2026-12-10"
 order: 7
 related:
-  - title: "Calculator BTU"
+  - title: "Calculator putere (kW și BTU)"
     url: "/calculator-btu/"
     text: "Puterea potrivită pentru camera ta, în 30 de secunde."
   - title: "Încălzire cu aer condiționat (Perfera)"
@@ -34,7 +34,7 @@ faq:
 
 ## Cifrele din fișa tehnică
 
-| | Perfera 9000 BTU (FTXM25R) | Perfera 12000 BTU (FTXM35R) | Perfera 18000 BTU (FTXM50R) |
+| Ce compari | Perfera 9000 BTU (FTXM25R) | Perfera 12000 BTU (FTXM35R) | Perfera 18000 BTU (FTXM50R) |
 |---|---|---|---|
 | Putere de răcire (sarcina de proiectare) | 2,5 kW | 3,4 kW | 5,0 kW |
 | SEER / clasă la răcire | 8,65 / A+++ | 8,65 / A+++ | 7,41 / A++ |

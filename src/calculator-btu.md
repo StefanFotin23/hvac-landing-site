@@ -1,23 +1,25 @@
 ---
 layout: layouts/page.njk
-title: "Calculator BTU: ce aer condiționat îmi trebuie? | Caloric"
-description: "Calculator BTU gratuit: află ce putere de aer condiționat îți trebuie (9.000, 12.000, 18.000 sau 24.000 BTU) după suprafață, izolație, soare și persoane."
-h1: "Calculator BTU: ce aer condiționat îmi trebuie?"
-ogTitle: "Calculator BTU: ce aer condiționat îmi trebuie?"
+title: "Calculator putere aer condiționat (kW și BTU) | Caloric"
+description: "Ce putere de aer condiționat îți trebuie pentru o cameră: 2,5, 3,5, 5 sau 7 kW (9.000-24.000 BTU), după suprafață, izolație, soare și persoane."
+h1: "Ce putere de aer condiționat îmi trebuie?"
+ogTitle: "Ce putere de aer condiționat îți trebuie? (kW și BTU)"
 ogKicker: "Calculator gratuit"
 kicker: "Calculator gratuit"
-lead: "Răspunde la șase întrebări despre cameră și vezi pe loc puterea recomandată, în BTU și kW, cu explicația ei."
+lead: "Răspunde la câteva întrebări despre cameră și vezi puterea orientativă în kW, cu echivalentul în BTU, cum apare în magazine. Puterea exactă o stabilim la vizită."
 permalink: "calculator-btu/index.html"
-pageLabel: "Calculator BTU"
-navActive: ""
+pageLabel: "Calculator putere"
+navActive: "simulatoare"
 isHome: false
 calculator: "btu"
 updated: "2026-12-10"
-formSubject: "Cerere ofertă nouă - Caloric (Calculator BTU)"
+formSubject: "Cerere ofertă nouă - Caloric (Calculator putere)"
 breadcrumb:
   - name: "Acasă"
     url: "/"
-  - name: "Calculator BTU"
+  - name: "Simulatoare"
+    url: "/simulatoare/"
+  - name: "Calculator putere (kW și BTU)"
     url: "/calculator-btu/"
 related:
   - title: "Montaj aer condiționat în Brăila"
@@ -45,12 +47,14 @@ faq:
 
 Puterea de răcire necesară depinde în primul rând de **volumul camerei** (suprafață × înălțime), apoi de **cât de bine e izolată**, de **cât soare intră** și de **căldura produsă în cameră** de oameni, calculatoare sau aragaz. Calculatorul de mai sus pornește de la valorile folosite uzual la dimensionare, aproximativ **90-130 W pe metru pătrat** pentru o cameră de 2,6 m înălțime, și le ajustează pentru fiecare dintre acești factori.
 
-| Putere aparat | kW (aprox.) | Cameră orientativă, izolație medie |
+| Putere aparat | Cum se vinde | Cameră orientativă, izolație medie |
 |---|---|---|
-| 9.000 BTU | 2,5 kW | 15-25 mp |
-| 12.000 BTU | 3,5 kW | 25-35 mp |
-| 18.000 BTU | 5,0 kW | 35-50 mp |
-| 24.000 BTU | 7,0 kW | 50-70 mp |
+| 2,5 kW | 9.000 BTU | 15-25 mp |
+| 3,5 kW | 12.000 BTU | 25-35 mp |
+| 5,0 kW | 18.000 BTU | 35-50 mp |
+| 7,0 kW | 24.000 BTU | 50-70 mp |
+
+Folosim kW pentru că în kW se măsoară și consumul de curent, și pierderile de căldură ale casei; BTU e unitatea americană din numele comerciale ale aparatelor.
 
 ## De ce contează să nu greșești
 
@@ -60,4 +64,4 @@ Puterea de răcire necesară depinde în primul rând de **volumul camerei** (su
 
 ## Mai multe camere?
 
-Pentru 2-5 camere, în loc de mai multe aparate separate se poate monta un **sistem multi-split**: o singură unitate exterioară și câte o unitate interioară în fiecare cameră. Iar dacă vrei să încălzești cu aerul condiționat, citește pagina despre [încălzirea cu aer condiționat](/servicii/incalzire-cu-aer-conditionat/).
+Pentru 2-5 camere, în loc de mai multe aparate separate se poate monta un **sistem multi-split**: o singură unitate exterioară și câte o unitate interioară în fiecare cameră. Avantajele și dezavantajele sunt în ghidul [multisplit sau aparate separate](/ghiduri/multisplit-sau-aparate-separate/). Iar dacă vrei să încălzești cu aerul condiționat, citește pagina despre [încălzirea cu aer condiționat](/servicii/incalzire-cu-aer-conditionat/).

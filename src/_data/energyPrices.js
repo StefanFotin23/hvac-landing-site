@@ -8,9 +8,13 @@
 //   January 2027.
 // gas: household price capped at 0.31 lei/kWh with VAT until 31 March 2027
 //   (emergency ordinance for April 2026 - March 2027).
+// validUntil: the date after which these prices must be checked again
+//   (end of the gas price cap). scripts/check_freshness.py warns 30 days
+//   before and the daily monitor opens an issue once it has passed.
 module.exports = {
   electricity: 1.3,
   gas: 0.31,
+  validUntil: "2027-03-31",
   note: "valori de referință, decembrie 2026",
   // Yearly heat demand, kWh per m2, by insulation (orientative for Romania).
   demandPerM2: { good: 60, medium: 120, poor: 200 },

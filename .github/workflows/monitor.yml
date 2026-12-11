@@ -5,7 +5,8 @@
 # is already open; when everything passes again it closes that issue. So a
 # broken site or form is noticed the same day, not when calls stop coming.
 #
-# Checks: the production smoke tests (scripts/smoke_prod.py: pages, redirects,
+# Checks: dates to update (scripts/check_freshness.py: calculator prices,
+# guides older than a year); the production smoke tests (scripts/smoke_prod.py: pages, redirects,
 # HTTPS/TLS, headers, CSP, security.txt) and that the two services the
 # contact form needs answer: the Web3Forms API and its client script (which
 # loads the hCaptcha widget). The API is probed without the access key, so
@@ -22,6 +23,7 @@ on:
   pull_request: # a change to this file is tried once on its PR (no issue is opened from a PR)
     paths:
       - .github/workflows/monitor.yml
+      - scripts/check_freshness.py
 
 permissions:
   contents: read
@@ -73,16 +75,28 @@ jobs:
             || { echo "Contact form or its access key missing from the home page"; fail=1; }
           exit $fail
 
+      # Calculator prices and content dates (scripts/check_freshness.py):
+      # due 30 days before energyPrices.validUntil (end of the gas price
+      # cap) and for pages whose `updated` is older than 12 months.
+      - name: Dates to update
+        id: fresh
+        continue-on-error: true
+        run: |
+          python3 scripts/check_freshness.py > fresh.md; status=$?
+          cat fresh.md >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
       - name: Open, update or close the issue
         if: always() && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
           SMOKE: ${{ steps.smoke.outcome }}
           FORM: ${{ steps.form.outcome }}
+          FRESH: ${{ steps.fresh.outcome }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           open=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[0].number // empty')
-          if [ "$SMOKE" = "success" ] && [ "$FORM" = "success" ]; then
+          if [ "$SMOKE" = "success" ] && [ "$FORM" = "success" ] && [ "$FRESH" = "success" ]; then
             echo "All checks passed."
             if [ -n "$open" ]; then
               gh issue close "$open" --comment "Totul funcționează din nou ($(date -u '+%Y-%m-%d %H:%M') UTC). [Rularea]($RUN_URL)"
@@ -96,9 +110,11 @@ jobs:
             echo "|---|---|"
             echo "| Site (pagini, HTTPS, headere, securitate) | $([ "$SMOKE" = success ] && echo OK || echo '**eșuat**') |"
             echo "| Formular de contact (Web3Forms, hCaptcha) | $([ "$FORM" = success ] && echo OK || echo '**eșuat**') |"
+            echo "| Date de actualizat (prețuri în calculatoare, ghiduri vechi) | $([ "$FRESH" = success ] && echo OK || echo '**de făcut**') |"
             echo
             echo "Detalii: [rularea]($RUN_URL)."
             if [ "$SMOKE" != success ]; then echo; echo "<details><summary>Teste site</summary>"; echo; cat smoke.md; echo; echo "</details>"; fi
+            if [ "$FRESH" != success ]; then echo; cat fresh.md; fi
           } > body.md
           if [ -n "$open" ]; then
             gh issue comment "$open" --body-file body.md

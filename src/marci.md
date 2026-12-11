@@ -21,7 +21,7 @@ related:
   - title: "Daikin Perfera pentru încălzire"
     url: "/servicii/incalzire-cu-aer-conditionat/"
     text: "SCOP 5,10, și în varianta consolă."
-  - title: "Calculator BTU"
+  - title: "Calculator putere (kW și BTU)"
     url: "/calculator-btu/"
     text: "Ce putere îți trebuie, indiferent de marcă."
   - title: "Mituri despre aerul condiționat"

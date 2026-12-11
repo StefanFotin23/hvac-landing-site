@@ -16,7 +16,7 @@ Deploy-ul (`deploy.yml`) rămâne separat: verificările se uită la PR înainte
 
 ## 2. Pragurile pe PR (build local, „lab”)
 
-Lighthouse rulează de 3 ori pe fiecare pagină (mobil, rețea simulată 4G lent) pe serverul din CI. Pragul se aplică pe **mediana** celor 3 rulări. Valorile sunt în [`lighthouserc.json`](../lighthouserc.json). Paginile testate sunt listate explicit acolo (`ci.collect.url`, 25 de pagini la 10 dec 2026, deci jobul durează mai mult); `check_site.py` dă eroare dacă o pagină indexabilă nouă lipsește din listă.
+Lighthouse rulează de 3 ori pe fiecare pagină (mobil, rețea simulată 4G lent) pe serverul din CI. Pragul se aplică pe **mediana** celor 3 rulări. Valorile sunt în [`lighthouserc.json`](../lighthouserc.json). Paginile testate sunt listate explicit acolo (`ci.collect.url`, 34 de pagini la 10 dec 2026, deci jobul durează mai mult); `check_site.py` dă eroare dacă o pagină indexabilă nouă lipsește din listă.
 
 | Metrică | Prag (eroare) | Valoare la 9 dec 2026, cea mai slabă pagină (înainte → după imaginile hero pentru mobil) |
 |---|---|---|
@@ -31,6 +31,8 @@ Lighthouse rulează de 3 ori pe fiecare pagină (mobil, rețea simulată 4G lent
 | Speed Index | ≤ 2,5 s | 0,91 s |
 | Greutate totală pagină | ≤ 500 KB | 497 KB → 450 KB |
 | JS / CSS / fonturi / HTML | ≤ 20 / 15 / 60 / 25 KB | 10 / 7 / 52 / 15 KB |
+
+JS-ul se măsoară comprimat, cum îl primește vizitatorul. Paginile cu calculator au cel mai mult (~16 KB); build-ul scoate comentariile din scripturi (`eleventy.after` în `.eleventy.js`), altfel ar trece de 20 KB.
 
 Pe build-ul local, LCP-ul e mai mare decât în producție: serverul din CI nu are CDN, iar mașinile GitHub variază de la o rulare la alta. De aceea pragul de LCP e 3,0 s aici și 2,5 s în producție.
 
@@ -88,3 +90,8 @@ Rulează pe build, fără dependențe (`python3 scripts/check_site.py _site`). V
 - **Date reale de la vizitatori** (Chrome UX Report): site-ul nu are încă destul trafic ca Google să publice date de teren. Până atunci, Lighthouse simulează un telefon modest pe 4G lent. După bannerul de consimțământ (task 11), GA4 poate colecta Web Vitals reale.
 - **CSP la serviciile externe**: build-ul verifică politica, dar nu poate încărca GA4, hCaptcha sau harta în CI. După o schimbare la `csp.js`, verifică pe site-ul live, în consola browserului, că nu apar erori „Content Security Policy” la formular, hartă și statistici.
 - Testele de accesibilitate automate prind cam o treime până la jumătate din problemele WCAG. Restul (ordinea logică la tastatură, texte alternative cu sens) cer verificare manuală.
+
+## Teste pentru calculatoare și date de actualizat (10 dec 2026)
+
+- `node --test tests/*.test.js` (jobul „Build + browser compatibility”): formulele din `src/assets/energy-model.js` și exemplul din ghidul despre panouri.
+- `scripts/check_freshness.py` (monitorizarea zilnică): prețurile implicite din `energyPrices.js` (`validUntil`, cu 30 de zile înainte) și paginile cu `updated` mai vechi de 12 luni. Când e ceva de actualizat, monitorizarea deschide issue-ul obișnuit, cu un rând în plus.

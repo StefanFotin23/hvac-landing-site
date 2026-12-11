@@ -399,4 +399,100 @@ picture[data-auto] > source {
   .calc-input { background: rgb(15 26 46 / 0.6); border-color: #1e2f4d; color: #eff8ff; }
 }
 .calc-bar { transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-@media (prefers-reduced-motion: reduce) { .calc-bar { transition: none; } }
+/* Monthly chart (calc-cost.njk): bars grow to their new height. */
+.calc-seg { transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1); flex-shrink: 0; }
+.calc-toggle {
+  border: 1px solid #bfe4fe; border-radius: 9999px; padding: 0.35rem 0.85rem;
+  font-size: 0.8125rem; font-weight: 600; color: #1e2f4d; background: #fff;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.calc-toggle:hover { border-color: #3a9df3; }
+.calc-toggle[aria-pressed="true"] { background: #0f1a2e; border-color: #0f1a2e; color: #fff; }
+.calc-toggle:focus-visible { outline: 2px solid #3a9df3; outline-offset: 2px; }
+@media (prefers-color-scheme: dark) {
+  .calc-toggle { background: #0f1a2e; border-color: #1e2f4d; color: #dbeffe; }
+  .calc-toggle[aria-pressed="true"] { background: #93d3fd; border-color: #93d3fd; color: #0f1a2e; }
+}
+@media (prefers-reduced-motion: reduce) { .calc-bar, .calc-seg { transition: none; } }
+
+/* Myth cards (partials/myth-cards.njk, 2026-12-10). With JavaScript
+   (html.js-flip) the card shows its front and turns on click; without it,
+   or with reduced motion, both faces are shown one under the other. */
+.myth-inner { display: grid; }
+.myth-face { display: block; }
+.js-flip .myth-inner { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; position: relative; min-height: 11rem; }
+.js-flip .myth-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.js-flip .myth-back { transform: rotateY(180deg); }
+.js-flip .myth-card[aria-pressed="true"] .myth-inner { transform: rotateY(180deg); }
+.myth-card:focus-visible { outline: 2px solid #3a9df3; outline-offset: 3px; border-radius: 1rem; }
+.myth-inner > .myth-face + .myth-face { margin-top: 0.5rem; }
+.js-flip .myth-inner > .myth-face + .myth-face { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .js-flip .myth-inner { transform-style: flat; transition: none; }
+  .js-flip .myth-face { backface-visibility: visible; -webkit-backface-visibility: visible; }
+  .js-flip .myth-back { transform: none; display: none; }
+  .js-flip .myth-card[aria-pressed="true"] .myth-inner { transform: none; }
+  .js-flip .myth-card[aria-pressed="true"] .myth-front { display: none; }
+  .js-flip .myth-card[aria-pressed="true"] .myth-back { display: block; }
+}
+
+/* ---- Simulatoare (src/simulatoare.njk + the menu button), 2026-12-10 ----
+   A more digital look for the extras page, in the site's own colours:
+   a faint grid, two soft glows, glass cards and a chart that draws itself.
+   Everything still and readable with prefers-reduced-motion. */
+.sim-hero, .sim-section {
+  background-image:
+    linear-gradient(rgba(147, 211, 253, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(147, 211, 253, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.sim-glow { position: absolute; width: 28rem; height: 28rem; border-radius: 9999px; filter: blur(80px); opacity: 0.35; pointer-events: none; }
+.sim-glow-a { background: #1f68d4; top: -8rem; left: -6rem; }
+.sim-glow-b { background: #fd570f; bottom: -10rem; right: -8rem; opacity: 0.22; }
+.sim-gradient-text {
+  background: linear-gradient(90deg, #93d3fd, #fd7c3f);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sim-pulse { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: #34d399; box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); animation: sim-pulse 2s infinite; }
+@keyframes sim-pulse { 0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); } 70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
+.sim-panel {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 80px -30px rgba(31, 104, 212, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.sim-bar { transform-box: fill-box; transform-origin: bottom; animation: sim-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes sim-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.sim-line { stroke-dasharray: 600; stroke-dashoffset: 600; animation: sim-draw 1.8s 0.5s ease-out forwards; }
+@keyframes sim-draw { to { stroke-dashoffset: 0; } }
+.sim-card {
+  position: relative; color: #fff;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.sim-card:hover, .sim-card:focus-visible {
+  transform: translateY(-3px); border-color: rgba(147, 211, 253, 0.5);
+  box-shadow: 0 20px 50px -20px rgba(58, 157, 243, 0.6);
+}
+.sim-card:focus-visible { outline: 2px solid #93d3fd; outline-offset: 3px; }
+/* Menu button: gradient pill with a slow sheen. */
+.nav-sim {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.35rem 0.85rem; border-radius: 9999px; color: #fff; font-weight: 600; white-space: nowrap;
+  background: linear-gradient(90deg, #1f68d4, #3a9df3 55%, #fd570f);
+  box-shadow: 0 6px 18px -8px rgba(31, 104, 212, 0.8);
+}
+.nav-sim::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+  animation: nav-sheen 4.5s ease-in-out 1.5s infinite;
+}
+@keyframes nav-sheen { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.nav-sim:hover { filter: brightness(1.08); }
+.nav-sim:focus-visible { outline: 2px solid #fd570f; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .sim-pulse, .sim-bar, .sim-line, .nav-sim::after { animation: none; }
+  .sim-line { stroke-dashoffset: 0; }
+  .sim-card { transition: none; }
+}

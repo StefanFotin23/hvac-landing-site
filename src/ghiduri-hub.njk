@@ -36,21 +36,15 @@ breadcrumb:
   {% endfor %}
 </ul>
 
-<h2>Calculatoare gratuite</h2>
+<div class="not-prose mt-12">
+  <a href="/simulatoare/" class="sim-card group block rounded-3xl bg-ice-950 p-7 sm:p-8">
+    <p class="text-xs font-semibold uppercase tracking-wider text-ice-300">Laboratorul Caloric</p>
+    <p class="mt-2 text-2xl font-extrabold text-white">Simulatoare: panouri, cost, eficiență pe ger, putere</p>
+    <p class="mt-2 text-sm text-ice-100/75">Patru simulatoare pe date reale și din fișele tehnice, care rulează în browserul tău.</p>
+    <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ember-400 group-hover:gap-3 transition-all">Deschide {% icon "arrow-right", "text-xs" %}</span>
+  </a>
+</div>
 
-<ul class="not-prose grid grid-cols-1 sm:grid-cols-2 gap-5">
-  <li>
-    <a href="/calculator-btu/" class="group block h-full rounded-2xl bg-ice-950 text-white p-6 hover:-translate-y-0.5 hover:shadow-lg transition-all">
-      <span class="flex items-center gap-2 text-lg font-bold">{% icon "snowflake", "text-ice-300" %} Calculator BTU</span>
-      <span class="mt-2 block text-sm text-ice-100/80 leading-relaxed">Ce putere de aer condiționat îți trebuie pentru cameră: 9.000, 12.000, 18.000 sau 24.000 BTU.</span>
-    </a>
-  </li>
-  <li>
-    <a href="/calculator-cost-incalzire/" class="group block h-full rounded-2xl bg-ice-950 text-white p-6 hover:-translate-y-0.5 hover:shadow-lg transition-all">
-      <span class="flex items-center gap-2 text-lg font-bold">{% icon "fire", "text-ember-400" %} Calculator cost încălzire</span>
-      <span class="mt-2 block text-sm text-ice-100/80 leading-relaxed">Aer condiționat, pompă aer-apă, gaz sau calorifere electrice: cât te costă pe an, cu prețurile tale.</span>
-    </a>
-  </li>
-</ul>
+<p>Un termen din fișa tehnică sau din ofertă nu e clar? Vezi <a href="/dictionar/">dicționarul de termeni</a>.</p>
 
 <p>Ai o întrebare la care nu găsești răspuns aici? <a href="#contact">Scrie-ne</a> sau sună-ne la <a href="{{ site.phoneHref }}">{{ site.phone }}</a>: îți răspundem, iar dacă întrebarea e frecventă, o transformăm în ghid.</p>

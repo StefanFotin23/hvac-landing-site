@@ -282,6 +282,50 @@ module.exports = function (eleventyConfig) {
     hashCache.delete(cssFile); // its own hash must reflect the rewritten bytes
   });
 
+  // Our scripts are written with long comments for whoever edits them; the
+  // visitor's phone doesn't need them. After the build, the copies in
+  // _site/assets lose every line that is only a // comment, plus indentation
+  // and blank lines (~30% less to download after compression, which keeps
+  // the calculator pages inside the 20 KB script budget in lighthouserc.json).
+  // Deliberately simple, so it can't break the code: no line is joined or
+  // shortened, so automatic semicolons work exactly as in the source. It is
+  // safe only because these files have no multi-line strings or template
+  // literals (a backtick appears in comments only): the build stops if one
+  // shows up, instead of changing its text. A ?v= hash is computed from the
+  // source, so it still changes whenever the source does.
+  const LEAN_SCRIPTS = ["site.js", "calc.js", "energy-model.js"];
+  eleventyConfig.on("eleventy.after", ({ dir } = {}) => {
+    const outDir = path.join(__dirname, (dir && dir.output) || "_site", "assets");
+    for (const name of LEAN_SCRIPTS) {
+      const file = path.join(outDir, name);
+      let src;
+      try {
+        src = fs.readFileSync(file, "utf8");
+      } catch (e) {
+        continue; // not copied (dev server serves src/ directly)
+      }
+      // Drop // comment lines and /* ... */ blocks that start a line.
+      let inBlock = false;
+      const code = src.split("\n").filter((line) => {
+        const t = line.trim();
+        if (inBlock) {
+          if (t.includes("*/")) inBlock = false;
+          return false;
+        }
+        if (t.startsWith("/*")) {
+          inBlock = !t.includes("*/", 2);
+          return false;
+        }
+        return !t.startsWith("//");
+      });
+      if (code.some((line) => line.includes("`") || /\\$/.test(line))) {
+        throw new Error(`${name}: template literal or line continuation outside a comment; update the comment stripper in .eleventy.js`);
+      }
+      const lean = code.map((line) => line.trim()).filter(Boolean).join("\n") + "\n";
+      fs.writeFileSync(file, lean);
+    }
+  });
+
   // HTML comments are notes for whoever edits the templates, not for
   // visitors: on the homepage they were ~1.5 KB of every compressed page
   // load. Stripped from the output, except inside <script>, <style>, <pre>

@@ -9,8 +9,12 @@ Adăugat pe 10 decembrie 2026. Toate folosesc același layout, `src/_includes/la
 | `/ghiduri/` | `src/ghiduri-hub.njk` | Lista ghidurilor (automat) și cele două calculatoare |
 | `/ghiduri/<slug>/` | `src/ghiduri/<slug>.md` | Câte un ghid. 9 la început: SCOP/SEER/COP, consumul pompei de căldură, aer-aer vs aer-apă vs centrală, panouri fotovoltaice, revizie, mituri, Perfera 9000 sau 12000, multisplit, pompă aer-apă pentru 120 mp |
 | `/servicii/` | `src/servicii-hub.njk` | Paginile de serviciu, grupate pe categoriile din `src/_data/services.js` |
-| `/calculator-btu/` | `src/calculator-btu.md` | Puterea de aer condiționat pentru o cameră |
-| `/calculator-cost-incalzire/` | `src/calculator-cost-incalzire.md` | Costul pe an: aer-aer, aer-apă, gaz, calorifere electrice, cu surplus fotovoltaic |
+| `/calculator-btu/` | `src/calculator-btu.md` | Puterea de aer condiționat pentru o cameră, în kW (BTU în paranteză) |
+| `/simulatoare/` | `src/simulatoare.njk` | „Laboratorul Caloric”: pagina din butonul „Simulatoare” din meniu, cu cele patru simulatoare, ghidurile și restul paginilor |
+| `/calculator-panouri-fotovoltaice/` | `src/calculator-panouri-fotovoltaice.md` | Panouri și consum lună de lună (kWh), pe datele unei case reale |
+| `/calculator-cost-incalzire/` | `src/calculator-cost-incalzire.md` | Costul pe an (aer-aer, aer-apă, gaz, electric) și curentul pompei pe luni |
+| `/dictionar/` | `src/dictionar.md` | Termenii din fișe și oferte, cu linkuri spre ghiduri |
+| `/zone-deservite/` | `src/zone-deservite.md` | Brăila, zona apropiată, zona extinsă (din `site.areaServed`) |
 | `/despre-noi/` | `src/despre-noi.md` | Firma, ce facem, datele de identificare |
 | `/marci/` | `src/marci.md` | Daikin, Value și celelalte mărci |
 
@@ -24,11 +28,15 @@ Adăugat pe 10 decembrie 2026. Toate folosesc același layout, `src/_includes/la
 
 Primele 4 ghiduri (după `order`) apar și pe homepage, în secțiunea „Calculatoare și ghiduri gratuite”.
 
-## Calculatoarele
+## Calculatoarele și ilustrațiile
 
-- Logica e în `src/assets/calc.js` (fără biblioteci, rulează doar în browser, nu trimite nimic). Marcajul e în `src/_includes/partials/calc-btu.njk` și `calc-cost.njk`.
-- O pagină care vrea un calculator pune `calculator: "btu"` sau `calculator: "cost"` în front matter și comentariul `<!--calc-->` în text, acolo unde trebuie să apară. Layout-ul îl înlocuiește cu calculatorul (în Markdown, HTML-ul lui s-ar strica). Exemplu: ghidul aer-aer vs aer-apă vs centrală.
-- **Prețurile implicite** (curent, gaz), necesarul de căldură pe mp și SCOP-urile folosite sunt într-un singur loc: `src/_data/energyPrices.js`. Când se schimbă prețurile la energie, modifici acolo și data din `note`.
+- Matematica e în `src/assets/energy-model.js` (funcții pure). Simulatorul de panouri pornește de la o casă reală din Brăila, integral electrică, cu 16 kW și baterie de 12 kWh (`REF`): ianuarie și august 2026 exacte din aplicația invertorului, celelalte luni citite din graficul anual. Producția se scalează cu puterea; partea folosită direct și bateria sunt calibrate pe cele două luni exacte. Fără tarife, fără reguli pentru prosumatori: doar kWh.
+- Marcajul: `src/_includes/partials/calc-btu.njk` (putere), `calc-cost.njk` (cost), `calc-pv.njk` (panouri și consum), `calc-cop.njk` (eficiența de la +7°C în jos: Perfera din certificatul Eurovent, Altherma 3 R din fișa Daikin, gaz, electric), `calc-actions.njk` (butoanele Copiază linkul / WhatsApp / formular).
+- O pagină care vrea un calculator pune `calculator: "btu"`, `"cost"`, `"pv"` sau `"cop"` în front matter și comentariul `<!--calc-->` în text, acolo unde trebuie să apară. Merge și în paginile de serviciu. Layout-ul îl înlocuiește cu calculatorul (în Markdown, HTML-ul lui s-ar strica). Exemple: ghidul despre panouri (`"pv"`), ghidul SCOP (`"cop"`), Încălzire și Pompe aer-apă (`"cost"`).
+- **Trimiterea rezultatului**: nu facem oferte din pagină. „Trimite-ne pe WhatsApp” deschide conversația cu textul precompletat; „Cere ofertă prin formular” completează subiectul și mesajul formularului de contact și duce cursorul la telefon. „Copiază linkul” (la calculatorul de cost și la simulatorul de panouri) dă un link de forma `/calculator-panouri-fotovoltaice/?kw=10&bat=5&b=4000&h=3000&c=600#calculator`, care redeschide pagina cu aceleași valori.
+- **Teste**: `node --test tests/*.test.js` verifică formulele și că simulatorul reproduce ianuarie și august ale casei din exemplu; rulează în CI la fiecare PR. Când ai cifrele exacte pentru celelalte luni, le pui în `REF` și testele arată dacă se potrivesc.
+- **Miturile pe cartonașe**: front matter `myths` (myth, verdict, short, anchor) și comentariul `<!--myths-->` în text (`partials/myth-cards.njk`); întoarcerea e în `site.js`.
+- **Prețurile implicite** (curent, gaz), necesarul de căldură pe mp și SCOP-urile sunt într-un singur loc: `src/_data/energyPrices.js`. Când se schimbă prețurile la energie, modifici acolo `note` și `validUntil`. Monitorizarea zilnică (`scripts/check_freshness.py`) deschide un issue cu 30 de zile înainte de `validUntil` și pentru paginile cu `updated` mai vechi de 12 luni.
 - Prima folosire a unui calculator trimite evenimentul `calculator_use` în GA4 (doar cu acordul pentru statistici).
 - Când ai cifre reale de la lucrările tale (consumul unui Perfera într-o casă anume, producția panourilor unui client), le putem pune ca exemple în ghiduri sau ca valori implicite.
 
