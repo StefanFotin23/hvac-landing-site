@@ -64,7 +64,7 @@ def front_matter(path):
 
 def pages():
     """(url, title, kicker) for every indexable page with a title."""
-    for path in sorted(SRC.glob("*.njk")) + sorted(SRC.glob("*/*.md")) + sorted(SRC.glob("*/*.njk")):
+    for path in sorted(SRC.glob("*.njk")) + sorted(SRC.glob("*.md")) + sorted(SRC.glob("*/*.md")) + sorted(SRC.glob("*/*.njk")):
         fm = front_matter(path)
         if not fm or fm.get("noindex") or fm.get("eleventyExcludeFromCollections"):
             continue

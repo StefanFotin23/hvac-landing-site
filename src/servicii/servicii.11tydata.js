@@ -24,7 +24,7 @@ module.exports = {
     formSubject: (data) => `Cerere ofertă nouă - Caloric (${data.navTitle || data.title})`,
     breadcrumb: (data) => [
       { name: "Acasă", url: "/" },
-      { name: "Servicii", url: "/#services" },
+      { name: "Servicii", url: "/servicii/" },
       { name: data.navTitle || data.title, url: `/servicii/${data.page.fileSlug}/` },
     ],
     // Pages marked noindex stay out of the sitemap as well.

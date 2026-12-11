@@ -16,7 +16,7 @@ Deploy-ul (`deploy.yml`) rămâne separat: verificările se uită la PR înainte
 
 ## 2. Pragurile pe PR (build local, „lab”)
 
-Lighthouse rulează de 3 ori pe fiecare pagină (mobil, rețea simulată 4G lent) pe serverul din CI. Pragul se aplică pe **mediana** celor 3 rulări. Valorile sunt în [`lighthouserc.json`](../lighthouserc.json). Paginile testate sunt listate explicit acolo (`ci.collect.url`); `check_site.py` dă eroare dacă o pagină indexabilă nouă lipsește din listă.
+Lighthouse rulează de 3 ori pe fiecare pagină (mobil, rețea simulată 4G lent) pe serverul din CI. Pragul se aplică pe **mediana** celor 3 rulări. Valorile sunt în [`lighthouserc.json`](../lighthouserc.json). Paginile testate sunt listate explicit acolo (`ci.collect.url`, 25 de pagini la 10 dec 2026, deci jobul durează mai mult); `check_site.py` dă eroare dacă o pagină indexabilă nouă lipsește din listă.
 
 | Metrică | Prag (eroare) | Valoare la 9 dec 2026, cea mai slabă pagină (înainte → după imaginile hero pentru mobil) |
 |---|---|---|

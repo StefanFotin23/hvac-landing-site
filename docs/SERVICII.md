@@ -5,7 +5,7 @@ O pagină de serviciu înseamnă **un singur fișier Markdown** în `src/servici
 | Ce | Unde apare |
 |---|---|
 | Adresa | `/servicii/<nume-fișier>/` |
-| Linkul | în footer (coloana „Servicii”) și pe homepage, sub categoria din `category` |
+| Linkul | pe pagina `/servicii/`, în footer (coloana „Servicii”) și pe homepage, sub categoria din `category` |
 | Sitemap | automat. Paginile cu `noindex: true` nu intră în sitemap și nici în liste |
 | Breadcrumb | vizibil (Acasă › Servicii › Pagina) și în datele structurate |
 | Datele structurate | `Service` legat de firmă, cu `Offer` de la `priceFrom`; `FAQPage` dacă există `faq` |
@@ -15,7 +15,7 @@ O pagină de serviciu înseamnă **un singur fișier Markdown** în `src/servici
 
 1. Copiază [`docs/templates/serviciu.md`](templates/serviciu.md) în `src/servicii/<slug>.md` (de exemplu `montaj-aer-conditionat.md`).
 2. Completează front matter-ul și textul. Lasă `noindex: true` cât timp lucrezi la pagină. Pozele tale de pe telefon trec prin `python3 scripts/prepare_photos.py <folder-cu-poze>`: le rotește corect, le micșorează (max. 1600 px), **șterge locația GPS** și restul metadatelor, le pune în `src/assets/` și face varianta AVIF. Build-ul le folosește singur, șabloanele nu se schimbă. (Imaginile care nu sunt poze, de exemplu sigle, se pun direct în `src/assets/` și apoi rulezi `python3 scripts/optimize_images.py`.)
-3. Deschide un PR. Verificările de calitate rulează și pe pagina nouă: titlu și descriere unice, un singur H1, imagini cu dimensiuni, date structurate valide, accesibilitate, Lighthouse.
+3. Adaugă adresa paginii în `lighthouserc.json` (`ci.collect.url`) și generează cardul de previzualizare: `python3 scripts/make_og_images.py`. Deschide un PR. Verificările de calitate rulează și pe pagina nouă: titlu și descriere unice, un singur H1, imagini cu dimensiuni, date structurate valide, accesibilitate, Lighthouse.
 4. După merge, pagina e online, dar nelistată și neindexată. Verific-o pe telefon.
 5. Când e gata, șterge linia `noindex: true` într-un PR nou. Pagina apare atunci în liste, în sitemap și în Google. Cere indexarea din Search Console.
 
@@ -37,6 +37,9 @@ O pagină de serviciu înseamnă **un singur fișier Markdown** în `src/servici
 | `gallery` | nu | Poze de la lucrări: `src`, `alt`, `caption`. |
 | `faq` | nu | Întrebări frecvente: `q`, `a`. |
 | `steps` | nu | Înlocuiește cei 5 pași standard: `title`, `text`. |
+| `related` | recomandat | Cardurile „Citește și” de deasupra întrebărilor: `title`, `url`, `text`. Pune 2-3 linkuri spre ghiduri, calculatoare sau alte servicii. |
 | `brands` | nu | `false` ascunde secțiunea cu Daikin și Value. |
 
 Pozele noi se pun în `src/assets/`. Dimensiunile și versiunea din URL le primesc automat la build.
+
+Ghidurile, calculatoarele și paginile „Despre noi” / „Mărci” sunt descrise în [`GHIDURI.md`](GHIDURI.md).

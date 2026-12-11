@@ -1,0 +1,59 @@
+---
+layout: layouts/page.njk
+title: "Servicii aer condiționat și pompe de căldură Brăila | Caloric"
+description: "Serviciile Caloric în Brăila: montaj și service aer condiționat, încălzire cu aer condiționat, pompe de căldură aer-apă, ventilație și refrigerare."
+h1: "Servicii Caloric în Brăila și împrejurimi"
+ogTitle: "Servicii Caloric în Brăila"
+ogKicker: "Din 1995"
+kicker: "Din 1995"
+lead: "Montaj, punere în funcțiune, service și mentenanță pentru climatizare, încălzire cu pompe de căldură, ventilație și refrigerare comercială. Fiecare serviciu are pagina lui, cu pașii, întrebările frecvente și lucrări din zonă."
+permalink: "servicii/index.html"
+pageLabel: "Servicii"
+navActive: "servicii"
+isHome: false
+articleType: "CollectionPage"
+formSubject: "Cerere ofertă nouă - Caloric (pagina Servicii)"
+breadcrumb:
+  - name: "Acasă"
+    url: "/"
+  - name: "Servicii"
+    url: "/servicii/"
+related:
+  - title: "Calculator BTU"
+    url: "/calculator-btu/"
+    text: "Ce putere de aer condiționat îți trebuie."
+  - title: "Calculator cost încălzire"
+    url: "/calculator-cost-incalzire/"
+    text: "Cât te costă pe an fiecare sistem."
+  - title: "Toate ghidurile"
+    url: "/ghiduri/"
+    text: "Consum, SCOP, comparații, revizie, mituri."
+---
+{#
+  Services hub (2026-12-10): one block per category from src/_data/services.js,
+  with the service pages whose front matter `category` matches. A new
+  service page appears here by itself.
+#}
+{% for category in services.categories %}
+{% set categoryPages = collections.serviceList | inCategory(category.id) %}
+{% if categoryPages.length %}
+<h2>{{ category.title }}</h2>
+<ul class="not-prose mt-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
+  {% for sp in categoryPages %}
+  <li>
+    <a href="{{ sp.url }}" class="group block h-full rounded-2xl border border-ice-100 dark:border-ice-800 bg-ice-50/60 dark:bg-ice-900 p-6 hover:border-ice-300 hover:shadow-md transition-all">
+      <span class="flex items-center gap-2 text-lg font-bold text-ice-950 dark:text-ice-50 group-hover:text-ice-700 dark:group-hover:text-ice-300">{% icon category.icon, ('text-ice-600 dark:text-ice-300' if category.theme == 'ice' else 'text-ember-500') %} {{ sp.data.navTitle or sp.data.title }}</span>
+      <span class="mt-2 block text-sm text-ice-900/70 dark:text-ice-100/70 leading-relaxed">{{ sp.data.description }}</span>
+      <span class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-ice-700 dark:text-ice-300">Detalii {% icon "arrow-right", "text-xs" %}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endfor %}
+
+<h2>Unde lucrăm</h2>
+<p>Suntem în Brăila, pe Bd. Dorobanților, și lucrăm în tot județul, plus Galați și județele din jur. Pentru lucrări mai mari mergem și mai departe: <a href="/#acoperire">vezi harta de acoperire</a>.</p>
+
+<h2>Echipamente</h2>
+<p>Suntem partener oficial <a href="/daikin/">Daikin</a> și distribuitor <a href="/value/">Value</a> pentru Brăila și Galați, iar pentru service lucrăm și cu celelalte mărci importante. Detalii pe pagina <a href="/marci/">Mărci</a>.</p>

@@ -1,5 +1,8 @@
 [
-  { "name": "Partener oficial Daikin", "url": "/daikin/" },
-  { "name": "Distribuitor Value", "url": "/value/" },
-  { "name": "Cere o ofertă gratuită", "url": "/#contact" }
+  {"name": "Calculator BTU", "url": "/calculator-btu/"},
+  {"name": "Calculator cost încălzire", "url": "/calculator-cost-incalzire/"},
+  {"name": "Ghiduri", "url": "/ghiduri/"},
+  {"name": "Partener oficial Daikin", "url": "/daikin/"},
+  {"name": "Distribuitor Value", "url": "/value/"},
+  {"name": "Cere o ofertă gratuită", "url": "/#contact"}
 ]

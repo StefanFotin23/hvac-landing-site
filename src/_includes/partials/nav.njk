@@ -5,9 +5,11 @@
   Page-level front matter controls the two things that legitimately differ:
     - isHome (bool)   — index.html uses same-page "#anchor" links; the two
                         partner pages link back to "index.html#anchor".
-    - navActive (str) — set to "parteneri" on daikin.html/value.html so the
-                        "Parteneri" link renders as the active item, matching
-                        the original per-page markup.
+    - Between md and lg (tablets) "Acasă" and "Program" are hidden in the
+      desktop bar so the other links fit: the logo leads home anyway.
+    - navActive (str) — "parteneri" (Daikin, Value, Mărci), "servicii"
+                        (service pages and /servicii/) or "ghiduri" (guides
+                        and /ghiduri/) marks that link as the active item.
 #}
 {% set homeHref = "#home" if isHome else "/" %}
 {% set prefix = "" if isHome else "/" %}
@@ -19,16 +21,17 @@
       <span class="text-xl md:text-2xl font-extrabold tracking-tight text-ice-950">Caloric</span>
     </a>
 
-    <ul class="hidden md:flex items-center gap-8 font-medium text-ice-900">
-      <li><a href="{{ homeHref }}" class="hover:text-ice-700 transition-colors">Acasă</a></li>
-      <li><a href="{{ prefix }}#services" class="hover:text-ice-700 transition-colors">Servicii</a></li>
+    <ul class="hidden md:flex items-center md:gap-5 lg:gap-8 md:text-[15px] lg:text-base font-medium text-ice-900">
+      <li class="hidden lg:block"><a href="{{ homeHref }}" class="hover:text-ice-700 transition-colors">Acasă</a></li>
+      <li><a href="{{ "#services" if isHome else "/servicii/" }}" class="{% if navActive == 'servicii' %}text-ice-700{% else %}hover:text-ice-700 transition-colors{% endif %}">Servicii</a></li>
       <li><a href="{{ prefix }}#parteneri" class="{% if navActive == 'parteneri' %}text-ice-700{% else %}hover:text-ice-700 transition-colors{% endif %}">Parteneri</a></li>
+      <li><a href="/ghiduri/" class="{% if navActive == 'ghiduri' %}text-ice-700{% else %}hover:text-ice-700 transition-colors{% endif %}">Ghiduri</a></li>
       <li><a href="{{ prefix }}#portfolio" class="hover:text-ice-700 transition-colors">Portofoliu</a></li>
       <li><a href="{{ prefix }}#contact" class="hover:text-ice-700 transition-colors">Contact</a></li>
-      <li><a href="{{ prefix }}#program" class="hover:text-ice-700 transition-colors">Program</a></li>
+      <li class="hidden lg:block"><a href="{{ prefix }}#program" class="hover:text-ice-700 transition-colors">Program</a></li>
     </ul>
 
-    <a href="{{ prefix }}#contact" class="hidden md:inline-flex items-center gap-2 bg-ember-500 hover:bg-ember-600 text-ice-950 font-semibold px-5 py-2.5 rounded-lg shadow-sm transition-colors">
+    <a href="{{ prefix }}#contact" class="hidden md:inline-flex items-center gap-2 whitespace-nowrap bg-ember-500 hover:bg-ember-600 text-ice-950 font-semibold px-5 py-2.5 rounded-lg shadow-sm transition-colors">
       Ofertă Gratuită
     </a>
 
@@ -41,8 +44,9 @@
   <div id="mobile-menu" class="md:hidden bg-white border-t border-ice-100">
     <ul class="flex flex-col px-5 py-4 gap-1 font-medium text-ice-900">
       <li><a href="{{ homeHref }}" class="mobile-link block py-2.5 px-2 rounded-lg hover:bg-ice-50">Acasă</a></li>
-      <li><a href="{{ prefix }}#services" class="mobile-link block py-2.5 px-2 rounded-lg hover:bg-ice-50">Servicii</a></li>
+      <li><a href="{{ "#services" if isHome else "/servicii/" }}" class="mobile-link block py-2.5 px-2 rounded-lg hover:bg-ice-50{% if navActive == 'servicii' %} text-ice-700{% endif %}">Servicii</a></li>
       <li><a href="{{ prefix }}#parteneri" class="mobile-link block py-2.5 px-2 rounded-lg hover:bg-ice-50{% if navActive == 'parteneri' %} text-ice-700{% endif %}">Parteneri</a></li>
+      <li><a href="/ghiduri/" class="mobile-link block py-2.5 px-2 rounded-lg hover:bg-ice-50{% if navActive == 'ghiduri' %} text-ice-700{% endif %}">Ghiduri</a></li>
       <li><a href="{{ prefix }}#portfolio" class="mobile-link block py-2.5 px-2 rounded-lg hover:bg-ice-50">Portofoliu</a></li>
       <li><a href="{{ prefix }}#contact" class="mobile-link block py-2.5 px-2 rounded-lg hover:bg-ice-50">Contact</a></li>
       <li><a href="{{ prefix }}#program" class="mobile-link block py-2.5 px-2 rounded-lg hover:bg-ice-50">Program</a></li>

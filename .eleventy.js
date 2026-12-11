@@ -418,11 +418,66 @@ module.exports = function (eleventyConfig) {
     return toJsonLd({ "@context": "https://schema.org", "@graph": graph });
   });
 
+  // Content pages (layouts/page.njk), 2026-12-10: Article structured data
+  // for guides and calculators (articleType false skips it, e.g. "Despre
+  // noi"), plus FAQPage when the page has questions.
+  eleventyConfig.addFilter("articleJsonLd", function (page, headline, description, updated, faq, articleType) {
+    const url = SITE_ORIGIN + page.url;
+    const graph = [];
+    if (articleType !== false) {
+      graph.push(Object.assign(
+        {
+          "@type": articleType || "Article",
+          "@id": `${url}#article`,
+          headline,
+          description,
+          url,
+          inLanguage: "ro",
+          author: { "@id": `${SITE_ORIGIN}/#business` },
+          publisher: { "@id": `${SITE_ORIGIN}/#business` },
+          image: `${SITE_ORIGIN}/${eleventyConfig.getFilter("ogImageFor")(page.url)}`,
+        },
+        updated ? { dateModified: String(updated), datePublished: String(updated) } : {}
+      ));
+    }
+    if (faq && faq.length) {
+      graph.push({
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      });
+    }
+    if (!graph.length) graph.push({ "@type": "WebPage", "@id": url, url, name: headline, description });
+    return toJsonLd({ "@context": "https://schema.org", "@graph": graph });
+  });
+
+  // "10 decembrie 2026" from "2026-12-10".
+  eleventyConfig.addFilter("roDate", function (iso) {
+    const months = ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"];
+    const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? `${Number(m[3])} ${months[Number(m[2]) - 1]} ${m[1]}` : String(iso || "");
+  });
+
+  // Minutes to read the page text (about 200 words a minute, at least 1).
+  eleventyConfig.addFilter("readingTime", function (html) {
+    const words = String(html || "").replace(/<script\b[\s\S]*?<\/script\b[^>]*>|<style\b[\s\S]*?<\/style\b[^>]*>/gi, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+    return Math.max(1, Math.round(words / 200));
+  });
+
   // Service pages (src/servicii/*.md), in front-matter `order`, without the
   // noindex ones: what the footer and the homepage list.
   eleventyConfig.addCollection("serviceList", (api) =>
     api
       .getFilteredByTag("services")
+      .filter((p) => !p.data.noindex)
+      .sort((a, b) => (a.data.order || 99) - (b.data.order || 99))
+  );
+
+  // Guides (src/ghiduri/*.md), in front-matter `order`: the /ghiduri/ hub,
+  // the homepage teaser and the 404 page list them.
+  eleventyConfig.addCollection("guideList", (api) =>
+    api
+      .getFilteredByTag("guides")
       .filter((p) => !p.data.noindex)
       .sort((a, b) => (a.data.order || 99) - (b.data.order || 99))
   );

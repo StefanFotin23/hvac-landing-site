@@ -1,0 +1,64 @@
+---
+layout: layouts/page.njk
+title: "Despre Caloric: instalații HVAC în Brăila din 1995 | Caloric"
+description: "Caloric Serv SRL, Brăila, din 1995: aer condiționat, pompe de căldură, ventilație și refrigerare. Partener Daikin, personal atestat F-Gas, autorizat AGFR."
+h1: "Despre Caloric"
+ogTitle: "Caloric: instalații HVAC în Brăila din 1995"
+ogKicker: "Din 1995"
+kicker: "Din 1995"
+lead: "Suntem o firmă din Brăila care montează și întreține instalații de climatizare, încălzire, ventilație și refrigerare de peste 30 de ani. Lucrăm cu echipa noastră, în Brăila și în județele din jur."
+permalink: "despre-noi/index.html"
+pageLabel: "Despre noi"
+navActive: ""
+isHome: false
+articleType: "AboutPage"
+formSubject: "Cerere ofertă nouă - Caloric (pagina Despre noi)"
+breadcrumb:
+  - name: "Acasă"
+    url: "/"
+  - name: "Despre noi"
+    url: "/despre-noi/"
+related:
+  - title: "Servicii"
+    url: "/servicii/"
+    text: "Tot ce facem, pe categorii."
+  - title: "Mărci cu care lucrăm"
+    url: "/marci/"
+    text: "Daikin, Value și celelalte."
+  - title: "Ghiduri"
+    url: "/ghiduri/"
+    text: "Răspunsurile pe care le dăm zilnic, scrise pe înțeles."
+---
+## Cine suntem
+
+**Caloric Serv SRL** lucrează în Brăila din **1995**. De atunci am montat, pus în funcțiune și întreținut instalații de **aer condiționat, pompe de căldură, ventilație și refrigerare comercială** pentru case, apartamente, birouri, magazine și spații industriale.
+
+Venim din zona de **inginerie mecanică și termodinamică**. De aceea recomandăm soluții pe baza calculului, nu a modei: dacă pentru casa ta e mai bine să păstrezi centrala și să adaugi un aer condiționat, asta îți spunem.
+
+## Ce facem
+
+- [Montaj aer condiționat](/servicii/montaj-aer-conditionat/) și [service și igienizare](/servicii/service-igienizare-aer-conditionat/)
+- [Încălzire cu aer condiționat](/servicii/incalzire-cu-aer-conditionat/) și [pompe de căldură aer-apă](/servicii/pompe-de-caldura-aer-apa/)
+- [Ventilație cu recuperare de căldură](/servicii/ventilatie-cu-recuperare-de-caldura/)
+- [Refrigerare comercială](/servicii/refrigerare-comerciala/)
+
+## De ce să lucrezi cu noi
+
+- **Peste 30 de ani** în același oraș, cu aceeași adresă: {{ site.addressFull }}.
+- **Partener oficial [Daikin](/daikin/)** și **distribuitor [Value](/value/)** pentru Brăila și Galați.
+- **Personal tehnic atestat F-Gas**, conform Regulamentului (UE) nr. 517/2014, și firmă **autorizată AGFR**.
+- **Vizită și ofertă în scris** înainte de orice lucrare, cu echipamentul, lucrările incluse și prețul final.
+- **Service și mentenanță după montaj**, cu aceeași echipă care a făcut lucrarea.
+
+## Date de identificare
+
+| Câmp | Date |
+|---|---|
+| Denumire | {{ site.legalName }} |
+| CUI | {{ site.cui }} |
+| Nr. Reg. Com. | {{ site.regCom }} |
+| EUID | {{ site.euid }} |
+| Adresă | {{ site.addressFull }} |
+| Telefon | [{{ site.phone }}]({{ site.phoneHref }}) |
+| E-mail | [{{ site.email }}](mailto:{{ site.email }}) |
+| Program | {{ site.hours.weekdays }}; {{ site.hours.weekend }} |
