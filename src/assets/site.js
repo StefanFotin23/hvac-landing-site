@@ -723,6 +723,9 @@
             formResult.textContent = 'Mulțumim! Cererea ta a fost trimisă. Te contactăm în curând. Dacă e urgent, sună-ne la ' + (document.body.getAttribute('data-phone') || 'numărul de mai sus') + '.';
             formResult.className = 'text-sm font-medium text-center text-green-600';
             quoteForm.reset();
+            // An hCaptcha answer is good for one send only: without a fresh
+            // box, a second request from the same page would be refused.
+            try { if (window.hcaptcha && window.hcaptcha.reset) window.hcaptcha.reset(); } catch (err) { /* widget not there */ }
             // A second click right after a successful send was a duplicate
             // lead; the button stays "Trimis" for 30 s.
             sentAt = Date.now();
